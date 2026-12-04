@@ -374,10 +374,13 @@ html[data-kb] .wa{animation:none}
 
 /* expression keypad */
 .kpad{display:grid;gap:8px;max-width:520px}
-.kpg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.kpk{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;display:grid;place-items:center;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font:600 18px/1 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:transform 160ms ease-out,background-color 150ms ease}
-.kpk.v{background:var(--card);color:var(--accent)}
-.kpk.w2{grid-column:span 2;font-size:15px;font-weight:500;font-family:inherit}
+.kpg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.kpv,.kpu{display:flex;gap:6px;min-width:0}
+.kpo{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.kpk{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 0;min-height:40px;display:grid;place-items:center;border-radius:10px;background:var(--bg2);border:1px solid var(--line);font:600 17px/1 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:transform 160ms ease-out,background-color 150ms ease}
+.kpk.v{background:color-mix(in oklch,var(--accent) 9%,var(--card));border-color:color-mix(in oklch,var(--accent) 30%,var(--line));color:var(--accent)}
+.kpk.o{background:var(--bg2)}
+.kpk.u{flex:none;min-width:48px;padding-inline:12px;background:transparent;color:var(--ink2);font:500 14px/1 inherit;font-family:inherit}
 .kpk:active{transform:scale(.97)}
 .kpk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (hover:hover) and (pointer:fine){.kpk:hover{background:color-mix(in oklch,var(--ink) 9%,var(--bg2))}}
@@ -388,10 +391,10 @@ html[data-kb] .wa{animation:none}
 
 /* workbench dialog */
 html.kdlock{overflow:hidden;scrollbar-gutter:stable}
-dialog.kd{box-sizing:border-box;padding:0;margin:auto;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);width:min(980px,calc(100vw - 32px));max-width:none;max-height:90vh;overflow:hidden;overscroll-behavior:contain;box-shadow:0 24px 64px oklch(0 0 none / .22),0 4px 12px oklch(0 0 none / .08)}
+dialog.kd{box-sizing:border-box;padding:0;margin:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink);width:min(1000px,calc(100vw - 48px));max-width:none;max-height:min(880px,92dvh);overflow:hidden;overscroll-behavior:contain;box-shadow:0 32px 80px oklch(0 0 none / .3),0 2px 8px oklch(0 0 none / .12)}
 dialog.kd[open]{display:flex;flex-direction:column;animation:kdin 240ms var(--ease)}
 dialog.kd.kdclosing{animation:kdout 160ms ease-in forwards}
-.kd::backdrop{background:oklch(0 0 none / .42)}
+.kd::backdrop{background:oklch(0 0 none / .5);backdrop-filter:blur(6px)}
 .kd[open]::backdrop{animation:kdbg 240ms ease-out}
 .kd.kdclosing::backdrop{animation:kdbgo 160ms ease-in forwards}
 @keyframes kdin{from{opacity:0;transform:translateY(12px) scale(.98)}}
@@ -402,24 +405,131 @@ dialog.kd.kdclosing{animation:kdout 160ms ease-in forwards}
 @keyframes kdfadeo{to{opacity:0}}
 @media (prefers-reduced-motion:reduce){dialog.kd[open]{animation-name:kdfade}dialog.kd.kdclosing{animation-name:kdfadeo}}
 html[data-kb] dialog.kd,html[data-kb] .kd::backdrop{animation:none!important}
-.kdh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 22px;border-block-end:1px solid var(--line);background:var(--bg)}
-.kdh b{font-size:18px;outline:none}
-.kdx{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:99px;font-size:18px;color:var(--ink2);background:var(--bg2);transition:transform 160ms ease-out,background-color 150ms ease}
+.kdh{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px 16px;padding:20px 12px 16px 24px;border-block-end:1px solid var(--line)}
+.kdt{display:grid;gap:2px;min-width:0}
+.kde{white-space:nowrap;font-size:13px;color:var(--ink2);line-height:1.3}
+.kdh b{font-size:22px;font-weight:650;letter-spacing:-.015em;line-height:1.2;outline:none}
+.kdpr{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.kds{display:flex;gap:3px}
+.kds i{display:block;width:14px;height:4px;border-radius:2px;background:var(--line)}
+.kds i.seen{background:var(--ink2);opacity:.5}
+.kds i.ok{background:var(--ok)}
+.kds i{transition:width 200ms var(--ease)}
+.kds i.cur{width:24px;background:var(--ink)}.kds i.cur.ok{background:var(--ok)}.kds i.cur.seen{background:var(--ink2)}
+.kdtask{grid-column:1/-1;margin:0;font-size:15px;color:var(--ink2);line-height:1.45}
+.kdx{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:99px;color:var(--ink2);transition:transform 160ms ease-out,background-color 150ms ease}
+.kdx .i{width:18px;height:18px}
+@media (hover:hover) and (pointer:fine){.kdx:hover{background:var(--bg2);color:var(--ink)}}
 .kdx:active{transform:scale(.97)}.kdx:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.kdb{flex:1;min-height:0;overflow:auto;padding:20px 22px;display:grid;gap:16px;align-content:start;-webkit-overflow-scrolling:touch}
-.kdb>.kwk{display:grid;gap:16px;min-width:0}
-.kdb .kgiven{display:grid;gap:6px}
-.kdf{flex:none;display:flex;justify-content:space-between;gap:10px;padding:10px 22px;border-block-start:1px solid var(--line);background:var(--bg)}
-.kok{display:grid;gap:8px;justify-items:start;grid-template-columns:minmax(0,1fr)}
-.kok code,.krv code{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
-.kok b{font-size:18px}
+.kdb{flex:1;min-height:0;overflow:auto;padding:24px;display:grid;gap:16px;align-content:start;-webkit-overflow-scrolling:touch}
+.kdb>.kwk{min-width:0}
+.kdf{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px 12px 24px;border-block-start:1px solid var(--line)}
+.kdnav{display:flex;gap:8px}
+.kdf .btn,.kw2 .btn{box-sizing:border-box}
+.kdf .btn{height:44px;background:transparent;border:1px solid var(--line);color:var(--ink)}
+.kdf .btn.kans{border-color:transparent;color:var(--ink2);padding-inline:8px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in oklch,var(--ink2) 40%,transparent)}
+@media (hover:hover) and (pointer:fine){.kdf .btn:hover:not(:disabled){background:var(--bg2)}}
+.kdf .btn:disabled{opacity:.4}
 @media (max-width:600px){
 dialog.kd{width:100%;max-width:100%;height:100dvh;max-height:none;margin:0;border:0;border-radius:0}
-.kdh{padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
-.kdb{padding:16px max(16px,env(safe-area-inset-right)) 20px max(16px,env(safe-area-inset-left))}
-.kdf{padding:10px max(16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-.kdf .btn{flex:1}
+.kdh{padding:max(12px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));gap:4px 8px}
+.kdh b{font-size:19px}
+.kds i{width:6px}.kds i.cur{width:16px}
+.kdtask{font-size:14px}
+.kdb{padding:16px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.kdf{padding:8px max(16px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.kdp .kdl{display:none}
+.kdb .kph2{position:sticky;bottom:0;z-index:3;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left)));padding:12px max(16px,env(safe-area-inset-left)) 12px;background:var(--card);border-block-start:1px solid var(--line)}
 }
+
+/* workbench: shared by the dialog and the Treino */
+@property --cs{syntax:"<length>";inherits:true;initial-value:50px}
+.kwk{container-type:inline-size}
+.kw2{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);align-items:start}
+@container (min-width:700px){.kw2{grid-template-columns:minmax(220px,264px) minmax(0,1fr);gap:32px}}
+.kzh{font-size:13px;font-weight:600;color:var(--ink2);letter-spacing:.01em}
+.kgv{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kgv>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;cursor:pointer;min-height:28px}
+.kgv>summary::-webkit-details-marker{display:none}
+.kgv>summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.kgv summary small{font-size:13px;font-weight:400;color:var(--ink2);margin-inline-start:8px}
+.kgv summary .i{width:16px;height:16px;color:var(--ink2);transition:rotate 200ms var(--ease)}
+.kgv[open] summary .i{rotate:180deg}
+@container (min-width:700px){.kgv summary .i{display:none}.kgv>summary{cursor:default}}
+.kgv .kttab{margin-block-start:10px}
+.kgv .exbig{font-size:clamp(22px,4cqi,28px);margin:0;padding-block:4px}
+.kw2 .kwt{gap:0}
+.kw2 .kwt .r{grid-template-columns:2.4em repeat(calc(var(--tc) - 1),minmax(0,1fr));padding-block:5px;border-radius:6px;font-size:15px;line-height:1.3}
+.kw2 .kwt .r>span:first-child{font-size:12.5px;color:var(--ink2);opacity:.8}
+.kw2 .kwt .r.h{font-size:12.5px;font-weight:600;color:var(--ink2);border-block-end:1px solid var(--line);border-radius:0;padding-block:3px 6px;margin-block-end:3px}
+.kw2 .kwt .r>span:last-child{background:color-mix(in oklch,var(--accent) 8%,transparent);font-weight:700}
+.kw2 .kwt .r.h>span:last-child{background:none;color:var(--accent)}
+.kw2 .kwt .r b{font-weight:700;color:var(--ink2)}
+.kw2 .kwt .r b.one{color:var(--accent)}
+.kwb{display:grid;gap:16px;align-content:start;min-width:0}
+.kbh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.kst{display:flex;align-items:center;gap:10px;margin:0;padding:0;list-style:none;font-size:13px;font-weight:500;color:var(--ink2)}
+.kst li{display:inline-flex;align-items:center;gap:7px}
+.kst li.sep{width:20px;height:1px;background:var(--line)}
+.kst i{position:relative;width:20px;height:20px;border-radius:99px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;border:1.5px solid var(--line);font-variant-numeric:tabular-nums;transition:background-color 200ms ease,border-color 200ms ease,color 200ms ease}
+.kst i .i{display:none;width:12px;height:12px;stroke-width:2.4}
+.kw2[data-stage="1"] li[data-s="1"],.kw2[data-stage="2"] li[data-s="2"],.kw2[data-stage="3"] li[data-s="2"]{color:var(--ink)}
+.kw2[data-stage="1"] li[data-s="1"] i,.kw2[data-stage="2"] li[data-s="2"] i{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.kw2[data-stage="2"] li[data-s="1"] i,.kw2[data-stage="3"] li[data-s="1"] i,.kw2[data-stage="3"] li[data-s="2"] i{background:color-mix(in oklch,var(--ok) 16%,var(--card));border-color:color-mix(in oklch,var(--ok) 50%,var(--line));color:var(--ok)}
+.kw2[data-stage="2"] li[data-s="1"] i em,.kw2[data-stage="3"] li i em{display:none}
+.kw2[data-stage="2"] li[data-s="1"] i .i,.kw2[data-stage="3"] li i .i{display:block}
+.kst1{display:grid;gap:12px;justify-items:center}
+.kst1 .kp1{margin:0;text-align:center}
+.kw2 .kmap{--cs:clamp(52px,13vw,72px);transition:--cs 300ms var(--ease)}
+.kmtb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.kw2 .btn{min-height:40px;padding-inline:16px;border:1px solid transparent}
+.kw2 .btn:not(.pbtn){background:transparent;border-color:var(--line)}
+@media (hover:hover) and (pointer:fine){.kw2 .btn:hover:not(.pbtn){background:var(--bg2)}}
+.kw2 .btn.kt{border-color:transparent;color:var(--ink2);padding-inline:8px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in oklch,var(--ink2) 40%,transparent)}
+.kact{display:flex;flex-wrap:wrap;gap:4px 12px}
+.kst1 .kmfb{justify-self:stretch}
+.kw2[data-stage="2"] .kst1,.kw2[data-stage="3"] .kst1{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px 20px}
+.kw2[data-stage="2"] .kmap,.kw2[data-stage="3"] .kmap{--cs:40px;justify-content:start}
+.kw2[data-stage="2"] .kp1,.kw2[data-stage="3"] .kp1,.kw2[data-stage="2"] .kmtb,.kw2[data-stage="3"] .kmtb,.kw2[data-stage="rv"] .kp1,.kw2[data-stage="rv"] .kmtb,.kw2[data-stage="rv"] .kmfb{display:none}
+
+.kw2 .fb,.kw2 .fb.good,.kw2 .fb.warn,.kw2 .fb.bad{display:flex;gap:8px;align-items:flex-start;padding:8px 12px;border-radius:10px;font-size:14px;line-height:1.45;box-shadow:none;border:1px solid color-mix(in oklab,var(--fc,var(--line)) 34%,transparent);background:color-mix(in oklab,var(--fc,transparent) 9%,var(--card))}
+.kw2 .fb.good{--fc:var(--ok)}.kw2 .fb.warn{--fc:var(--warn)}.kw2 .fb.bad{--fc:var(--danger)}
+.kw2 .fb>svg{width:16px;height:16px;margin-block-start:3px;color:var(--fc);stroke-width:2.2}
+.kw2 .fb b{color:color-mix(in oklab,var(--fc) 70%,var(--ink))}
+.kw2 .fb>span{min-width:0}
+/* stage 2+: the map check shrinks to a plain done line */
+.kw2[data-stage="2"] .kst1 .fb.kmfb,.kw2[data-stage="3"] .kst1 .fb.kmfb{flex:1 1 150px;background:none;border-color:transparent;padding:0;font-size:15px}
+.kph2{display:grid}
+.kcomp{display:grid;gap:12px}
+.kcomp .kfield{border:1px solid var(--line);border-radius:12px;background:var(--bg2);overflow:hidden}
+.kcomp .kfield:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.kdisp{display:flex;align-items:center;min-height:76px;padding:12px 16px;font-size:clamp(26px,5cqi,34px);font-weight:650;letter-spacing:-.01em;line-height:1.5;overflow-x:auto}
+.kdisp .kprev{min-height:0;margin:0;display:flex;align-items:center;gap:.4ch}
+.kdisp .kph{font-size:16px;font-weight:400;letter-spacing:0;color:var(--ink2)}
+.kdisp .err{font-size:14px;font-weight:400;letter-spacing:0}
+.kcomp .kraw{display:block;width:100%;max-width:none;border:0;border-block-start:1px solid var(--line);border-radius:0;background:transparent;font:500 16px/1.2 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color:var(--ink2);padding:10px 16px}
+.kcomp .kraw:focus-visible{outline:0}
+.kcomp .kpad{max-width:none}
+.kca{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 12px}
+.kca .kfb{flex:1 1 220px;order:-1}
+.kca .kchk{flex:none;min-width:120px}
+.kok{display:grid;gap:6px 14px;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;padding:16px;border-radius:14px;border:1px solid color-mix(in oklab,var(--ok) 38%,var(--line));background:color-mix(in oklab,var(--ok) 9%,var(--card))}
+.kok .kokm{display:grid;place-items:center;width:32px;height:32px;border-radius:99px;background:var(--ok);color:var(--card)}
+.kok .kokm .i{width:18px;height:18px;stroke-width:2.4}
+.kok .kokt{display:grid;gap:2px}
+.kok .kokt b{font-size:13px;font-weight:600;color:color-mix(in oklab,var(--ok) 70%,var(--ink))}
+.kok .exbig{font-size:clamp(24px,5cqi,32px);line-height:1.3}
+.kok .kon{grid-column:3}
+.kok code,.krv code{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+@container (max-width:520px){.kok{grid-template-columns:auto minmax(0,1fr)}.kok .kon{grid-column:1/-1}}
+@container (max-width:699px){.kca .kchk{flex:1 0 100%}.kw2 .kwt .r{padding-block:2px;font-size:14px}.kw2 .kwt .r.h{padding-block:2px 4px}.kdisp{min-height:60px}}
+.kw2 .krv{display:grid;gap:12px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);font-size:15px}
+.kw2 .krv .exbig{font-size:clamp(22px,4cqi,28px);margin:0}
+.kw2 .krv .small{margin:0}
+.kw2 .krv .kzh{display:block;margin-block-end:2px}
+.kw2[data-stage="rv"] .kmap{--cs:clamp(52px,13vw,72px)}
+@media (prefers-reduced-motion:reduce){.kw2 .kmap{transition:none}}
+html[data-kb] .kw2 .kmap{transition:none}
 #kbox{scroll-margin-block-start:calc(72px + env(safe-area-inset-top,0px))}
 .kcols span,.krows span{align-content:center}
 .kc{all:unset;position:relative;display:grid;place-items:center;background:var(--card);font-size:22px;font-weight:700;color:var(--ink2)}
@@ -472,6 +582,7 @@ button.kc:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 @media (pointer:coarse){
 .btn,.got,.sw,.opt,.seg button{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
 .seg button{min-width:44px}
+@media (max-width:420px){#ktr .seg,#kbox .seg{display:flex;flex-wrap:nowrap;max-width:100%}#ktr .seg button,#kbox .seg button{flex:1 1 0;padding-inline:6px;font-size:14px;white-space:nowrap}}
 .top a{display:inline-flex;align-items:center;min-height:44px}
 .top .bar{padding-block:4px}
 .sw{justify-content:flex-start}
@@ -546,6 +657,8 @@ footer{font-size:13px}
 <svg style="position:absolute;width:0;height:0" aria-hidden="true">
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
 <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.3"/></symbol>
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -907,7 +1020,7 @@ footer{font-size:13px}
 </div></section>
 
 <div id="hc" role="tooltip"><b></b><p></p></div>
-<dialog class="kd" id="kdlg" aria-labelledby="kdt"><div class="kdh"><b id="kdt" tabindex="-1"></b><button type="button" class="kdx" aria-label="Fechar">✕</button></div><div class="kdb"></div><div class="kdf"><button type="button" class="btn kdp">← Anterior</button><button type="button" class="btn kdn">Próximo →</button></div></dialog>
+<dialog class="kd" id="kdlg" aria-labelledby="kdt"><div class="kdh"><div class="kdt"><span class="kde"></span><b id="kdt" tabindex="-1"></b></div><div class="kdpr"><span class="kdn2"></span><span class="kds" aria-hidden="true"></span></div><button type="button" class="kdx" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button><p class="kdtask"></p></div><div class="kdb"></div><div class="kdf"><button type="button" class="btn kans">Ver resposta</button><div class="kdnav"><button type="button" class="btn kdp" aria-label="Exemplo anterior"><span aria-hidden="true">←</span><span class="kdl">&nbsp;Anterior</span></button><button type="button" class="btn kdn" aria-label="Próximo exemplo"><span class="kdl">Próximo&nbsp;</span><span aria-hidden="true">→</span></button></div></div></dialog>
 
 <script>
 {
@@ -1033,7 +1146,7 @@ function kPad(inp,{vars=['A','B','C','D']}={}){
  const pad=document.createElement('div'),coarse=matchMedia('(pointer:coarse)').matches;let own=coarse;
  pad.className='kpad';pad.setAttribute('role','group');pad.setAttribute('aria-label','Teclado de expressão');
  const K=(h,t,l,c='')=>`<button type="button" class="kpk ${c}" data-t="${t}"${l?` aria-label="${l}"`:''}>${h}</button>`;
- const draw=vs=>{pad.innerHTML=`<div class="kpg">${vs.map(v=>K(v,v,'','v')).join('')}${K('·','·','E')}${K('+','+','OU')}${K('⊕','⊕','ou exclusivo')}${K('<span class="ov">x</span>','!','barra (negação)')}${K('(','(','abre parênteses')}${K(')',')','fecha parênteses')}${K('⌫','del','apagar')}${K('limpar','clr','','w2')}</div>${coarse?`<button type="button" class="kpt" aria-pressed="${!own}">${own?'Usar o teclado do celular':'Usar o teclado da tela'}</button>`:''}`;
+ const draw=vs=>{pad.innerHTML=`<div class="kpg"><div class="kpv">${vs.map(v=>K(v,v,'','v')).join('')}</div><div class="kpu">${K('⌫','del','apagar','u')}${K('limpar','clr','','u')}</div><div class="kpo">${K('·','·','E','o')}${K('+','+','OU','o')}${K('⊕','⊕','ou exclusivo','o')}${K('<span class="ov">x</span>','!','barra (negação)','o')}${K('(','(','abre parênteses','o')}${K(')',')','fecha parênteses','o')}</div></div>${coarse?`<button type="button" class="kpt" aria-pressed="${!own}">${own?'Usar o teclado do celular':'Usar o teclado da tela'}</button>`:''}`;
   if(coarse)inp.setAttribute('inputmode',own?'none':'text')};
  pad.addEventListener('mousedown',e=>e.preventDefault());
  pad.addEventListener('click',e=>{if(e.target.closest('.kpt')){own=!own;draw(pad.vs);if(!own)inp.focus();return}
@@ -1306,17 +1419,18 @@ const kTerms=(n,r)=>r.terms.length&&r.expr!=='1'?r.terms.map((t,i)=>kT(n,r.lit,t
  ].map(([a,k,n,expr,ms,ans,note])=>({a,k,n,expr,ms,ans,note}));
  const bin=(m,b)=>m.toString(2).padStart(b,'0'),ST={},KS='lm2-kex';
  try{Object.assign(ST,JSON.parse(localStorage.getItem(KS)||'{}'))}catch{}
- const dlg=$('kdlg'),dt=$('kdt'),db=dlg.querySelector('.kdb'),bp=dlg.querySelector('.kdp'),bn=dlg.querySelector('.kdn'),rt=document.documentElement;let cur=0,opener=null,down=false;
+ const dlg=$('kdlg'),dt=$('kdt'),db=dlg.querySelector('.kdb'),bp=dlg.querySelector('.kdp'),bn=dlg.querySelector('.kdn'),rt=document.documentElement,kds=dlg.querySelector('.kds'),kdn2=dlg.querySelector('.kdn2');let cur=0,opener=null,down=false;
  const sid=e=>e.a+'-'+e.k,cards=[];
- const paint=()=>EXS.forEach((e,i)=>{const p=cards[i].querySelector('.ks'),v=ST[sid(e)];p.className='pill ks '+(v==='ok'?'ok':'gray');p.textContent=v==='ok'?'Resolvido ✓':v==='seen'?'Resposta vista':''});
+ const prog=()=>{kds.innerHTML=EXS.map((e,i)=>`<i class="${ST[sid(e)]||''}${i===cur?' cur':''}"></i>`).join('');kdn2.textContent=`${cur+1} / ${EXS.length}`;kdn2.parentNode.setAttribute('aria-label',`Exemplo ${cur+1} de ${EXS.length}`)};
+ const paint=()=>{EXS.forEach((e,i)=>{const p=cards[i].querySelector('.ks'),v=ST[sid(e)];p.className='pill ks '+(v==='ok'?'ok':'gray');p.textContent=v==='ok'?'Resolvido ✓':v==='seen'?'Resposta vista':''});prog()};
  const setSt=(e,v)=>{if(ST[sid(e)]==='ok'&&v!=='ok')return;ST[sid(e)]=v;try{localStorage.setItem(KS,JSON.stringify(ST))}catch{}paint()};
  const load=(i,focus)=>{cur=i;const e=EXS[i],wk=document.createElement('div');wk.className='kwk';db.replaceChildren(wk);
-  dt.textContent=`Aula ${String(e.a).padStart(2,'0')} · Exemplo ${e.k}`;bp.disabled=!i;bn.disabled=i===EXS.length-1;db.scrollTop=0;
-  kWork(wk,{host:dlg,n:e.n,truth:new Set(e.ms),given:e.expr?'expr':'table',expr:e.expr,answer:e.ans,note:e.note,
+  dt.textContent=`Exemplo ${e.k}`;dlg.querySelector('.kde').textContent=`Aula ${String(e.a).padStart(2,'0')} · ${e.n} variáveis`;dlg.querySelector('.kdtask').textContent=`Monte o mapa a partir ${e.expr?'da expressão':'da tabela'} e escreva a forma mínima.`;prog();bp.disabled=!i;bn.disabled=i===EXS.length-1;db.scrollTop=0;
+  kWork(wk,{host:dlg,ansBtn:dlg.querySelector('.kans'),n:e.n,truth:new Set(e.ms),given:e.expr?'expr':'table',expr:e.expr,answer:e.ans,note:e.note,
    onReveal:()=>setSt(e,'seen'),
-   onSolved:()=>{setSt(e,'ok');const ok=document.createElement('div');ok.className='fb good kok';ok.setAttribute('role','status');
-    ok.innerHTML=`<b>Resolvido</b><span>Você montou o mapa e chegou na forma mínima: <code>S = ${X(e.ans)}</code>.</span>${i<EXS.length-1?'<button type="button" class="btn pbtn kon">Próximo exemplo</button>':''}`;
-    ok.querySelector('.kon')?.addEventListener('click',()=>load(cur+1,true));wk.querySelector('.kph2').after(ok);ok.scrollIntoView({block:'nearest'})}});
+   onSolved:()=>{setSt(e,'ok');const ok=document.createElement('div');ok.className='kok';ok.setAttribute('role','status');
+    ok.innerHTML=`<span class="kokm"><svg class="i"><use href="#i-check"/></svg></span><span class="kokt"><b>Resolvido</b><span class="exbig">S = ${X(e.ans)}</span><span class="small">Mapa certo e forma mínima.</span></span>${i<EXS.length-1?'<button type="button" class="btn pbtn kon">Próximo exemplo →</button>':''}`;
+    ok.querySelector('.kon')?.addEventListener('click',()=>load(cur+1,true));const p2=wk.querySelector('.kph2');p2.hidden=true;p2.after(ok);ok.scrollIntoView({block:'nearest'});ok.querySelector('.kon')?.focus({preventScroll:true});burst(ok)}});
   if(focus)dt.focus({preventScroll:true})};
  const shut=()=>{if(!dlg.open||dlg.classList.contains('kdclosing'))return;if(rt.hasAttribute('data-kb')){dlg.close();return}dlg.classList.add('kdclosing');setTimeout(()=>dlg.close(),160)};
  dlg.addEventListener('close',()=>{dlg.classList.remove('kdclosing');rt.classList.remove('kdlock');opener?.focus({preventScroll:true})});
@@ -1517,30 +1631,31 @@ const kGen=n=>{const N=1<<n,[lo,hi]=n===2?[1,2]:[2,4];let t,r;for(let k=0;k<300;
 let kwc=0;
 function kWork(root,o0){
  const host=o0.host||root,id=o0.inputId||'kwi'+(++kwc);
- root.innerHTML=`<div class="grid2" style="align-items:start">
-<div style="display:grid;gap:8px"><b>1. Monte o mapa</b><p class="small kp1"></p><div class="kttab"></div></div>
-<div style="display:grid;gap:10px;align-content:start"><div class="kgrid"></div>
-<div class="row"><button type="button" class="btn pbtn kmchk">Conferir o mapa</button><button type="button" class="btn khint">Dica</button>${o0.onNew?'<button type="button" class="btn knew">Outra tabela</button>':''}</div>
-<div class="fb kmfb" hidden></div></div></div>
-<div class="kph2" hidden><b>2. Agora simplifique</b>
-<label for="${id}" class="small">Escreva a soma de produtos. Use <code>·</code> para <code>E</code>, <code>+</code> para <code>OU</code> e <code>!</code> para a barra. Exemplo: <code>!A·C+B</code></label>
-<input id="${id}" class="inp" autocomplete="off" spellcheck="false" placeholder="Ex.: !B+A·C">
-<p class="prev ex kprev"></p>
-<div class="row"><button type="button" class="btn pbtn kchk">Conferir</button></div>
-<div class="fb kfb" hidden></div></div>
-<div class="row"><button type="button" class="btn kans">${o0.revealLabel||'Mostrar resposta'}</button></div>
-<div class="fb krv" hidden></div>`;
- const q=x=>root.querySelector(x),inp=q('input'),fb=q('.kfb'),mf=q('.kmfb'),ph2=q('.kph2'),tb=q('.kttab'),gr=q('.kgrid'),rv=q('.krv'),pad=kPad(inp,{vars:[]});
+ const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+ root.innerHTML=`<div class="kw2" data-stage="1">
+<details class="kgv" open><summary><span class="kzh">Enunciado<small>${o0.given==='expr'?'expressão':'tabela-verdade'}</small></span>${ic('chev')}</summary><div class="kttab"></div></details>
+<div class="kwb"><div class="kbh"><span class="kzh">Bancada</span><ol class="kst" aria-label="Etapas"><li data-s="1"><i><em>1</em>${ic('check')}</i>Mapa</li><li class="sep" aria-hidden="true"></li><li data-s="2"><i><em>2</em>${ic('check')}</i>Expressão</li></ol></div>
+<div class="kst1"><p class="small kp1"></p><div class="kgrid"></div>
+<div class="kmtb"><button type="button" class="btn pbtn kmchk">Conferir o mapa</button><button type="button" class="btn khint">Dica</button></div>
+<div class="fb kmfb" hidden></div></div>
+<div class="kph2" hidden><div class="kcomp"><div class="kfield"><div class="kdisp"><p class="kprev"></p></div><input id="${id}" class="inp kraw" aria-label="Expressão de S, em texto" autocomplete="off" spellcheck="false" placeholder="ou digite, por exemplo: !B+A·C"></div>
+<div class="kca"><div class="fb kfb" hidden></div><button type="button" class="btn pbtn kchk">Conferir</button></div></div></div>
+<div class="fb krv" hidden></div>
+${o0.ansBtn&&!o0.onNew?'':`<div class="kact">${o0.ansBtn?'':`<button type="button" class="btn kt kans">${o0.revealLabel||'Ver resposta'}</button>`}${o0.onNew?'<button type="button" class="btn kt knew">Outra tabela</button>':''}</div>`}</div></div>`;
+ const q=x=>root.querySelector(x),inp=q('input'),fb=q('.kfb'),mf=q('.kmfb'),ph2=q('.kph2'),tb=q('.kttab'),gr=q('.kgrid'),rv=q('.krv'),pad=kPad(inp,{vars:[]}),W=q('.kw2'),gv=q('.kgv'),kp=q('.kprev'),ab=o0.ansBtn||q('.kans'),wide=()=>root.clientWidth>=700,stage=v=>W.dataset.stage=v,
+  fbs=(el,cls,c,h)=>{el.hidden=false;el.className=`fb ${cls} ${c}`;el.innerHTML=`${ic(c==='good'?'check':'alert')}<span>${h}</span>`};
+ q('.kfield').after(pad);gv.addEventListener('toggle',()=>{if(!gv.open&&wide())gv.open=true});
  let o,n,truth,mine,r,marks,done,seen;const V=()=>'ABCD'.slice(0,n),rc=m=>{const cv=n===4?2:n-1;return[bitsOf(m>>cv,n-cv),bitsOf(m&((1<<cv)-1),cv)]};
- const drawT=hl=>{if(o.given==='expr'){tb.innerHTML=`<p class="exbig">S = ${X(o.expr)}</p>`;return}const v=V().split('');tb.innerHTML=`<div class="kwt" style="--tc:${n+2}"><div class="r h"><span>#</span>${v.map(x=>`<span>${x}</span>`).join('')}<span>S</span></div>${[...Array(1<<n).keys()].map(m=>`<div class="r${m===hl?' src':''}" data-m="${m}"><span>${m+1}</span>${v.map((x,i)=>`<span>${m>>(n-1-i)&1}</span>`).join('')}<span><b>${truth.has(m)?1:0}</b></span></div>`).join('')}</div>`};
+ const drawT=hl=>{if(o.given==='expr'){tb.innerHTML=`<p class="exbig">S = ${X(o.expr)}</p>`;return}const v=V().split('');tb.innerHTML=`<div class="kwt" style="--tc:${n+2}"><div class="r h"><span>#</span>${v.map(x=>`<span>${x}</span>`).join('')}<span>S</span></div>${[...Array(1<<n).keys()].map(m=>`<div class="r${m===hl?' src':''}" data-m="${m}"><span>${m+1}</span>${v.map((x,i)=>`<span>${m>>(n-1-i)&1}</span>`).join('')}<span><b${truth.has(m)?' class="one"':''}>${truth.has(m)?1:0}</b></span></div>`).join('')}</div>`};
  const drawM=hl=>{gr.innerHTML=kHTML(n,mine,{nosm:true});marks.forEach(m=>gr.querySelector(`.kc[data-m="${m}"]`)?.classList.add('bad'));if(hl!=null)gr.querySelector(`.kc[data-m="${hl}"]`)?.classList.add('hlc')};
  const load=o1=>{o=o1;n=o.n;truth=o.truth;r=kSolve(n,truth);mine=new Set();marks=new Set();done=false;seen=false;host.dataset.ones=JSON.stringify([...truth]);host.dataset.p1='';
   q('.kp1').innerHTML=o.given==='expr'?'Descubra em quais células <code>S</code> vale <code>1</code> e toque nelas. Cada termo da soma cobre algumas células. Célula vazia vale <code>0</code>.':'Toque nas células que valem <code>1</code>. Célula vazia vale <code>0</code>.';
-  ph2.hidden=true;inp.value='';q('.kprev').innerHTML='';fb.hidden=true;mf.hidden=true;rv.hidden=true;pad.setVars(V().split(''));drawT();drawM()};
- const say=(c,h)=>{mf.hidden=false;mf.className='fb kmfb '+c;mf.innerHTML=h};
+  stage('1');gv.open=!(n===4&&matchMedia('(max-width:600px)').matches);ph2.hidden=true;inp.value='';disp();fb.hidden=true;mf.hidden=true;rv.hidden=true;pad.setVars(V().split(''));drawT();drawM()};
+ const say=(c,h)=>fbs(mf,'kmfb',c,h);
+ const disp=()=>{const v=inp.value.trim();if(!v){kp.innerHTML='<span class="kph">Toque nas teclas para montar S</span>';return}try{kp.innerHTML='S = '+H(P(inp.value))}catch(err){kp.innerHTML=`<span class="err">${err.message}</span>`}};
  gr.addEventListener('click',e=>{const c=e.target.closest('.kc[data-m]');if(!c||done)return;const m=+c.dataset.m;mine.has(m)?mine.delete(m):mine.add(m);marks.clear();mf.hidden=true;drawT();drawM();gr.querySelector(`.kc[data-m="${m}"]`)?.focus()});
  q('.kmchk').addEventListener('click',()=>{if(done)return;const W=kDiff(n,truth,mine);marks=W;drawM();
-  if(!W.size){done=true;say('good','<b>Mapa certo.</b> Cada <code>1</code> está na célula certa. Agora simplifique.');burst(mf,{size:.65});ph2.hidden=false;delete host.dataset.p1;return}
+  if(!W.size){done=true;say('good','<b>Mapa certo.</b> Cada <code>1</code> está na célula certa.');stage('2');if(!wide())gv.open=false;burst(mf,{size:.65});ph2.hidden=false;delete host.dataset.p1;return}
   const sw=kSwap(n,truth,mine),s=W.size===1?'':'s';
   say('bad',`<b>${W.size} célula${s} errada${s}.</b> As marcadas em vermelho estão trocadas.`+(sw?` Parece que você usou a ordem <code>00, 01, 10, 11</code> ${sw==='col'?'nas colunas':sw==='row'?'nas linhas':'nas linhas e nas colunas'}. No mapa, a ordem é <code>00, 01, 11, 10</code>.`:''))});
  q('.khint').addEventListener('click',()=>{if(done)return;const m=[...truth].sort((a,b)=>a-b).find(x=>!mine.has(x));marks.clear();
@@ -1549,15 +1664,15 @@ function kWork(root,o0){
   if(o.given==='expr'){const env=Object.fromEntries(V().split('').map((v,i)=>[v,m>>(n-1-i)&1])),a=P(o.expr),t=(a.t==='or'?a.k:[a]).find(x=>ev(x,env)),tv=VS(t);
    say('bad',`Falta um <code>1</code>. O termo <code>${H(t)}</code> vale <code>1</code> quando ${tv.map(v=>`<code>${v}=${env[v]}</code>`).join(', ')}${tv.length<n?' (as outras letras podem valer qualquer coisa)':''}. A célula <code>${bitsOf(m,n)}</code> é uma delas. ${pos}`);return}
   say('bad',`Falta um <code>1</code>: linha <code>${m+1}</code> da tabela (${V().split('').map((v,i)=>`${v}=${m>>(n-1-i)&1}`).join(', ')}). ${pos}`+(n===3?' Com 3 variáveis, a linha <code>A=0</code> recebe <code>S1 S2 S4 S3</code>.':''))});
- inp.addEventListener('input',()=>{const p=q('.kprev');if(!inp.value.trim()){p.innerHTML='';return}try{p.innerHTML='Você escreveu: S = '+H(P(inp.value))}catch(err){p.innerHTML=`<span class="err">${err.message}</span>`}});
- const check=()=>{fb.hidden=false;let u;try{u=P(inp.value)}catch(err){fb.className='fb kfb bad';fb.textContent=err.message;return}
+ inp.addEventListener('input',disp);
+ const check=()=>{fb.hidden=false;let u;try{u=P(inp.value)}catch(err){fbs(fb,'kfb','bad',err.message);return}
   const d=same(u,P(r.expr));
-  if(d){const m=V().split('').reduce((s,v)=>s*2+(d[v]|0),0);fb.className='fb kfb bad';fb.innerHTML=`<b>Ainda não.</b> Na célula ${m} (<code>${V().split('').map(v=>`${v}=${d[v]|0}`).join(', ')}</code>) o mapa tem ${truth.has(m)?1:0}, mas a sua expressão dá ${ev(u,d)}.`;return}
-  const L=nl(u);if(L<=r.lits){fb.className='fb kfb good';fb.innerHTML='<b>Certo, e na forma mínima.</b>';fb.scrollIntoView({block:'nearest'});if(!seen){burst(fb);o.onSolved?.()}}
-  else{fb.className='fb kfb warn';fb.innerHTML=`<b>Certo, mas dá para simplificar.</b> A forma mínima tem ${r.terms.length} termo${r.terms.length===1?'':'s'} e ${r.lits} letra${r.lits===1?'':'s'}. Você usou ${L}. Procure grupos maiores.`}};
+  if(d){const m=V().split('').reduce((s,v)=>s*2+(d[v]|0),0);fbs(fb,'kfb','bad',`<b>Ainda não.</b> Na célula ${m} (<code>${V().split('').map(v=>`${v}=${d[v]|0}`).join(', ')}</code>) o mapa tem ${truth.has(m)?1:0}, mas a sua expressão dá ${ev(u,d)}.`);return}
+  const L=nl(u);if(L<=r.lits){stage('3');fbs(fb,'kfb','good','<b>Certo, e na forma mínima.</b>');if(!seen){if(o.onSolved){fb.hidden=true;o.onSolved()}else{fb.scrollIntoView({block:'nearest'});burst(fb)}}}
+  else fbs(fb,'kfb','warn',`<b>Certo, mas dá para simplificar.</b> A forma mínima tem ${r.terms.length} termo${r.terms.length===1?'':'s'} e ${r.lits} letra${r.lits===1?'':'s'}. Você usou ${L}. Procure grupos maiores.`)};
  q('.kchk').addEventListener('click',check);inp.addEventListener('keydown',e=>{if(e.key==='Enter')check()});
- q('.kans').addEventListener('click',()=>{gr.innerHTML=kHTML(n,truth,{ro:true,groups:true,nosm:true});drawT();mf.hidden=true;ph2.hidden=true;done=true;
-  rv.hidden=false;rv.className='fb krv';rv.innerHTML=`<b>Resposta: S = ${X(o.answer||r.expr)}</b>${kTerms(n,r)}${o.note?`<p class="small">${o.note}</p>`:''}`;if(!seen){seen=true;o.onReveal?.()}});
+ ab.onclick=()=>{stage('rv');gr.innerHTML=kHTML(n,truth,{ro:true,groups:true,nosm:true});drawT();mf.hidden=true;ph2.hidden=true;done=true;
+  rv.hidden=false;rv.className='fb krv';rv.innerHTML=`<div><span class="kzh">Resposta</span><b class="exbig">S = ${X(o.answer||r.expr)}</b></div>${kTerms(n,r)}${o.note?`<p class="small">${o.note}</p>`:''}`;if(!seen){seen=true;o.onReveal?.()}rv.scrollIntoView({block:'nearest'})};
  q('.knew')?.addEventListener('click',o0.onNew);load(o0);return{load}}
 {const el=$('ktr');let n=3;
  const nw=()=>w.load({n,truth:kGen(n)}),w=kWork(el.querySelector('.kwk'),{host:el,inputId:'kin',n,truth:kGen(n),revealLabel:'Mostrar os grupos',onNew:nw});
