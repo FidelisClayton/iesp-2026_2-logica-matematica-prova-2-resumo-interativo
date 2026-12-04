@@ -202,9 +202,15 @@ table{border-collapse:collapse}
 .opt.right{background:color-mix(in oklch,var(--ok) 16%,var(--card));border-color:var(--ok)}
 .opt.wrong{background:color-mix(in oklch,var(--danger) 13%,var(--card));border-color:var(--danger)}
 @media (hover:hover) and (pointer:fine){.opt:hover:not(:disabled){border-color:var(--line)}}
-.fb{padding:12px 14px;border-radius:12px;font-size:16px}
-.fb.good{background:color-mix(in oklch,var(--ok) 12%,var(--card))}
-.fb.bad{background:color-mix(in oklch,var(--danger) 10%,var(--card))}
+.fb{padding:12px 14px;border-radius:12px;font-size:16px;background:var(--bg2)}
+.fb.good{background:color-mix(in oklab,var(--ok) 17%,var(--card));box-shadow:inset 3px 0 0 var(--ok)}
+.fb.warn{background:color-mix(in oklab,var(--warn) 14%,var(--card));box-shadow:inset 3px 0 0 var(--warn)}
+.fb.bad{background:color-mix(in oklab,var(--danger) 12%,var(--card));box-shadow:inset 3px 0 0 var(--danger)}
+.fb.good>b:first-child{color:color-mix(in oklab,var(--ok) 72%,var(--ink))}
+.fb.warn>b:first-child{color:color-mix(in oklab,var(--warn) 72%,var(--ink))}
+.fb.bad>b:first-child{color:color-mix(in oklab,var(--danger) 72%,var(--ink))}
+.fb.good>svg.i{color:var(--ok)}
+.kph2{display:grid;gap:10px}
 .mini{display:flex;flex-wrap:wrap;gap:6px;margin-block:6px 10px}
 .mini span{display:grid;justify-items:center;gap:2px;padding:8px 12px;border-radius:10px;background:var(--bg2)}
 .mini small{font-size:13px;color:var(--ink2);font-weight:500}
@@ -304,6 +310,10 @@ footer{font-size:14px;color:var(--ink2)}
 #kw [data-m],#kw .kwtx code,#kw .kterm,#ktr [data-m],#ktr .kterm,#kbox .kterm,#kbox [data-m]{transition:background-color 120ms ease,box-shadow 120ms ease}
 #kw .xhl,#ktr .xhl,#kbox .xhl{background:color-mix(in oklch,var(--accent) 26%,var(--card));box-shadow:0 0 0 2px var(--accent)}
 #kw .kc.xhl,#ktr .kc.xhl,#kbox .kc.xhl{box-shadow:inset 0 0 0 2.5px var(--xh,var(--accent));background:color-mix(in oklch,var(--xh,var(--accent)) 22%,var(--card))}
+#kdlg [data-m]{transition:background-color 120ms ease,box-shadow 120ms ease}
+#kdlg .xhl{background:color-mix(in oklch,var(--accent) 26%,var(--card));box-shadow:0 0 0 2px var(--accent)}
+#kdlg .kc.xhl{box-shadow:inset 0 0 0 2.5px var(--xh,var(--accent));background:color-mix(in oklch,var(--xh,var(--accent)) 22%,var(--card))}
+#kdlg .kterm.xhl{box-shadow:none;border-radius:8px;background:color-mix(in oklch,var(--g,var(--accent)) 18%,var(--card))}
 #kw .kterm.xhl,#ktr .kterm.xhl,#kbox .kterm.xhl{box-shadow:none;border-radius:8px;background:color-mix(in oklch,var(--g,var(--accent)) 18%,var(--card))}
 .kwm{display:inline-flex;align-items:baseline;gap:1px;white-space:nowrap;font-size:.8em;padding-top:12px}
 .kcols span:has(.kl),.krows span:has(.kl){display:flex;gap:5px;align-items:baseline;justify-content:center;padding-top:4px}
@@ -350,10 +360,66 @@ footer{font-size:14px;color:var(--ink2)}
 html[data-kb] .wa{animation:none}
 @media (prefers-reduced-motion:reduce){.wa{animation:wfade 200ms ease-out backwards;animation-delay:0ms}}
 .kexg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-block:8px 16px}
-.kex{display:grid;gap:6px;align-content:start;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.kex{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;align-content:start;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:transform 160ms ease-out,border-color 150ms ease,background-color 150ms ease}
+.kex:active{transform:scale(.97)}
+.kex:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.kex:hover{background:var(--bg2)}}
 .kex b{font-size:13px;color:var(--ink2)}
 .kex .exbig{font-size:18px}
-.kex .btn{justify-self:start;background:var(--bg2)}
+.kxh{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:24px}
+.kex .ks{font-size:12px;padding:2px 9px}.kex .ks:empty{display:none}
+.kex .ks.ok{background:color-mix(in oklab,var(--ok) 16%,var(--card));color:color-mix(in oklab,var(--ok) 70%,var(--ink))}
+.kgo{font-size:14px;font-weight:600;color:var(--accent);min-height:24px;display:flex;align-items:center}
+@media (pointer:coarse){.kex{min-height:44px}}
+
+/* expression keypad */
+.kpad{display:grid;gap:8px;max-width:520px}
+.kpg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.kpk{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;display:grid;place-items:center;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font:600 18px/1 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:transform 160ms ease-out,background-color 150ms ease}
+.kpk.v{background:var(--card);color:var(--accent)}
+.kpk.w2{grid-column:span 2;font-size:15px;font-weight:500;font-family:inherit}
+.kpk:active{transform:scale(.97)}
+.kpk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.kpk:hover{background:color-mix(in oklch,var(--ink) 9%,var(--bg2))}}
+@media (pointer:coarse){.kpk{min-height:46px}}
+.kpt{all:unset;cursor:pointer;justify-self:start;font-size:14px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.kpt[aria-pressed=true]{color:var(--accent)}
+.kpt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* workbench dialog */
+html.kdlock{overflow:hidden;scrollbar-gutter:stable}
+dialog.kd{box-sizing:border-box;padding:0;margin:auto;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);width:min(980px,calc(100vw - 32px));max-width:none;max-height:90vh;overflow:hidden;overscroll-behavior:contain;box-shadow:0 24px 64px oklch(0 0 none / .22),0 4px 12px oklch(0 0 none / .08)}
+dialog.kd[open]{display:flex;flex-direction:column;animation:kdin 240ms var(--ease)}
+dialog.kd.kdclosing{animation:kdout 160ms ease-in forwards}
+.kd::backdrop{background:oklch(0 0 none / .42)}
+.kd[open]::backdrop{animation:kdbg 240ms ease-out}
+.kd.kdclosing::backdrop{animation:kdbgo 160ms ease-in forwards}
+@keyframes kdin{from{opacity:0;transform:translateY(12px) scale(.98)}}
+@keyframes kdout{to{opacity:0;transform:translateY(8px) scale(.99)}}
+@keyframes kdbg{from{opacity:0}}
+@keyframes kdbgo{to{opacity:0}}
+@keyframes kdfade{from{opacity:0}}
+@keyframes kdfadeo{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){dialog.kd[open]{animation-name:kdfade}dialog.kd.kdclosing{animation-name:kdfadeo}}
+html[data-kb] dialog.kd,html[data-kb] .kd::backdrop{animation:none!important}
+.kdh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 22px;border-block-end:1px solid var(--line);background:var(--bg)}
+.kdh b{font-size:18px;outline:none}
+.kdx{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:99px;font-size:18px;color:var(--ink2);background:var(--bg2);transition:transform 160ms ease-out,background-color 150ms ease}
+.kdx:active{transform:scale(.97)}.kdx:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kdb{flex:1;min-height:0;overflow:auto;padding:20px 22px;display:grid;gap:16px;align-content:start;-webkit-overflow-scrolling:touch}
+.kdb>.kwk{display:grid;gap:16px;min-width:0}
+.kdb .kgiven{display:grid;gap:6px}
+.kdf{flex:none;display:flex;justify-content:space-between;gap:10px;padding:10px 22px;border-block-start:1px solid var(--line);background:var(--bg)}
+.kok{display:grid;gap:8px;justify-items:start;grid-template-columns:minmax(0,1fr)}
+.kok code,.krv code{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.kok b{font-size:18px}
+@media (max-width:600px){
+dialog.kd{width:100%;max-width:100%;height:100dvh;max-height:none;margin:0;border:0;border-radius:0}
+.kdh{padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
+.kdb{padding:16px max(16px,env(safe-area-inset-right)) 20px max(16px,env(safe-area-inset-left))}
+.kdf{padding:10px max(16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.kdf .btn{flex:1}
+}
 #kbox{scroll-margin-block-start:calc(72px + env(safe-area-inset-top,0px))}
 .kcols span,.krows span{align-content:center}
 .kc{all:unset;position:relative;display:grid;place-items:center;background:var(--card);font-size:22px;font-weight:700;color:var(--ink2)}
@@ -449,7 +515,7 @@ html[data-kb] .swap{animation:none}
 .kcols span.hh,.krows span.hh{background:color-mix(in oklch,var(--g,var(--accent)) 16%,transparent);border-radius:8px;color:var(--ink)}
 .hb.fix{text-decoration:underline 2px var(--g,var(--accent));text-underline-offset:4px}
 .hb.chg{opacity:.35}
-:is(#kw,#ktr,#kbox) :is(.kcols,.krows) .xhl{background:color-mix(in oklch,var(--xh,var(--accent)) 20%,transparent);box-shadow:none;border-radius:8px;color:var(--ink)}
+:is(#kw,#ktr,#kbox,#kdlg) :is(.kcols,.krows) .xhl{background:color-mix(in oklch,var(--xh,var(--accent)) 20%,transparent);box-shadow:none;border-radius:8px;color:var(--ink)}
 /* ---- polish 2: phones ---- */
 .stpn,.scroll{--ml:0px;--mr:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--ml),#000 calc(100% - var(--mr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--ml),#000 calc(100% - var(--mr)),transparent)}
 :is(.stpn,.scroll)[data-l="1"]{--ml:28px}
@@ -764,7 +830,7 @@ footer{font-size:13px}
 </div>
 <div class="panel" id="kex">
 <div class="kicker"><svg class="i"><use href="#i-book"/></svg><h3>Exemplos das aulas</h3></div>
-<p class="small">Cada botão abre o exemplo no mapa acima. Compare os grupos com a resposta do vídeo.</p>
+<p class="small">Toque num exemplo para resolvê-lo numa bancada: monte o mapa, simplifique e compare com a resposta do vídeo. O mapa acima não muda.</p>
 <h4>Aula 09 · 2 variáveis</h4><div class="kexg" data-a="9"></div>
 <h4>Aula 10 · 3 e 4 variáveis</h4><div class="kexg" data-a="10"></div>
 </div>
@@ -779,18 +845,7 @@ footer{font-size:13px}
 </div>
 <div class="panel" id="ktr">
 <div class="row" style="justify-content:space-between"><div class="kicker"><svg class="i"><use href="#i-hand"/></svg><h3>Treino: da tabela-verdade ao mapa simplificado</h3></div><div class="seg" role="group" aria-label="Variáveis do treino"></div></div>
-<div class="grid2" style="align-items:start">
-<div style="display:grid;gap:8px"><b>1. Monte o mapa</b><p class="small">Toque nas células que valem <code>1</code>. Célula vazia vale <code>0</code>.</p><div class="kttab"></div></div>
-<div style="display:grid;gap:10px;align-content:start"><div class="kgrid"></div>
-<div class="row"><button class="btn pbtn kmchk">Conferir o mapa</button><button class="btn khint">Dica</button><button class="btn knew">Outra tabela</button></div>
-<div class="fb kmfb" hidden></div></div>
-</div>
-<div class="kph2" hidden style="display:grid;gap:10px"><b>2. Agora simplifique</b>
-<label for="kin" class="small">Escreva a soma de produtos. Use <code>·</code> para <code>E</code>, <code>+</code> para <code>OU</code> e <code>!</code> para a barra. Exemplo: <code>!A·C+B</code></label>
-<input id="kin" class="inp" autocomplete="off" spellcheck="false" placeholder="Ex.: !B+A·C">
-<p class="prev ex kprev"></p>
-<div class="row"><button class="btn pbtn kchk">Conferir</button><button class="btn kans">Mostrar os grupos</button></div>
-<div class="fb kfb" hidden></div></div>
+<div class="kwk"></div>
 </div>
 <button class="got" data-part="karnaugh"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
 </div></section>
@@ -852,6 +907,7 @@ footer{font-size:13px}
 </div></section>
 
 <div id="hc" role="tooltip"><b></b><p></p></div>
+<dialog class="kd" id="kdlg" aria-labelledby="kdt"><div class="kdh"><b id="kdt" tabindex="-1"></b><button type="button" class="kdx" aria-label="Fechar">✕</button></div><div class="kdb"></div><div class="kdf"><button type="button" class="btn kdp">← Anterior</button><button type="button" class="btn kdn">Próximo →</button></div></dialog>
 
 <script>
 {
@@ -947,19 +1003,45 @@ function group(el,defs,o={}){const asts=defs.map(d=>P(d.x));const vs=[...new Set
  draw();return{env,draw,vs,asts}}
 
 /* multiple choice quiz, one question at a time */
-function mcq(el,items){let i=0,ok=0,done=false;
+function mcq(el,items,win){let i=0,ok=0,done=false;
  const r=()=>{const it=items[i],o=it.o||['0','1'];el.innerHTML=`<div class="qhead"><span class="pill gray">${i+1} de ${items.length}</span><span class="small">${ok} certas</span></div><div class="qq swap">${it.q}</div><div class="opts">${o.map((t,j)=>`<button class="opt" data-j="${j}">${t}</button>`).join('')}</div><div class="fb" hidden></div><div class="row"><button class="btn nx" hidden></button></div>`};
  el.addEventListener('click',e=>{const b=e.target.closest('.opt');
   if(b&&!done){done=true;const j=+b.dataset.j,it=items[i],right=j===it.a;if(right)ok++;
    el.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(k===it.a)x.classList.add('right');else if(k===j)x.classList.add('wrong')});
    const fb=el.querySelector('.fb');fb.hidden=false;fb.className='fb '+(right?'good':'bad');fb.innerHTML=`<b>${right?'Certo.':'Ainda não.'}</b> ${it.why}`;
    el.querySelector('.qhead .small').textContent=`${ok} certas`;
-   const nx=el.querySelector('.nx');nx.hidden=false;nx.textContent=i<items.length-1?'Próxima':`Fim: ${ok} de ${items.length}. Recomeçar`;nx.focus({preventScroll:true});return}
+   const nx=el.querySelector('.nx');nx.hidden=false;nx.textContent=i<items.length-1?'Próxima':`Fim: ${ok} de ${items.length}. Recomeçar`;nx.focus({preventScroll:true});if(win&&i===items.length-1&&ok/items.length>=win)burst(fb);return}
   if(e.target.closest('.nx')){if(i<items.length-1)i++;else{i=0;ok=0}done=false;r()}});
  r()}
+/* confetti: a new burst replaces a running one (never two at once), never with reduced motion or keyboard use */
+let bTimer=0,bPs=[];
+function burst(el,{size=1}={}){const rt=document.documentElement;
+ if(rt.hasAttribute('data-kb')||matchMedia('(prefers-reduced-motion:reduce)').matches||!el.animate)return;
+ const r=el.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;
+ const x0=r.left+r.width/2,y0=Math.min(Math.max(r.top,8),innerHeight-8),host=el.closest('dialog')||document.body,col=['var(--accent)','var(--ok)','var(--warn)','oklch(0.7 0.16 340)'],ps=[];
+ clearTimeout(bTimer);bPs.forEach(p=>p.remove());
+ for(let i=0;i<Math.round(28*size);i++){const p=document.createElement('i'),w=4+Math.random()*3,rd=Math.random()<.4,a=-Math.PI/2+(Math.random()-.5)*2.2,d=(55+Math.random()*85)*Math.max(size,.8),dx=Math.cos(a)*d,dy=Math.sin(a)*d,rot=(Math.random()-.5)*540;
+  p.style.cssText=`position:fixed;left:0;top:0;width:${w}px;height:${rd?w:w*1.6}px;border-radius:${rd?'50%':'1px'};background:${col[i%4]};pointer-events:none;z-index:9999`;
+  host.appendChild(p);ps.push(p);
+  p.animate([{transform:`translate(${x0}px,${y0}px) rotate(0)`,opacity:1,easing:'cubic-bezier(.23,1,.32,1)'},{transform:`translate(${x0+dx}px,${y0+dy}px) rotate(${rot/2}deg)`,opacity:1,offset:.45,easing:'ease-in'},{transform:`translate(${x0+dx*1.12}px,${y0+dy+90}px) rotate(${rot}deg)`,opacity:0}],{duration:700+Math.random()*200,fill:'forwards'})}
+ bPs=ps;bTimer=setTimeout(()=>{ps.forEach(p=>p.remove());bPs=[]},950)}
 const seg=(el,labels,cur,on)=>{el.innerHTML=labels.map((l,i)=>`<button type="button" aria-pressed="${i===cur}" data-i="${i}">${l}</button>`).join('');
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));on(+b.dataset.i)})};
 const X=s=>H(P(s));
+/* on-screen expression keypad under an input read by P; on touch it keeps the phone keyboard closed unless the student asks for it */
+function kPad(inp,{vars=['A','B','C','D']}={}){
+ const pad=document.createElement('div'),coarse=matchMedia('(pointer:coarse)').matches;let own=coarse;
+ pad.className='kpad';pad.setAttribute('role','group');pad.setAttribute('aria-label','Teclado de expressão');
+ const K=(h,t,l,c='')=>`<button type="button" class="kpk ${c}" data-t="${t}"${l?` aria-label="${l}"`:''}>${h}</button>`;
+ const draw=vs=>{pad.innerHTML=`<div class="kpg">${vs.map(v=>K(v,v,'','v')).join('')}${K('·','·','E')}${K('+','+','OU')}${K('⊕','⊕','ou exclusivo')}${K('<span class="ov">x</span>','!','barra (negação)')}${K('(','(','abre parênteses')}${K(')',')','fecha parênteses')}${K('⌫','del','apagar')}${K('limpar','clr','','w2')}</div>${coarse?`<button type="button" class="kpt" aria-pressed="${!own}">${own?'Usar o teclado do celular':'Usar o teclado da tela'}</button>`:''}`;
+  if(coarse)inp.setAttribute('inputmode',own?'none':'text')};
+ pad.addEventListener('mousedown',e=>e.preventDefault());
+ pad.addEventListener('click',e=>{if(e.target.closest('.kpt')){own=!own;draw(pad.vs);if(!own)inp.focus();return}
+  const b=e.target.closest('.kpk');if(!b)return;const t=b.dataset.t;inp.focus({preventScroll:true});
+  let a=inp.selectionStart??inp.value.length,z=inp.selectionEnd??a;
+  if(t==='clr')inp.value='';else if(t==='del'){if(a===z&&a>0)a--;inp.setRangeText('',a,z,'end')}else inp.setRangeText(t,a,z,'end');
+  inp.dispatchEvent(new Event('input',{bubbles:true}))});
+ pad.setVars=vs=>{pad.vs=vs;draw(vs)};pad.setVars(vars);inp.insertAdjacentElement('afterend',pad);return pad}
 
 /* ================= Glossary ================= */
 const GL={
@@ -1126,8 +1208,8 @@ mcq($('q-ex'),[
 
 /* ================= 6 Ler circuito ================= */
 {const C=[{x:'A+!B',t:'Exemplo 3'},{x:'!(!(A+B)+!(C·D))',t:'Exercício 04'},{x:'!(A^B)^(B·C)',t:'Exercício 05'},{x:'!(!(A·B)+!(C·D))',t:'Exercício final 2'}];
- const el=$('ler-box'),inp=$('lin');let cur=0;
- const show=i=>{cur=i;el.querySelector('.lcirc').innerHTML=circ(P(C[i].x),{},{plain:true,k:1.5});inp.value='';el.querySelector('.lprev').innerHTML='';el.querySelector('.lfb').hidden=true;el.querySelector('.lans').hidden=true};
+ const el=$('ler-box'),inp=$('lin');let cur=0;const pd=kPad(inp);
+ const show=i=>{cur=i;pd.setVars(VS(P(C[i].x)));el.querySelector('.lcirc').innerHTML=circ(P(C[i].x),{},{plain:true,k:1.5});inp.value='';el.querySelector('.lprev').innerHTML='';el.querySelector('.lfb').hidden=true;el.querySelector('.lans').hidden=true};
  seg(el.querySelector('.seg'),C.map(c=>c.t),0,show);
  inp.addEventListener('input',()=>{const p=el.querySelector('.lprev');if(!inp.value.trim()){p.innerHTML='';return}try{p.innerHTML='Você escreveu: S = '+H(P(inp.value))}catch(err){p.innerHTML=`<span class="err">${err.message}</span>`}});
  const check=()=>{const fb=el.querySelector('.lfb');fb.hidden=false;let u;try{u=P(inp.value)}catch(err){fb.className='fb lfb bad';fb.textContent=err.message;return}
@@ -1162,7 +1244,7 @@ group($('g-s1'),[{x:'A·B+C'}],{inter:true,env:{A:1,B:1,C:0},k:1.3});
  show(0);}
 {const el=$('calc'),inp=$('cin'),err=el.querySelector('.cerr'),box=el.querySelector('.cgrp');const env={};
  const run=()=>{try{const a=P(inp.value);if(VS(a).length>4)throw new Error('Use no máximo 4 letras.');err.hidden=true;group(box,[{x:inp.value}],{env,inter:true})}catch(e){err.hidden=false;err.textContent=e.message}};
- inp.addEventListener('input',run);run();}
+ kPad(inp);inp.addEventListener('input',run);run();}
 
 /* ================= 8 Karnaugh ================= */
 const pc=x=>x.toString(2).replace(/0/g,'').length;
@@ -1213,23 +1295,44 @@ const kTerms=(n,r)=>r.terms.length&&r.expr!=='1'?r.terms.map((t,i)=>kT(n,r.lit,t
   n=Math.max(2,...vs.map(v=>'ABCD'.indexOf(v)+1));ones=new Set(envs('ABCD'.slice(0,n).split('')).map((e,m)=>ev(a,e)?m:-1).filter(m=>m>=0));
   sg.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n-2));msg.textContent=`Carreguei a expressão ${$('cin').value} com ${n} variáveis.`;draw()}catch(err){msg.textContent=err.message}});
 
- const EXS=[[9,'1',2,'00,01,10,11→1,0,1,0',[0,2],'!B'],[9,'2',2,'0,1,0,1',[1,3],'B'],[9,'3',2,'1,1,0,0',[0,1],'!A'],
-  [9,'4',2,'1,1,1,0',[0,1,2],'!A+!B','Dois pares que se sobrepõem. Um grupo de 3, ou em L, está errado. Curiosidade (não é exigido): por De Morgan, <code>!A+!B</code> é a <code>NAND</code>, <code>!(A·B)</code>.'],
-  [9,'5',2,'0,1,1,0',[1,2],'!A·B+A·!B','Os dois <code>1</code> estão na diagonal: não dá para agrupar, então não simplifica. Curiosidade (não é exigido): é a tabela da <code>XOR</code>, <code>A ⊕ B</code>.'],
-  [9,'6',2,'',[2,3],'A','O enunciado dá a expressão <code>S = A·B + A·!B</code>. Os <code>1</code> ficam em <code>11</code> e <code>10</code>.'],
+ const EXS=[[9,'1',2,'',[0,2],'!B'],[9,'2',2,'',[1,3],'B'],[9,'3',2,'',[0,1],'!A'],
+  [9,'4',2,'',[0,1,2],'!A+!B','Dois pares que se sobrepõem. Um grupo de 3, ou em L, está errado. Curiosidade (não é exigido): por De Morgan, <code>!A+!B</code> é a <code>NAND</code>, <code>!(A·B)</code>.'],
+  [9,'5',2,'',[1,2],'!A·B+A·!B','Os dois <code>1</code> estão na diagonal: não dá para agrupar, então não simplifica. Curiosidade (não é exigido): é a tabela da <code>XOR</code>, <code>A ⊕ B</code>.'],
+  [9,'6',2,'A·B+A·!B',[2,3],'A','Os <code>1</code> ficam em <code>11</code> e <code>10</code>.'],
   [10,'1',3,'',[1,2,3,4,5,6,7],'A+B+C','Todas as células com <code>1</code>, menos <code>000</code>: três quartetos que se sobrepõem.'],
   [10,'2',3,'',[2,3,6,7,5],'B+A·C'],[10,'3',3,'',[4,5,7,6],'A','A linha inteira de <code>A</code> é um quarteto.'],
   [10,'4',3,'',[1,5,4,7,6],'!B·C+A'],[10,'5',3,'',[7],'A·B·C','Um <code>1</code> sozinho é um grupo de 1 e usa as 3 letras.'],
-  [10,'6',4,'',[3,4,5,8,9,10,11,15],'A·C·D+A·!B+!A·B·!C+!B·C·D','O grupo <code>!B·C·D</code> (células <code>0011</code> e <code>1011</code>) dá a volta de cima para baixo.']];
- const bin=(m,b)=>m.toString(2).padStart(b,'0');
- EXS.forEach(([a,k,nn,,ms,ans,note])=>{const r=kSolve(nn,new Set(ms));
-  console.assert(!same(P(r.expr),P(ans))&&r.lits===nl(P(ans)),'kex solver differs from video',a,k,r.expr,ans);
-  const box=document.querySelector(`#kex .kexg[data-a="${a}"]`),d=document.createElement('div');d.className='kex';
-  d.innerHTML=`<b>Exemplo ${k}${a==10&&nn===4?' · 4 variáveis':''}</b><span class="small"><code>1</code> nas células: ${ms.slice().sort((x,y)=>x-y).map(m=>`<code>${bin(m,nn)}</code>`).join(' ')}</span><span class="exbig">S = ${X(ans)}</span>${note?`<span class="small">${note}</span>`:''}<button type="button" class="btn">Abrir no mapa</button>`;
-  d.querySelector('button').addEventListener('click',()=>{n=nn;ones=new Set(ms);sg.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n-2));
-   el.querySelector('.kmsg').textContent=`Aberto: aula ${a}, exemplo ${k}.`;draw();el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
-  box.appendChild(d)});
- draw();}
+  [10,'6',4,'',[3,4,5,8,9,10,11,15],'A·C·D+A·!B+!A·B·!C+!B·C·D','O grupo <code>!B·C·D</code> (células <code>0011</code> e <code>1011</code>) dá a volta de cima para baixo.']
+ ].map(([a,k,n,expr,ms,ans,note])=>({a,k,n,expr,ms,ans,note}));
+ const bin=(m,b)=>m.toString(2).padStart(b,'0'),ST={},KS='lm2-kex';
+ try{Object.assign(ST,JSON.parse(localStorage.getItem(KS)||'{}'))}catch{}
+ const dlg=$('kdlg'),dt=$('kdt'),db=dlg.querySelector('.kdb'),bp=dlg.querySelector('.kdp'),bn=dlg.querySelector('.kdn'),rt=document.documentElement;let cur=0,opener=null,down=false;
+ const sid=e=>e.a+'-'+e.k,cards=[];
+ const paint=()=>EXS.forEach((e,i)=>{const p=cards[i].querySelector('.ks'),v=ST[sid(e)];p.className='pill ks '+(v==='ok'?'ok':'gray');p.textContent=v==='ok'?'Resolvido ✓':v==='seen'?'Resposta vista':''});
+ const setSt=(e,v)=>{if(ST[sid(e)]==='ok'&&v!=='ok')return;ST[sid(e)]=v;try{localStorage.setItem(KS,JSON.stringify(ST))}catch{}paint()};
+ const load=(i,focus)=>{cur=i;const e=EXS[i],wk=document.createElement('div');wk.className='kwk';db.replaceChildren(wk);
+  dt.textContent=`Aula ${String(e.a).padStart(2,'0')} · Exemplo ${e.k}`;bp.disabled=!i;bn.disabled=i===EXS.length-1;db.scrollTop=0;
+  kWork(wk,{host:dlg,n:e.n,truth:new Set(e.ms),given:e.expr?'expr':'table',expr:e.expr,answer:e.ans,note:e.note,
+   onReveal:()=>setSt(e,'seen'),
+   onSolved:()=>{setSt(e,'ok');const ok=document.createElement('div');ok.className='fb good kok';ok.setAttribute('role','status');
+    ok.innerHTML=`<b>Resolvido</b><span>Você montou o mapa e chegou na forma mínima: <code>S = ${X(e.ans)}</code>.</span>${i<EXS.length-1?'<button type="button" class="btn pbtn kon">Próximo exemplo</button>':''}`;
+    ok.querySelector('.kon')?.addEventListener('click',()=>load(cur+1,true));wk.querySelector('.kph2').after(ok);ok.scrollIntoView({block:'nearest'})}});
+  if(focus)dt.focus({preventScroll:true})};
+ const shut=()=>{if(!dlg.open||dlg.classList.contains('kdclosing'))return;if(rt.hasAttribute('data-kb')){dlg.close();return}dlg.classList.add('kdclosing');setTimeout(()=>dlg.close(),160)};
+ dlg.addEventListener('close',()=>{dlg.classList.remove('kdclosing');rt.classList.remove('kdlock');opener?.focus({preventScroll:true})});
+ dlg.addEventListener('cancel',e=>{e.preventDefault();shut()});
+ dlg.querySelector('.kdx').addEventListener('click',shut);
+ dlg.addEventListener('pointerdown',e=>{down=e.target===dlg});dlg.addEventListener('click',e=>{if(down&&e.target===dlg)shut();down=false});
+ bp.addEventListener('click',()=>load(cur-1,true));bn.addEventListener('click',()=>load(cur+1,true));
+ EXS.forEach((e,i)=>{const r=kSolve(e.n,new Set(e.ms));
+  console.assert(!same(P(r.expr),P(e.ans))&&r.lits===nl(P(e.ans)),'kex solver differs from video',e.a,e.k,r.expr,e.ans);
+  console.assert(!e.expr||envs('ABCD'.slice(0,e.n).split('')).every((v,m)=>ev(P(e.expr),v)===(e.ms.includes(m)?1:0)),'kex expression vs cells',e.a,e.k);
+  const box=document.querySelector(`#kex .kexg[data-a="${e.a}"]`),d=document.createElement('button');d.type='button';d.className='kex';
+  d.innerHTML=`<span class="kxh"><b>Exemplo ${e.k}${e.a==10&&e.n===4?' · 4 variáveis':''}</b><span class="pill ks"></span></span>${e.expr?`<span class="small">Expressão do enunciado</span><span class="exbig">S = ${X(e.expr)}</span>`:`<span class="small"><code>1</code> nas células: ${e.ms.slice().sort((x,y)=>x-y).map(m=>`<code>${bin(m,e.n)}</code>`).join(' ')}</span>`}<span class="kgo">Resolver →</span>`;
+  d.addEventListener('click',()=>{opener=d;load(i);rt.classList.add('kdlock');dlg.showModal()});
+  cards.push(d);box.appendChild(d)});
+ paint();
+draw();}
 {const KQ=[[2,[2,3],['B','A·B']],[3,[0,2,4,6],['C','!A·!C']],[4,[0,2,8,10],['!B','B·D']],[3,[3,6,7],['A·B·C','B']]];
  const CN=['azul','verde','laranja','vermelho'],K3=kSolve(3,new Set([1,5,4,7,6])),K4=kSolve(4,new Set([3,4,5,8,9,10,11,15])),t2=K4.terms[2];
  console.assert(K3.terms.length===2&&K4.terms.length===4&&new Set(K4.terms.map(K4.lit)).size===4,'kq groups');
@@ -1238,7 +1341,7 @@ const kTerms=(n,r)=>r.terms.length&&r.expr!=='1'?r.terms.map((t,i)=>kT(n,r.lit,t
  {q:'A linha <code>110</code> da tabela-verdade tem <code>S = 1</code>. Em qual célula do mapa de 3 variáveis vai esse <code>1</code>?',o:['linha A = 1, coluna 10','linha A = 1, coluna 11','linha A = 0, coluna 10'],a:0,why:'<code>A=1</code> escolhe a linha de baixo, e <code>BC=10</code> escolhe a coluna <code>10</code>, que é a última, depois da <code>11</code>.'}];
  mcq($('q-k'),[...KQ.map(([n,ms,ds],i)=>{const r=kSolve(n,new Set(ms));const o=[...ds];o.splice(i%3,0,r.expr);
   ds.forEach(d=>console.assert(same(P(d),P(r.expr)),'K distractor equals answer',d));
-  return{q:`${kHTML(n,new Set(ms),{static:true})}Qual é a forma mais simples?`,o:o.map(X),a:i%3,why:r.terms.map(t=>`Grupo de ${1<<(n-pc(t.mask))}:${kWhy(n,t,1)}`).join(' ')}}),...KC]);}
+  return{q:`${kHTML(n,new Set(ms),{static:true})}Qual é a forma mais simples?`,o:o.map(X),a:i%3,why:r.terms.map(t=>`Grupo de ${1<<(n-pc(t.mask))}:${kWhy(n,t,1)}`).join(' ')}}),...KC],1);}
 /* ---- walkthrough: state is a pure function of the frame index ---- */
 {const el=$('kw'),nav=el.querySelector('.stpn'),tx=el.querySelector('.kwtx'),st=el.querySelector('.kws'),root=document.documentElement;
  const LIT=(n,t)=>kSolve(n,new Set()).lit(t);
@@ -1410,29 +1513,55 @@ const kDiff=(n,t,m)=>new Set([...Array(1<<n).keys()].filter(x=>t.has(x)!==m.has(
 const kSwap=(n,t,m)=>n<3||kSame(t,m)?null:[['col',0,1],['row',1,0],['ambos',1,1]].find(([k,rb,cb])=>(n===4||k==='col')&&kSame(m,kPlace(n,t,rb,cb)))?.[0]||null;
 const kGen=n=>{const N=1<<n,[lo,hi]=n===2?[1,2]:[2,4];let t,r;for(let k=0;k<300;k++){t=new Set([...Array(N).keys()].filter(()=>Math.random()<.3+Math.random()*.35));if(t.size<1||t.size>N-1)continue;r=kSolve(n,t);if(r.terms.length>=lo&&r.terms.length<=hi)return t}
  do{t=new Set([...Array(N).keys()].filter(()=>Math.random()<.5))}while(t.size<1||t.size>N-1);return t};
-{const el=$('ktr'),inp=$('kin'),fb=el.querySelector('.kfb'),mf=el.querySelector('.kmfb'),sg=el.querySelector('.seg'),ph2=el.querySelector('.kph2'),tb=el.querySelector('.kttab'),gr=el.querySelector('.kgrid');
- let n=3,truth,mine,r,marks,done;const V=()=>'ABCD'.slice(0,n),rc=m=>{const cv=n===4?2:n-1;return[bitsOf(m>>cv,n-cv),bitsOf(m&((1<<cv)-1),cv)]};
- const drawT=hl=>{const v=V().split('');tb.innerHTML=`<div class="kwt" style="--tc:${n+2}"><div class="r h"><span>#</span>${v.map(x=>`<span>${x}</span>`).join('')}<span>S</span></div>${[...Array(1<<n).keys()].map(m=>`<div class="r${m===hl?' src':''}" data-m="${m}"><span>${m+1}</span>${v.map((x,i)=>`<span>${m>>(n-1-i)&1}</span>`).join('')}<span><b>${truth.has(m)?1:0}</b></span></div>`).join('')}</div>`};
+/* reusable workbench: phase 1 (map from a table or an expression), phase 2 (typed simplification), reveal */
+let kwc=0;
+function kWork(root,o0){
+ const host=o0.host||root,id=o0.inputId||'kwi'+(++kwc);
+ root.innerHTML=`<div class="grid2" style="align-items:start">
+<div style="display:grid;gap:8px"><b>1. Monte o mapa</b><p class="small kp1"></p><div class="kttab"></div></div>
+<div style="display:grid;gap:10px;align-content:start"><div class="kgrid"></div>
+<div class="row"><button type="button" class="btn pbtn kmchk">Conferir o mapa</button><button type="button" class="btn khint">Dica</button>${o0.onNew?'<button type="button" class="btn knew">Outra tabela</button>':''}</div>
+<div class="fb kmfb" hidden></div></div></div>
+<div class="kph2" hidden><b>2. Agora simplifique</b>
+<label for="${id}" class="small">Escreva a soma de produtos. Use <code>·</code> para <code>E</code>, <code>+</code> para <code>OU</code> e <code>!</code> para a barra. Exemplo: <code>!A·C+B</code></label>
+<input id="${id}" class="inp" autocomplete="off" spellcheck="false" placeholder="Ex.: !B+A·C">
+<p class="prev ex kprev"></p>
+<div class="row"><button type="button" class="btn pbtn kchk">Conferir</button></div>
+<div class="fb kfb" hidden></div></div>
+<div class="row"><button type="button" class="btn kans">${o0.revealLabel||'Mostrar resposta'}</button></div>
+<div class="fb krv" hidden></div>`;
+ const q=x=>root.querySelector(x),inp=q('input'),fb=q('.kfb'),mf=q('.kmfb'),ph2=q('.kph2'),tb=q('.kttab'),gr=q('.kgrid'),rv=q('.krv'),pad=kPad(inp,{vars:[]});
+ let o,n,truth,mine,r,marks,done,seen;const V=()=>'ABCD'.slice(0,n),rc=m=>{const cv=n===4?2:n-1;return[bitsOf(m>>cv,n-cv),bitsOf(m&((1<<cv)-1),cv)]};
+ const drawT=hl=>{if(o.given==='expr'){tb.innerHTML=`<p class="exbig">S = ${X(o.expr)}</p>`;return}const v=V().split('');tb.innerHTML=`<div class="kwt" style="--tc:${n+2}"><div class="r h"><span>#</span>${v.map(x=>`<span>${x}</span>`).join('')}<span>S</span></div>${[...Array(1<<n).keys()].map(m=>`<div class="r${m===hl?' src':''}" data-m="${m}"><span>${m+1}</span>${v.map((x,i)=>`<span>${m>>(n-1-i)&1}</span>`).join('')}<span><b>${truth.has(m)?1:0}</b></span></div>`).join('')}</div>`};
  const drawM=hl=>{gr.innerHTML=kHTML(n,mine,{nosm:true});marks.forEach(m=>gr.querySelector(`.kc[data-m="${m}"]`)?.classList.add('bad'));if(hl!=null)gr.querySelector(`.kc[data-m="${hl}"]`)?.classList.add('hlc')};
- const nw=()=>{truth=kGen(n);r=kSolve(n,truth);mine=new Set();marks=new Set();done=false;el.dataset.ones=JSON.stringify([...truth]);el.dataset.p1='';ph2.hidden=true;inp.value='';el.querySelector('.kprev').innerHTML='';fb.hidden=true;mf.hidden=true;drawT();drawM()};
- seg(sg,['2 variáveis','3 variáveis','4 variáveis'],1,i=>{n=i+2;nw()});
+ const load=o1=>{o=o1;n=o.n;truth=o.truth;r=kSolve(n,truth);mine=new Set();marks=new Set();done=false;seen=false;host.dataset.ones=JSON.stringify([...truth]);host.dataset.p1='';
+  q('.kp1').innerHTML=o.given==='expr'?'Descubra em quais células <code>S</code> vale <code>1</code> e toque nelas. Cada termo da soma cobre algumas células. Célula vazia vale <code>0</code>.':'Toque nas células que valem <code>1</code>. Célula vazia vale <code>0</code>.';
+  ph2.hidden=true;inp.value='';q('.kprev').innerHTML='';fb.hidden=true;mf.hidden=true;rv.hidden=true;pad.setVars(V().split(''));drawT();drawM()};
  const say=(c,h)=>{mf.hidden=false;mf.className='fb kmfb '+c;mf.innerHTML=h};
  gr.addEventListener('click',e=>{const c=e.target.closest('.kc[data-m]');if(!c||done)return;const m=+c.dataset.m;mine.has(m)?mine.delete(m):mine.add(m);marks.clear();mf.hidden=true;drawT();drawM();gr.querySelector(`.kc[data-m="${m}"]`)?.focus()});
- el.querySelector('.kmchk').addEventListener('click',()=>{if(done)return;const W=kDiff(n,truth,mine);marks=W;drawM();
-  if(!W.size){done=true;say('good','<b>Mapa certo.</b> Cada <code>1</code> da tabela está na célula certa. Agora simplifique.');ph2.hidden=false;delete el.dataset.p1;return}
+ q('.kmchk').addEventListener('click',()=>{if(done)return;const W=kDiff(n,truth,mine);marks=W;drawM();
+  if(!W.size){done=true;say('good','<b>Mapa certo.</b> Cada <code>1</code> está na célula certa. Agora simplifique.');burst(mf,{size:.65});ph2.hidden=false;delete host.dataset.p1;return}
   const sw=kSwap(n,truth,mine),s=W.size===1?'':'s';
   say('bad',`<b>${W.size} célula${s} errada${s}.</b> As marcadas em vermelho estão trocadas.`+(sw?` Parece que você usou a ordem <code>00, 01, 10, 11</code> ${sw==='col'?'nas colunas':sw==='row'?'nas linhas':'nas linhas e nas colunas'}. No mapa, a ordem é <code>00, 01, 11, 10</code>.`:''))});
- el.querySelector('.khint').addEventListener('click',()=>{if(done)return;const m=[...truth].sort((a,b)=>a-b).find(x=>!mine.has(x));marks.clear();
-  if(m==null){drawT();drawM();say('bad','Todos os <code>1</code> da tabela já estão no mapa. Procure uma célula marcada com <code>1</code> que deveria ser <code>0</code>.');return}
-  const [rr,cc]=rc(m);drawT(m);drawM(m);say('bad',`Falta um 1: linha <code>${m+1}</code> da tabela (${V().split('').map((v,i)=>`${v}=${m>>(n-1-i)&1}`).join(', ')}). Ela vai para a linha <code>${rr}</code> e a coluna <code>${cc}</code> do mapa. Lembre da ordem das colunas: <code>00, 01, 11, 10</code>.`+(n===3?' Com 3 variáveis, a linha <code>A=0</code> recebe <code>S1 S2 S4 S3</code>.':''))});
- inp.addEventListener('input',()=>{const p=el.querySelector('.kprev');if(!inp.value.trim()){p.innerHTML='';return}try{p.innerHTML='Você escreveu: S = '+H(P(inp.value))}catch(err){p.innerHTML=`<span class="err">${err.message}</span>`}});
+ q('.khint').addEventListener('click',()=>{if(done)return;const m=[...truth].sort((a,b)=>a-b).find(x=>!mine.has(x));marks.clear();
+  if(m==null){drawT();drawM();say('bad','Todos os <code>1</code> já estão no mapa. Procure uma célula marcada com <code>1</code> que deveria ser <code>0</code>.');return}
+  const [rr,cc]=rc(m),pos=`Ela vai para a linha <code>${rr}</code> e a coluna <code>${cc}</code> do mapa. Lembre da ordem das colunas: <code>00, 01, 11, 10</code>.`;drawT(m);drawM(m);
+  if(o.given==='expr'){const env=Object.fromEntries(V().split('').map((v,i)=>[v,m>>(n-1-i)&1])),a=P(o.expr),t=(a.t==='or'?a.k:[a]).find(x=>ev(x,env)),tv=VS(t);
+   say('bad',`Falta um <code>1</code>. O termo <code>${H(t)}</code> vale <code>1</code> quando ${tv.map(v=>`<code>${v}=${env[v]}</code>`).join(', ')}${tv.length<n?' (as outras letras podem valer qualquer coisa)':''}. A célula <code>${bitsOf(m,n)}</code> é uma delas. ${pos}`);return}
+  say('bad',`Falta um <code>1</code>: linha <code>${m+1}</code> da tabela (${V().split('').map((v,i)=>`${v}=${m>>(n-1-i)&1}`).join(', ')}). ${pos}`+(n===3?' Com 3 variáveis, a linha <code>A=0</code> recebe <code>S1 S2 S4 S3</code>.':''))});
+ inp.addEventListener('input',()=>{const p=q('.kprev');if(!inp.value.trim()){p.innerHTML='';return}try{p.innerHTML='Você escreveu: S = '+H(P(inp.value))}catch(err){p.innerHTML=`<span class="err">${err.message}</span>`}});
  const check=()=>{fb.hidden=false;let u;try{u=P(inp.value)}catch(err){fb.className='fb kfb bad';fb.textContent=err.message;return}
   const d=same(u,P(r.expr));
   if(d){const m=V().split('').reduce((s,v)=>s*2+(d[v]|0),0);fb.className='fb kfb bad';fb.innerHTML=`<b>Ainda não.</b> Na célula ${m} (<code>${V().split('').map(v=>`${v}=${d[v]|0}`).join(', ')}</code>) o mapa tem ${truth.has(m)?1:0}, mas a sua expressão dá ${ev(u,d)}.`;return}
-  const L=nl(u);fb.className='fb kfb good';fb.innerHTML=L<=r.lits?'<b>Certo, e na forma mínima.</b>':`<b>Certo, mas dá para simplificar.</b> A forma mínima tem ${r.terms.length} termo${r.terms.length===1?'':'s'} e ${r.lits} letra${r.lits===1?'':'s'}. Você usou ${L}. Procure grupos maiores.`};
- el.querySelector('.kchk').addEventListener('click',check);inp.addEventListener('keydown',e=>{if(e.key==='Enter')check()});
- el.querySelector('.kans').addEventListener('click',()=>{gr.innerHTML=kHTML(n,truth,{ro:true,groups:true,nosm:true});fb.hidden=false;fb.className='fb kfb good';fb.innerHTML=`<b>Resposta: S = ${X(r.expr)}</b>${kTerms(n,r)}`});
- el.querySelector('.knew').addEventListener('click',nw);nw();
+  const L=nl(u);if(L<=r.lits){fb.className='fb kfb good';fb.innerHTML='<b>Certo, e na forma mínima.</b>';fb.scrollIntoView({block:'nearest'});if(!seen){burst(fb);o.onSolved?.()}}
+  else{fb.className='fb kfb warn';fb.innerHTML=`<b>Certo, mas dá para simplificar.</b> A forma mínima tem ${r.terms.length} termo${r.terms.length===1?'':'s'} e ${r.lits} letra${r.lits===1?'':'s'}. Você usou ${L}. Procure grupos maiores.`}};
+ q('.kchk').addEventListener('click',check);inp.addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+ q('.kans').addEventListener('click',()=>{gr.innerHTML=kHTML(n,truth,{ro:true,groups:true,nosm:true});drawT();mf.hidden=true;ph2.hidden=true;done=true;
+  rv.hidden=false;rv.className='fb krv';rv.innerHTML=`<b>Resposta: S = ${X(o.answer||r.expr)}</b>${kTerms(n,r)}${o.note?`<p class="small">${o.note}</p>`:''}`;if(!seen){seen=true;o.onReveal?.()}});
+ q('.knew')?.addEventListener('click',o0.onNew);load(o0);return{load}}
+{const el=$('ktr');let n=3;
+ const nw=()=>w.load({n,truth:kGen(n)}),w=kWork(el.querySelector('.kwk'),{host:el,inputId:'kin',n,truth:kGen(n),revealLabel:'Mostrar os grupos',onNew:nw});
+ seg(el.querySelector('.seg'),['2 variáveis','3 variáveis','4 variáveis'],1,i=>{n=i+2;nw()});
  /* self-check: map check agrees with the table; the swap detector fires on a swapped map */
  for(let z=0;z<30;z++)for(const k of[2,3,4]){const t=kGen(k),m=new Set(t),f=[...Array(1<<k).keys()][z%(1<<k)];console.assert(t.size>=1&&t.size<1<<k&&kDiff(k,t,m).size===0,'ktr gen/check',k);m.has(f)?m.delete(f):m.add(f);console.assert(kDiff(k,t,m).size===1,'ktr diff',k)}
  {const t=new Set([1,2,5]),m=kPlace(3,t,0,1);console.assert(kSwap(3,t,m)==='col'&&kSwap(3,t,t)===null,'swap col');const t4=new Set([2,3,7,8]);console.assert(kSwap(4,t4,kPlace(4,t4,0,1))==='col'&&kSwap(4,t4,kPlace(4,t4,1,0))==='row'&&kSwap(4,t4,kPlace(4,t4,1,1))==='ambos','swap 4')}}
@@ -1490,7 +1619,7 @@ const kGen=n=>{const N=1<<n,[lo,hi]=n===2?[1,2]:[2,4];let t,r;for(let k=0;k<300;
  {q:`Em <code>S = ${X('A+B·C')}</code>, qual porta gera a saída?`,o:['OU','E','NÃO'],a:0,why:'O <code>·</code> vem antes do <code>+</code>. O <code>+</code> é a última conta, então a porta da saída é a <code>OU</code>.'},
  {q:'Qual é a ordem das colunas de 2 bits no mapa de Karnaugh?',o:['00 01 10 11','00 01 11 10','00 11 01 10'],a:1,why:'Vizinhos mudam só um bit: <code>00 → 01 → 11 → 10</code>.'},
  {q:'Num mapa de 3 variáveis, um grupo de 4 células vira um termo com quantas letras?',o:['1','2','3'],a:0,why:'Um grupo de 4 apaga 2 letras. Sobra <code>3 − 2 = 1</code> letra.'},
- {q:`Exemplo 4 dos slides: <code>A=0, B=1, C=0, D=1</code>.<br><code>S = ${X('!(!(A+B)+!(C·D))')}</code> = ?`,a:exS('!(!(A+B)+!(C·D))',{A:0,B:1,C:0,D:1}),why:'<code>A+B = 1</code>, e a <code>NOR</code> dá <code>0</code>. <code>C·D = 0</code>, e a <code>NAND</code> dá <code>1</code>. Depois <code>0 + 1 = 1</code>, e a barra grande inverte: <code>0</code>.'}]);
+ {q:`Exemplo 4 dos slides: <code>A=0, B=1, C=0, D=1</code>.<br><code>S = ${X('!(!(A+B)+!(C·D))')}</code> = ?`,a:exS('!(!(A+B)+!(C·D))',{A:0,B:1,C:0,D:1}),why:'<code>A+B = 1</code>, e a <code>NOR</code> dá <code>0</code>. <code>C·D = 0</code>, e a <code>NAND</code> dá <code>1</code>. Depois <code>0 + 1 = 1</code>, e a barra grande inverte: <code>0</code>.'}],.7);
  console.assert(exS('!(A·B)',{A:1,B:1})===0&&exS('A^B',{A:1,B:0})===1&&exS('!(!(A+B)+!(C·D))',{A:0,B:1,C:0,D:1})===0,'simulado answers');}
 
 /* ================= Progress ("entendi") ================= */
@@ -1556,16 +1685,16 @@ console.assert(ev(P('!(!(A·B)+!(C·D))'),{A:1,B:0,C:0,D:1})===0,'final ex 2');
 
 /* Cross-highlight: hovering a row, cell, minterm code or group term lights every reference to the same cells */
 {const bits=/^[01]{2,4}$/,key=e=>e.dataset.m!=null?[+e.dataset.m]:e.matches('.kwtx code')&&bits.test(e.textContent.trim())?[parseInt(e.textContent.trim(),2)]:null;
- const cellsOf=t=>{const [,mask,val]=t.dataset.k.split(':').map(Number),all=t.closest('#kw,#ktr,#kbox').querySelectorAll('.kc[data-m]');return[...all].map(c=>+c.dataset.m).filter(m=>(m&mask)===val)};
- const clear=()=>{document.querySelectorAll('.xhl').forEach(x=>x.classList.remove('xhl'));document.querySelectorAll('#kw,#ktr,#kbox').forEach(x=>x.style.removeProperty('--xh'))};
- const on=ev=>{const sc=ev.target.closest?.('#kw,#ktr,#kbox');if(!sc)return;const el=ev.target.closest('[data-m],.kwtx code,.kterm');clear();if(!el||!sc.contains(el)||sc.dataset.p1!=null)return;
+ const cellsOf=t=>{const [,mask,val]=t.dataset.k.split(':').map(Number),all=t.closest('#kw,#ktr,#kbox,#kdlg').querySelectorAll('.kc[data-m]');return[...all].map(c=>+c.dataset.m).filter(m=>(m&mask)===val)};
+ const clear=()=>{document.querySelectorAll('.xhl').forEach(x=>x.classList.remove('xhl'));document.querySelectorAll('#kw,#ktr,#kbox,#kdlg').forEach(x=>x.style.removeProperty('--xh'))};
+ const on=ev=>{const sc=ev.target.closest?.('#kw,#ktr,#kbox,#kdlg');if(!sc)return;const el=ev.target.closest('[data-m],.kwtx code,.kterm');clear();if(!el||!sc.contains(el)||sc.dataset.p1!=null)return;
   const isT=el.classList.contains('kterm'),ms=isT?cellsOf(el):key(el);if(!ms)return;if(isT)sc.style.setProperty('--xh',el.style.getPropertyValue('--g'));el.classList.add('xhl');
   sc.querySelectorAll('[data-m],.kwtx code').forEach(x=>{const k=key(x);if(k&&ms.includes(k[0]))x.classList.add('xhl')});
   sc.querySelectorAll('.kmap').forEach(km=>{const cv=Math.round(Math.log2(+km.style.getPropertyValue('--c')));ms.forEach(m=>{km.querySelector(`.krows [data-hr="${m>>cv}"]`)?.classList.add('xhl');km.querySelector(`.kcols [data-hc="${m&((1<<cv)-1)}"]`)?.classList.add('xhl')})})};
  let pt='mouse',touchHl=false;addEventListener('pointerdown',e=>{pt=e.pointerType},true);
  document.addEventListener('pointerover',e=>{if(e.pointerType!=='touch')on(e)});document.addEventListener('focusin',e=>{if(pt==='mouse'||pt==='pen')on(e)});
  /* touch: a tap lights the references, the next tap elsewhere or any scroll clears them */
- document.addEventListener('click',e=>{if(pt!=='touch')return;touchHl=!!e.target.closest?.('#kw,#ktr,#kbox');if(touchHl)on(e);else clear()});
+ document.addEventListener('click',e=>{if(pt!=='touch')return;touchHl=!!e.target.closest?.('#kw,#ktr,#kbox,#kdlg');if(touchHl)on(e);else clear()});
  addEventListener('scroll',()=>{if(touchHl){touchHl=false;clear()}},{passive:true});
- document.addEventListener('pointerout',e=>{if(e.pointerType==='touch')return;if(e.target.closest?.('#kw,#ktr,#kbox')&&!e.relatedTarget?.closest?.('[data-m],.kwtx code,.kterm'))clear()});}
+ document.addEventListener('pointerout',e=>{if(e.pointerType==='touch')return;if(e.target.closest?.('#kw,#ktr,#kbox,#kdlg')&&!e.relatedTarget?.closest?.('[data-m],.kwtx code,.kterm'))clear()});}
 </script>
