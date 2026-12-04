@@ -258,6 +258,9 @@ table{border-collapse:collapse}
 .stpn button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .stpb{display:grid;gap:14px;min-height:220px;align-content:start}
 .stpc{display:flex;gap:8px;justify-content:flex-end}
+#kw .stpn{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;mask-image:linear-gradient(90deg,#000 85%,transparent)}
+#kw .stpn::-webkit-scrollbar{display:none}
+#kw .stpn button{flex:0 0 min(46%,11em);scroll-snap-align:start;padding-block-end:6px}
 .hl{background:color-mix(in oklch,var(--accent) 16%,transparent);border-radius:6px;padding-inline:3px}
 .hl2{background:color-mix(in oklch,var(--warn) 22%,transparent);border-radius:6px;padding-inline:3px}
 .inp{font:inherit;font-size:18px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%;max-width:520px}
@@ -297,6 +300,39 @@ footer{font-size:14px;color:var(--ink2)}
 .kcols span,.krows span{display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--ink2)}
 .krows span{padding-inline:4px}
 .kcells{position:relative;display:grid;grid-template-columns:repeat(var(--c),var(--cs));grid-template-rows:repeat(var(--r),var(--cs));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:clip}
+.kwtx{display:grid;gap:8px;min-height:7.5em;align-content:start}
+.kws{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-start;justify-content:center;min-height:250px}
+.kwc{margin-inline-end:auto;align-self:center}
+.kwt{display:grid;gap:2px;font-variant-numeric:tabular-nums}
+.kwt .r{display:grid;grid-template-columns:repeat(var(--tc),36px);text-align:center;padding-block:4px;border-radius:8px}
+.kwt button.r{all:unset;box-sizing:border-box;display:grid;grid-template-columns:repeat(var(--tc),36px);text-align:center;padding-block:4px;border-radius:8px;cursor:pointer;min-height:28px;align-items:center}
+.kwt .r.h{font-weight:700;color:var(--ink2)}
+.kwt .r.src,.kwt .r.on{background:color-mix(in oklch,var(--accent) 16%,transparent)}
+.kwt .r span:first-child{color:var(--ink2)}
+.kwl{display:grid;gap:8px;min-width:min(100%,220px);max-width:360px;align-content:start}
+.kwl .exbig{font-size:20px}
+.kwbad{position:relative;display:grid;gap:4px;justify-items:start}
+.kwbad::after{content:"✕";position:absolute;inset-inline-end:-8px;top:22px;font-size:28px;font-weight:700;color:var(--danger)}
+.kc.hlr{background:color-mix(in oklch,var(--accent) 16%,var(--card))}
+.kc.hlc{background:color-mix(in oklch,var(--accent) 24%,var(--card))}
+.kc.sel{box-shadow:inset 0 0 0 2.5px var(--accent)}
+.kc.nb{background:color-mix(in oklch,var(--ok) 16%,var(--card))}
+.kc.dg{background:color-mix(in oklch,var(--danger) 12%,var(--card))}
+.kc.dg::after{content:"✕";position:absolute;font-size:30px;color:var(--danger);opacity:.75}
+.kc.bad{box-shadow:inset 0 0 0 2.5px var(--danger)}
+.nosm .kc small{display:none}
+.wa{animation:wrise 300ms var(--ease) backwards;animation-delay:calc(var(--d,0)*50ms)}
+@keyframes wrise{from{opacity:0;transform:translateY(6px) scale(.96)}}
+@keyframes wfade{from{opacity:0}}
+html[data-kb] .wa{animation:none}
+@media (prefers-reduced-motion:reduce){.wa{animation:wfade 200ms ease-out backwards;animation-delay:0ms}}
+.kexg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-block:8px 16px}
+.kex{display:grid;gap:6px;align-content:start;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.kex b{font-size:13px;color:var(--ink2)}
+.kex .exbig{font-size:18px}
+.kex .btn{justify-self:start;background:var(--bg2)}
+#kbox{scroll-margin-block-start:72px}
+.kcols span,.krows span{align-content:center}
 .kc{all:unset;position:relative;display:grid;place-items:center;background:var(--card);font-size:22px;font-weight:700;color:var(--ink2)}
 .small .kc{font-size:16px}
 button.kc{cursor:pointer;transition:background-color 150ms ease,transform 160ms ease-out}
@@ -632,22 +668,32 @@ html[data-kb] .swap{animation:none}
 <section class="band" id="karnaugh"><div class="in">
 <div><h2>Mapa de Karnaugh: junte os 1 vizinhos e apague a letra que muda</h2>
 <p class="lede">O <dfn data-t="karnaugh">mapa de Karnaugh</dfn> é a tabela-verdade arrumada em grade. <b>Cada grupo de 1 vizinhos vira um termo curto, e a expressão fica menor.</b></p>
-<p class="note" style="margin-block-start:14px"><svg class="i"><use href="#i-book"/></svg><span>As aulas 09 e 10 são vídeos. Esta parte ensina o método padrão do mapa, não um resumo dos vídeos.</span></p></div>
-<div class="grid2">
-<div class="panel"><h3>Por que a ordem é 00, 01, 11, 10</h3>
-<div class="grayseq" id="gray"></div>
-<p>O mapa usa o <dfn data-t="gray">código Gray</dfn>: de uma coluna para a vizinha, só um bit muda. O bit marcado é o que mudou.</p>
-<p>Por isso, quando dois 1 vizinhos se juntam, só uma letra muda entre eles. Essa letra não importa e sai do termo.</p>
-<p class="ex" id="kdemo"></p></div>
-<div class="panel"><h3>As regras dos grupos</h3>
+<p class="note" style="margin-block-start:14px"><svg class="i"><use href="#i-book"/></svg><span>Esta parte segue as duas aulas em vídeo: <a href="https://www.youtube.com/watch?v=ZtQLsH1SxC4" target="_blank" rel="noopener">aula 09 · 2 variáveis</a> e <a href="https://www.youtube.com/watch?v=xB99jX9QMOE" target="_blank" rel="noopener">aula 10 · 3 e 4 variáveis</a>. Os exemplos dos vídeos estão no bloco “Exemplos das aulas”, abaixo do mapa.</span></p></div>
+<div class="panel"><div class="kicker"><svg class="i"><use href="#i-hand"/></svg><h3>Como cai na prova</h3></div>
+<p><span class="pill blue">3 a 4 questões · mapas de 3 ou 4 variáveis</span></p>
+<p class="small">O professor disse que a prova de sexta terá cerca de 3 a 4 questões de Karnaugh. Elas podem vir em três formatos:</p>
 <ul class="clean">
-<li><svg class="i"><use href="#i-check"/></svg>Um <dfn data-t="grupo">grupo</dfn> tem só células com 1.</li>
-<li><svg class="i"><use href="#i-check"/></svg>O tamanho é 1, 2, 4 ou 8, e o formato é um retângulo.</li>
-<li><svg class="i"><use href="#i-check"/></svg>Faça os grupos o maior possível. Grupo maior tem menos letras.</li>
-<li><svg class="i"><use href="#i-check"/></svg>Grupos podem se sobrepor. A borda direita toca a esquerda, e a de cima toca a de baixo. Com 4 variáveis, os 4 cantos formam um grupo.</li>
-<li><svg class="i"><use href="#i-check"/></svg>Cada grupo vira um termo com <code>·</code>. Os termos se juntam com <code>+</code>. O resultado é uma <dfn data-t="sop">soma de produtos</dfn>.</li>
+<li><svg class="i"><use href="#i-check"/></svg><b>a)</b> A questão traz a tabela-verdade: monte o mapa e simplifique.</li>
+<li><svg class="i"><use href="#i-check"/></svg><b>b)</b> A questão traz a expressão: monte o mapa e simplifique.</li>
+<li><svg class="i"><use href="#i-check"/></svg><b>c)</b> O mapa já vem pronto: diga quantos grupos tem e quais são.</li>
 </ul></div>
+<div class="panel" id="kw">
+<div class="kicker"><svg class="i"><use href="#i-spark"/></svg><h3>Passo a passo: da tabela-verdade ao mapa simplificado</h3></div>
+<div class="stpn" role="tablist"></div>
+<div class="kwtx"></div>
+<div class="kws"></div>
+<div class="stpc"><span class="small kwc"></span><button class="btn" data-d="-1">Anterior</button><button class="btn pbtn" data-d="1">Próximo</button></div>
 </div>
+<div class="panel"><h3>As regras dos grupos, em resumo</h3>
+<ul class="clean">
+<li><svg class="i"><use href="#i-check"/></svg>Um <dfn data-t="grupo">grupo</dfn> tem só <dfn data-t="celula">células</dfn> com 1, todas <dfn data-t="vizinha">vizinhas</dfn>: lado a lado ou uma sobre a outra. <b>Nunca na diagonal.</b> Um 1 sozinho, que não tem vizinho, vira um grupo de 1.</li>
+<li><svg class="i"><use href="#i-check"/></svg>O grupo é um retângulo de 1, 2, 4 ou 8 células (<dfn data-t="par">par, quarteto, octeto</dfn>). Nunca uma quantidade ímpar, exceto o grupo de 1, e nunca em L.</li>
+<li><svg class="i"><use href="#i-check"/></svg>Use sempre o maior grupo possível e o menor número de grupos. Um 1 pode estar em mais de um grupo.</li>
+<li><svg class="i"><use href="#i-check"/></svg>As bordas se tocam, como no Pac-Man. Com 3 variáveis, a coluna <code>10</code> encosta na <code>00</code>. Com 4, além disso, a linha de cima encosta na de baixo.</li>
+<li><svg class="i"><use href="#i-check"/></svg>Cada grupo vira um termo com <code>·</code>. A letra que fica 1 entra, a que fica 0 entra barrada, e a que muda sai. Os termos se juntam com <code>+</code>, em qualquer ordem: <code>A + B = B + A</code>. O resultado é uma <dfn data-t="sop">soma de produtos</dfn>.</li>
+<li><svg class="i"><use href="#i-check"/></svg>Para montar o mapa, cada linha da tabela vai para a sua célula. Com 3 variáveis, a linha <code>A=0</code> recebe <code>S1 S2 S4 S3</code> e a linha <code>A=1</code> recebe <code>S5 S6 S8 S7</code>. Outro jeito, o do vídeo: marque só os 1 e preencha o resto com 0.</li>
+<li><svg class="i"><use href="#i-check"/></svg>Nos livros e nesta aula, o mais comum é rotular com <code>0</code> e <code>1</code>. As letras barradas são a versão didática. O mapa também pode vir na vertical ou com A e B trocados: o método é o mesmo.</li>
+</ul></div>
 <div class="panel" id="kbox">
 <div class="row" style="justify-content:space-between"><h3>Monte o mapa: clique numa célula para trocar 0 e 1</h3><div class="seg" role="group" aria-label="Número de variáveis"></div></div>
 <div class="grid2" style="align-items:start">
@@ -656,26 +702,35 @@ html[data-kb] .swap{animation:none}
 <div class="kout"></div>
 </div>
 </div>
+<div class="panel" id="kex">
+<div class="kicker"><svg class="i"><use href="#i-book"/></svg><h3>Exemplos das aulas</h3></div>
+<p class="small">Cada botão abre o exemplo no mapa acima. Compare os grupos com a resposta do vídeo.</p>
+<h4>Aula 09 · 2 variáveis</h4><div class="kexg" data-a="9"></div>
+<h4>Aula 10 · 3 e 4 variáveis</h4><div class="kexg" data-a="10"></div>
+</div>
 <div class="grid2">
 <div class="panel"><div class="kicker"><svg class="i"><use href="#i-spark"/></svg><h3>Por que funciona</h3></div>
 <p>Juntar dois 1 vizinhos é usar a regra <code>X + <span class="ov">X</span> = 1</code>. Exemplo:</p>
 <p class="ex" id="kwhy"></p>
 <p>Um grupo de 2 apaga 1 letra. Um grupo de 4 apaga 2 letras. Um grupo de 8 apaga 3 letras.</p>
-<div class="warnbox"><svg class="i"><use href="#i-alert"/></svg><span><b>Armadilha:</b> não existe grupo de 3 ou de 6. E não esqueça a volta: a coluna <code>10</code> é vizinha da coluna <code>00</code>.</span></div>
+<div class="warnbox"><svg class="i"><use href="#i-alert"/></svg><span><b>Armadilha:</b> o erro mais comum é copiar a tabela-verdade errado para o mapa, em especial a ordem das colunas <code>11</code> e <code>10</code>. E não esqueça a volta: a coluna <code>10</code> é vizinha da coluna <code>00</code>.</span></div>
 </div>
 <div class="panel"><div class="kicker"><svg class="i"><use href="#i-hand"/></svg><h3>Sua vez: qual é a forma mais simples?</h3></div><div class="quiz" id="q-k"></div></div>
 </div>
 <div class="panel" id="ktr">
-<div class="kicker"><svg class="i"><use href="#i-hand"/></svg><h3>Treino: simplifique um mapa sorteado</h3></div>
+<div class="row" style="justify-content:space-between"><div class="kicker"><svg class="i"><use href="#i-hand"/></svg><h3>Treino: da tabela-verdade ao mapa simplificado</h3></div><div class="seg" role="group" aria-label="Variáveis do treino"></div></div>
 <div class="grid2" style="align-items:start">
-<div class="kgrid"></div>
-<div style="display:grid;gap:10px;align-content:start">
+<div style="display:grid;gap:8px"><b>1. Monte o mapa</b><p class="small">Toque nas células que valem 1. Célula vazia vale 0. Toque numa linha da tabela para ver a célula dela.</p><div class="kttab"></div></div>
+<div style="display:grid;gap:10px;align-content:start"><div class="kgrid"></div>
+<div class="row"><button class="btn pbtn kmchk">Conferir o mapa</button><button class="btn khint">Dica</button><button class="btn knew">Outra tabela</button></div>
+<div class="fb kmfb" hidden></div></div>
+</div>
+<div class="kph2" hidden style="display:grid;gap:10px"><b>2. Agora simplifique</b>
 <label for="kin" class="small">Escreva a soma de produtos. Use <code>·</code> para <code>E</code>, <code>+</code> para <code>OU</code> e <code>!</code> para a barra. Exemplo: <code>!A·C+B</code></label>
 <input id="kin" class="inp" autocomplete="off" spellcheck="false" placeholder="Ex.: !B+A·C">
 <p class="prev ex kprev"></p>
-<div class="row"><button class="btn pbtn kchk">Conferir</button><button class="btn kans">Mostrar os grupos</button><button class="btn knew">Outro mapa</button></div>
-<div class="fb kfb" hidden></div>
-</div></div>
+<div class="row"><button class="btn pbtn kchk">Conferir</button><button class="btn kans">Mostrar os grupos</button></div>
+<div class="fb kfb" hidden></div></div>
 </div>
 <button class="got" data-part="karnaugh"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
 </div></section>
@@ -733,7 +788,7 @@ html[data-kb] .swap{animation:none}
 <label class="gsearch"><svg class="i"><use href="#i-book"/></svg><input id="gq" type="search" placeholder="Procure um termo" autocomplete="off"></label>
 <div id="gloss"></div>
 <p class="small" id="gnone" hidden>Nenhum termo encontrado. Tente uma palavra menor.</p>
-<footer><p>Fonte: slides LM-07 (aula 07, Portas lógicas) e LM-08 (aula 08, Portas lógicas + exercício), Lógica Matemática, Profa. Priscilla Almeida. Os exemplos e exercícios com número vêm dos slides. Os desafios de valores são sorteados pela página. As aulas 09 e 10 (mapa de Karnaugh) são vídeos. A parte 8 ensina o método padrão do mapa e não resume os vídeos. Os mapas do treino são sorteados pela página.</p></footer>
+<footer><p>Fonte: slides LM-07 (aula 07, Portas lógicas) e LM-08 (aula 08, Portas lógicas + exercício), Lógica Matemática, Profa. Priscilla Almeida. Os exemplos e exercícios com número vêm dos slides. Os desafios de valores são sorteados pela página. A parte 8 segue as aulas em vídeo 09 (Karnaugh com 2 variáveis) e 10 (3 e 4 variáveis). O trecho de 5 variáveis da aula 10 não foi dado em sala e fica de fora. Os mapas do treino são sorteados pela página.</p></footer>
 </div></section>
 
 <div id="hc" role="tooltip"><b></b><p></p></div>
@@ -877,8 +932,11 @@ gray:["Código Gray","Uma ordem de contagem em que cada número muda só um bit 
 grupo:["Grupo (Karnaugh)","Um retângulo de 1, 2, 4 ou 8 células com 1 no mapa. As letras que mudam dentro do grupo saem do termo."],
 mintermo:["Mintermo","Uma combinação de entradas, ou seja, uma linha da tabela-verdade. O número pequeno em cada célula do mapa é o número dessa linha."],
 sop:["Soma de produtos","Uma expressão feita de termos com <code>·</code> ligados por <code>+</code>. Exemplo: <code>A·B + B·C</code>. O mapa de Karnaugh dá a expressão nesse formato."],
+celula:["Célula","Um quadradinho do mapa. Cada célula é uma linha da tabela-verdade."],
+par:["Par, quarteto, octeto","Grupos de 2, 4 e 8 células com 1. O par apaga 1 letra, o quarteto apaga 2 e o octeto apaga 3."],
+vizinha:["Célula vizinha (adjacente)","Célula ao lado, em cima ou embaixo. Na diagonal nunca é vizinha, porque ali mais de uma letra muda. As bordas do mapa também se tocam."],
 academo:["Simulador Academo","O simulador de portas lógicas que a aula 08 usa: academo.org/demos/logic-gate-simulator."]};
-const CAT=[["Portas e operações","porta produto soma inversao and or not nand nor xor xnor morgan"],["Mapa de Karnaugh","karnaugh gray grupo mintermo sop"],["Expressões e tabelas","expressao tabela principal precedencia inter equivalente"],["Sinais e sistemas","bit nivel digital vcc gnd boole"],["Ferramentas","academo"]];
+const CAT=[["Portas e operações","porta produto soma inversao and or not nand nor xor xnor morgan"],["Mapa de Karnaugh","karnaugh gray celula grupo par vizinha mintermo sop"],["Expressões e tabelas","expressao tabela principal precedencia inter equivalente"],["Sinais e sistemas","bit nivel digital vcc gnd boole"],["Ferramentas","academo"]];
 
 document.querySelectorAll('.tldr li,.note,ul.clean li,.warnbox').forEach(el=>{if(el.querySelector(':scope>span:only-of-type')&&el.children.length<=2)return;const sp=document.createElement('span');[...el.childNodes].filter(n=>n.nodeName.toLowerCase()!=='svg').forEach(n=>sp.appendChild(n));el.appendChild(sp)});
 
@@ -1069,19 +1127,19 @@ const GC=['var(--accent)','var(--ok)','var(--warn)','var(--danger)'];
 const gray=b=>b===1?[0,1]:[0,1,3,2];
 const bitsOf=(c,b)=>c.toString(2).padStart(b,'0');
 const kRuns=(p,N)=>{p.sort((a,b)=>a-b);const out=[];p.forEach(x=>{const l=out[out.length-1];if(l&&x===l.s+l.len)l.len++;else out.push({s:x,len:1})});const w=out.length===2&&out[0].s===0&&out[1].s+out[1].len===N;return out.map((r,k)=>({...r,a:w&&k===0,b:w&&k===1}))};
+const kLab=(v,b)=>b?`<span class="kl">${v}</span>`:`<span class="kl ov">${v}</span>`;
 function kHTML(n,ones,o={}){const V='ABCD'.slice(0,n),rv=n===4?2:1,cv=n-rv,R=gray(rv),C=gray(cv),ro=o.static||o.ro;
- const cells=R.map(r=>C.map(c=>{const m=(r<<cv)|c,on=ones.has(m);return ro?`<div class="kc${on?' one':''}"><small>${m}</small>${on?1:0}</div>`:`<button type="button" class="kc${on?' one':''}" data-m="${m}" aria-label="Célula ${m}, valor ${on?1:0}"><small>${m}</small>${on?1:0}</button>`}).join('')).join('');
+ const cells=R.map(r=>C.map(c=>{const m=(r<<cv)|c,on=ones.has(m);if(o.cell){const x=o.cell(m,on);return`<div class="kc ${x.c||''}" data-k="c${m}:${x.h}">${x.h}</div>`}return ro?`<div class="kc${on?' one':''}"><small>${m}</small>${on?1:0}</div>`:`<button type="button" class="kc${on?' one':''}" data-m="${m}" aria-label="Célula ${m}, valor ${on?1:0}"><small>${m}</small>${on?1:0}</button>`}).join('')).join('');
  let gs='';
- if(o.groups)kSolve(n,ones).terms.forEach((t,i)=>{const rs=[],cs=[];R.forEach((r,ri)=>C.forEach((c,ci)=>{const m=(r<<cv)|c;if((m&t.mask)===t.val){if(!rs.includes(ri))rs.push(ri);if(!cs.includes(ci))cs.push(ci)}}));
+ if(o.groups||o.terms)(o.terms||kSolve(n,ones).terms).forEach((t,i)=>{const rs=[],cs=[];R.forEach((r,ri)=>C.forEach((c,ci)=>{const m=(r<<cv)|c;if((m&t.mask)===t.val){if(!rs.includes(ri))rs.push(ri);if(!cs.includes(ci))cs.push(ci)}}));
   const ins=4+(i>>2)*4+(i%2)*3;
   kRuns(rs,R.length).forEach(rr=>kRuns(cs,C.length).forEach(cc=>{const l=cc.a?-3:ins,r=cc.b?-3:ins,tp=rr.a?-3:ins,bt=rr.b?-3:ins;
-   gs+=`<i class="kg" style="--g:${GC[i%4]};left:calc(${cc.s/C.length*100}% + ${l}px);width:calc(${cc.len/C.length*100}% - ${l+r}px);top:calc(${rr.s/R.length*100}% + ${tp}px);height:calc(${rr.len/R.length*100}% - ${tp+bt}px);${cc.a?'border-left-style:dashed;':''}${cc.b?'border-right-style:dashed;':''}${rr.a?'border-top-style:dashed;':''}${rr.b?'border-bottom-style:dashed;':''}"></i>`}))});
- return `<div class="kmap${o.static?' small':''}" style="--c:${C.length};--r:${R.length}"><div class="kcorner">${V.slice(0,rv)}<span>\\</span>${V.slice(rv)}</div><div class="kcols">${C.map(c=>`<span>${bitsOf(c,cv)}</span>`).join('')}</div><div class="krows">${R.map(r=>`<span>${bitsOf(r,rv)}</span>`).join('')}</div><div class="kcells">${cells}${gs}</div></div>`}
+   gs+=`<i class="kg" data-k="g${i}:${t.mask}:${t.val}" style="--g:${GC[i%4]};left:calc(${cc.s/C.length*100}% + ${l}px);width:calc(${cc.len/C.length*100}% - ${l+r}px);top:calc(${rr.s/R.length*100}% + ${tp}px);height:calc(${rr.len/R.length*100}% - ${tp+bt}px);${cc.a?'border-left-style:dashed;':''}${cc.b?'border-right-style:dashed;':''}${rr.a?'border-top-style:dashed;':''}${rr.b?'border-bottom-style:dashed;':''}"></i>`}))});
+ return `<div class="kmap${o.static?' small':''}${o.nosm?' nosm':''}" style="--c:${C.length};--r:${R.length}"><div class="kcorner">${V.slice(0,rv)}<span>\\</span>${V.slice(rv)}</div><div class="kcols">${C.map(c=>{const h=(o.hc||(c=>bitsOf(c,cv)+(n===2?kLab('B',c):'')))(c);return`<span data-k="hc${c}:${h?1:0}">${h}</span>`}).join('')}</div><div class="krows">${R.map(r=>{const h=(o.hr||(r=>bitsOf(r,rv)+(n===2?kLab('A',r):'')))(r);return`<span data-k="hr${r}:${h?1:0}">${h}</span>`}).join('')}</div><div class="kcells">${cells}${gs}</div></div>`}
 const kWhy=(n,t)=>'ABCD'.slice(0,n).split('').map((v,i)=>{const b=1<<(n-1-i);return t.mask&b?(t.val&b?`${v} fica 1 → ${v}`:`${v} fica 0 → <span class="ov">${v}</span>`):`${v} muda → sai`}).join(' · ');
-const kTerms=(n,r)=>r.terms.length&&r.expr!=='1'?r.terms.map((t,i)=>`<div class="kterm" style="--g:${GC[i%4]}"><i></i><span><b>${1<<(n-pc(t.mask))} célula${1<<(n-pc(t.mask))===1?'':'s'} → ${X(r.lit(t))}</b><br><span class="small">${kWhy(n,t)}</span></span></div>`).join(''):`<p class="small">${r.expr==='0'?'Nenhum 1 no mapa: S = 0.':'Todas as células têm 1: S = 1.'}</p>`;
-{const codes=['00','01','11','10','00'];$('gray').innerHTML=codes.map((c,i)=>{const p=codes[i-1];const s=c.split('').map((ch,j)=>p&&p[j]!==ch?`<span class="hl">${ch}</span>`:ch).join('');return(i?'<svg class="i"><use href="#i-arrow"/></svg>':'')+`<span${i===4?' class="small" style="font-size:22px"':''}>${s}</span>`}).join('')+'<span class="small">(volta ao início)</span>';
- $('kdemo').innerHTML=`${X('A·!B·C')} + ${X('A·B·C')} = ${X('A·C')}. O B muda, então sai.`;
- $('kwhy').innerHTML=`${X('A·!B·C+A·B·C')} = ${X('A·C·(!B+B)')} = A·C·1 = A·C`;}
+const kT=(n,lit,t,i)=>`<div class="kterm" data-k="r${i}:${t.mask}:${t.val}" style="--g:${GC[i%4]}"><i></i><span><b>${1<<(n-pc(t.mask))} célula${1<<(n-pc(t.mask))===1?'':'s'} → ${X(lit(t))}</b><br><span class="small">${kWhy(n,t)}</span></span></div>`;
+const kTerms=(n,r)=>r.terms.length&&r.expr!=='1'?r.terms.map((t,i)=>kT(n,r.lit,t,i)).join(''):`<p class="small">${r.expr==='0'?'Nenhum 1 no mapa: S = 0.':'Todas as células têm 1: S = 1.'}</p>`;
+{ $('kwhy').innerHTML=`${X('A·!B·C+A·B·C')} = ${X('A·C·(!B+B)')} = A·C·1 = A·C`;}
 {const el=$('kbox'),PRE={2:[1,2,3],3:[0,1,4,5,7],4:[0,2,8,10,5,7,13,15]};let n=3,ones=new Set(PRE[3]);const sg=el.querySelector('.seg');
  const draw=()=>{el.querySelector('.kgrid').innerHTML=kHTML(n,ones,{groups:true});const r=kSolve(n,ones);
   const okm=envs('ABCD'.slice(0,n).split('')).every((e,m)=>ev(P(r.expr),e)===(ones.has(m)?1:0));
@@ -1092,22 +1150,126 @@ const kTerms=(n,r)=>r.terms.length&&r.expr!=='1'?r.terms.map((t,i)=>`<div class=
  el.querySelector('.kcalc').addEventListener('click',()=>{const msg=el.querySelector('.kmsg');try{const a=P($('cin').value),vs=VS(a);if(vs.some(v=>!'ABCD'.includes(v)))throw new Error('Use só as letras A, B, C e D.');
   n=Math.max(2,...vs.map(v=>'ABCD'.indexOf(v)+1));ones=new Set(envs('ABCD'.slice(0,n).split('')).map((e,m)=>ev(a,e)?m:-1).filter(m=>m>=0));
   sg.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n-2));msg.textContent=`Carreguei a expressão ${$('cin').value} com ${n} variáveis.`;draw()}catch(err){msg.textContent=err.message}});
+
+ const EXS=[[9,'1',2,'00,01,10,11→1,0,1,0',[0,2],'!B'],[9,'2',2,'0,1,0,1',[1,3],'B'],[9,'3',2,'1,1,0,0',[0,1],'!A'],
+  [9,'4',2,'1,1,1,0',[0,1,2],'!A+!B','Dois pares que se sobrepõem. Um grupo de 3, ou em L, está errado. Curiosidade (não é exigido): por De Morgan, <code>!A+!B</code> é a <code>NAND</code>, <code>!(A·B)</code>.'],
+  [9,'5',2,'0,1,1,0',[1,2],'!A·B+A·!B','Os dois 1 estão na diagonal: não dá para agrupar, então não simplifica. Curiosidade (não é exigido): é a tabela da <code>XOR</code>, <code>A ⊕ B</code>.'],
+  [9,'6',2,'',[2,3],'A','O enunciado dá a expressão <code>S = A·B + A·!B</code>. Os 1 ficam em <code>11</code> e <code>10</code>.'],
+  [10,'1',3,'',[1,2,3,4,5,6,7],'A+B+C','Todas as células com 1, menos <code>000</code>: três quartetos que se sobrepõem.'],
+  [10,'2',3,'',[2,3,6,7,5],'B+A·C'],[10,'3',3,'',[4,5,7,6],'A','A linha inteira de <code>A</code> é um quarteto.'],
+  [10,'4',3,'',[1,5,4,7,6],'!B·C+A'],[10,'5',3,'',[7],'A·B·C','Um 1 sozinho é um grupo de 1 e usa as 3 letras.'],
+  [10,'6',4,'',[3,4,5,8,9,10,11,15],'A·C·D+A·!B+!A·B·!C+!B·C·D','O grupo <code>!B·C·D</code> (células <code>0011</code> e <code>1011</code>) dá a volta de cima para baixo.']];
+ const bin=(m,b)=>m.toString(2).padStart(b,'0');
+ EXS.forEach(([a,k,nn,,ms,ans,note])=>{const r=kSolve(nn,new Set(ms));
+  console.assert(!same(P(r.expr),P(ans))&&r.lits===nl(P(ans)),'kex solver differs from video',a,k,r.expr,ans);
+  const box=document.querySelector(`#kex .kexg[data-a="${a}"]`),d=document.createElement('div');d.className='kex';
+  d.innerHTML=`<b>Exemplo ${k}${a==10&&nn===4?' · 4 variáveis':''}</b><span class="small">1 nas células: ${ms.slice().sort((x,y)=>x-y).map(m=>`<code>${bin(m,nn)}</code>`).join(' ')}</span><span class="exbig">S = ${X(ans)}</span>${note?`<span class="small">${note}</span>`:''}<button type="button" class="btn">Abrir no mapa</button>`;
+  d.querySelector('button').addEventListener('click',()=>{n=nn;ones=new Set(ms);sg.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n-2));
+   el.querySelector('.kmsg').textContent=`Aberto: aula ${a}, exemplo ${k}.`;draw();el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
+  box.appendChild(d)});
  draw();}
 {const KQ=[[2,[2,3],['B','A·B']],[3,[0,2,4,6],['C','!A·!C']],[4,[0,2,8,10],['!B','B·D']],[3,[3,6,7],['A·B·C','B']]];
- mcq($('q-k'),KQ.map(([n,ms,ds],i)=>{const r=kSolve(n,new Set(ms));const o=[...ds];o.splice(i%3,0,r.expr);
+ const CN=['azul','verde','laranja','vermelho'],K3=kSolve(3,new Set([1,5,4,7,6])),K4=kSolve(4,new Set([3,4,5,8,9,10,11,15])),t2=K4.terms[2];
+ console.assert(K3.terms.length===2&&K4.terms.length===4&&new Set(K4.terms.map(K4.lit)).size===4,'kq groups');
+ const KC=[{q:`${kHTML(3,new Set([1,5,4,7,6]),{static:true})}Quantos grupos tem este mapa, usando os maiores grupos possíveis?`,o:['1','2','3'],a:K3.terms.length-1,why:'Um quarteto na linha de baixo (<code>A</code>) e um par na coluna <code>01</code> (<code>!B·C</code>). A célula <code>101</code> fica nos dois.'},
+ {q:`${kHTML(4,new Set([3,4,5,8,9,10,11,15]),{static:true,groups:true})}Qual é o termo do grupo ${CN[2]}?`,o:[X(K4.lit(t2)),X(K4.lit(K4.terms[0])),X(K4.lit(K4.terms[3]))],a:0,why:`${kWhy(4,t2)}.`+(K4.lit(t2)==='!B·C·D'?' Esse grupo dá a volta de cima para baixo.':'')},
+ {q:'A linha <code>110</code> da tabela-verdade tem <code>S = 1</code>. Em qual célula do mapa de 3 variáveis vai esse 1?',o:['linha A = 1, coluna 10','linha A = 1, coluna 11','linha A = 0, coluna 10'],a:0,why:'<code>A=1</code> escolhe a linha de baixo, e <code>BC=10</code> escolhe a coluna <code>10</code>, que é a última, depois da <code>11</code>.'}];
+ mcq($('q-k'),[...KQ.map(([n,ms,ds],i)=>{const r=kSolve(n,new Set(ms));const o=[...ds];o.splice(i%3,0,r.expr);
   ds.forEach(d=>console.assert(same(P(d),P(r.expr)),'K distractor equals answer',d));
-  return{q:`${kHTML(n,new Set(ms),{static:true})}Qual é a forma mais simples?`,o:o.map(X),a:i%3,why:r.terms.map(t=>`Grupo de ${1<<(n-pc(t.mask))}: ${kWhy(n,t)}.`).join(' ')}}));}
-{const el=$('ktr'),inp=$('kin'),fb=el.querySelector('.kfb');let ones,r;
- const nw=()=>{do{ones=new Set([...Array(8).keys()].filter(()=>Math.random()<.45))}while(ones.size<2||ones.size>6);r=kSolve(3,ones);
-  el.querySelector('.kgrid').innerHTML=kHTML(3,ones,{ro:true});inp.value='';el.querySelector('.kprev').innerHTML='';fb.hidden=true};
+  return{q:`${kHTML(n,new Set(ms),{static:true})}Qual é a forma mais simples?`,o:o.map(X),a:i%3,why:r.terms.map(t=>`Grupo de ${1<<(n-pc(t.mask))}: ${kWhy(n,t)}.`).join(' ')}}),...KC]);}
+/* ---- walkthrough: state is a pure function of the frame index ---- */
+{const el=$('kw'),nav=el.querySelector('.stpn'),tx=el.querySelector('.kwtx'),st=el.querySelector('.kws'),root=document.documentElement;
+ const LIT=(n,t)=>kSolve(n,new Set()).lit(t);
+ const T=(n,ms)=>{const N=1<<n,o=ms.reduce((a,m)=>a|m,0),a=ms.reduce((a,m)=>a&m,N-1),mask=(a|~o)&(N-1);return{mask,val:a&mask}};
+ const eq=(x,y)=>!same(P(x),P(y));
+ const chk=(n,ms,ans,lits=true)=>{const r=kSolve(n,new Set(ms));console.assert(eq(r.expr,ans)&&(!lits||r.lits===nl(P(ans))),'kw step expression',n,ms,r.expr,ans)};
+ const W=(n,ones,o)=>kHTML(n,new Set(ones),{ro:true,...o});
+ const val=(m,on)=>({h:`${on?1:0}`,c:on?'one':''});
+ const lab=n=>m=>({h:`<small>${bitsOf(m,n)}</small>${bitsOf(m,n).split('').map((b,i)=>+b?'ABCD'[i]:`<span class="ov">${'ABCD'[i]}</span>`).join('')}`});
+ const blank=(f=()=>'')=>m=>({h:'',c:f(m)});
+ const none=()=>'';
+ const tab=(ones,src)=>`<div class="kwt" style="--tc:3"><div class="r h" data-k="th"><span>A</span><span>B</span><span>S</span></div>${[0,1,2,3].map(m=>`<div class="r${src?' src':''}" data-k="t${m}${src?'s':''}"><span>${m>>1}</span><span>${m&1}</span><span>${ones.includes(m)?1:0}</span></div>`).join('')}</div>`;
+ const kl=(n,ts)=>`<div class="kwl">${ts.map((t,i)=>kT(n,t2=>LIT(n,t2),t,i)).join('')}</div>`;
+ const rd=(n,ms)=>'ABCD'.slice(0,n).split('').map((v,i)=>{const b=1<<(n-1-i),vs=[...new Set(ms.map(m=>m&b?1:0))];return vs.length>1?`<b>${v}</b> vale 0 e 1 → muda → <b>sai</b>`:`<b>${v}</b> vale só ${vs[0]} → fica ${vs[0]} → ${vs[0]?`<b>${v}</b>`:`<b class="ov">${v}</b>`}`});
+ const E1=[0,2],E4=[0,1,2],E5=[1,2],V3=[2,3,6,7,5],V4=[3,4,5,8,9,10,11,15];
+ const G3=[[2,3,6,7],[5,7]].map(ms=>T(3,ms)),G4=[[15,11],[8,9,10,11],[4,5],[3,11]].map(ms=>T(4,ms));
+ const r1=kSolve(2,new Set(E1)),r4=kSolve(2,new Set(E4)),r5=kSolve(2,new Set(E5));
+ chk(2,E1,'!A·!B+A·!B',false);chk(2,E1,'!B');chk(2,E4,'!A+!B');chk(2,E5,'!A·B+A·!B');chk(3,[0,2,4,6],'!C');chk(3,V3,'B+A·C');chk(4,V4,'A·C·D+A·!B+!A·B·!C+!B·C·D');
+ console.assert(G3.map(t=>LIT(3,t)).join('+')==='B+A·C'&&G4.map(t=>LIT(4,t)).join('+')==='A·C·D+A·!B+!A·B·!C+!B·C·D','kw groups');
+ const grp=(n,ones,ts,k)=>`${W(n,ones,{cell:val,terms:ts.slice(0,k)})}${k?kl(n,ts.slice(0,k)):''}`;
+ const D4=[['as células <code>1111</code> e <code>1011</code>','O <code>B</code> muda e sai.'],['a linha <code>10</code> inteira','O <code>C</code> e o <code>D</code> mudam e saem.'],['as células <code>0100</code> e <code>0101</code>','O <code>D</code> muda e sai.'],['as células <code>0011</code> e <code>1011</code>, que dão a volta de cima para baixo','O <code>A</code> muda e sai.']];
+ const gs=['00','01','11','10','00'].map((c,i,a)=>{const q=a[i-1];return`<span data-k="gs${i}">${i?'<svg class="i"><use href="#i-arrow"/></svg> ':''}${c.split('').map((ch,j)=>q&&q[j]!==ch?`<span class="hl">${ch}</span>`:ch).join('')}</span>`}).join('');
+ const ST=[
+ {t:'Para que serve',f:[{x:`<p>A tabela-verdade tem toda a informação, mas a expressão que sai dela é grande. Aqui, os 1 dão <code>S = ${X('!A·!B+A·!B')}</code>.</p><p>O mapa de Karnaugh acha a expressão mais curta.</p>`,s:()=>tab(E1)}]},
+ {t:'Cada linha vira uma célula',f:[{x:`<p>O mapa é a mesma tabela, arrumada em grade. Cada linha da tabela vira uma célula.</p><p>A linha <code>00</code> é <code>${X('!A·!B')}</code>, a <code>01</code> é <code>${X('!A·B')}</code>, a <code>10</code> é <code>${X('A·!B')}</code> e a <code>11</code> é <code>A·B</code>.</p>`,s:()=>tab(E1)+W(2,[],{cell:lab(2),hc:none,hr:none})}]},
+ {t:'Rótulos',f:[{x:`<p>Veja a linha de cima: o <code>A</code> vale 0 o tempo todo, e só o <code>B</code> muda. Ela é a linha do <code>${X('!A')}</code>.</p><p>Os nomes saem das células e viram rótulos das linhas.</p>`,s:()=>tab(E1)+W(2,[],{cell:blank(m=>m<2?'hlr':''),hc:none})},
+  {x:`<p>Agora as colunas: na esquerda o <code>B</code> vale 0 (<code>${X('!B')}</code>), e na direita vale 1 (<code>B</code>).</p><p>Nos livros, o mais comum é rotular só com <code>0</code> e <code>1</code>. As letras barradas ajudam a entender de onde vem o mapa.</p>`,s:()=>tab(E1)+W(2,[],{cell:blank(m=>m%2?'':'hlr')})}]},
+ {t:'Preencher',f:[{x:`<p>Copie cada saída <code>S</code> da tabela para a sua célula, uma por uma. O erro mais comum é copiar para a célula errada: confira a linha e a coluna.</p><p>Outro jeito, o do vídeo: marque só os 1 e preencha o resto com 0.</p>`,s:()=>tab(E1,true)+W(2,E1,{cell:val})}]},
+ {t:'Vizinhas',f:[{x:`<p>Cada célula tem vizinhas: a de cima ou de baixo, e a da esquerda ou da direita.</p><p>Na diagonal, nunca. Entre células na diagonal mudam duas letras ao mesmo tempo, e nada simplifica.</p>`,s:()=>W(2,E1,{cell:(m,on)=>({h:`${on?1:0}`,c:(on?'one ':'')+(m===0?'sel':m===3?'dg':'nb')})})}]},
+ {t:'Formar grupos',f:[{x:`<p>Junte os 1 vizinhos num retângulo de 1, 2, 4 ou 8 células. Nunca 3 ou 6, e nunca em L.</p><p>Use o maior grupo possível e o menor número de grupos. Um 1 sozinho vira um grupo de 1.</p>`,s:()=>`${W(2,E1,{cell:val,terms:[T(2,E1)]})}<div class="kwbad"><span class="small" data-k="bd">Errado: L de 3 células</span>${W(2,E4,{static:true,cell:(m,on)=>({h:`${on?1:0}`,c:on?'bad':''})})}</div>`}]},
+ {t:'Ler o grupo',f:[{x:`<p>Olhe o valor de cada letra dentro do grupo. Se a letra muda (0 e 1), ela sai. Se fica 1, entra a letra. Se fica 0, entra a letra barrada.</p>`,s:()=>`${W(2,E1,{cell:val,terms:[T(2,E1)]})}<div class="kwl">${rd(2,E1).map((h,i)=>`<p data-k="rl${i}">${h}</p>`).join('')}<p class="exbig" data-k="rs">S = ${X('!B')}</p><p class="small" data-k="rc">Confira na tabela: o <code>S</code> é sempre o oposto de <code>B</code>.</p></div>`}]},
+ {t:'Dois grupos',f:[{x:`<p>Os 1 formam dois pares que se sobrepõem na célula <code>00</code>. Sobrepor é permitido e deixa os grupos maiores. Um grupo de 3 estaria errado.</p><p>Os termos se juntam com <code>+</code>, em qualquer ordem. Curiosidade (não é exigido): <code>${X('!A+!B')}</code> é uma <code>NAND</code>.</p>`,s:()=>`${W(2,E4,{cell:val,terms:r4.terms})}<div class="kwl">${r4.terms.map((t,i)=>kT(2,r4.lit,t,i)).join('')}<p class="exbig" data-k="rs">S = ${X('!A+!B')}</p></div>`}]},
+ {t:'Não simplifica',f:[{x:`<p>Dois 1 na diagonal não se juntam. Cada um é um grupo de 1, e nada simplifica: <code>S = ${X('!A·B+A·!B')}</code>.</p><p>Curiosidade (não é exigido): é a tabela da <code>XOR</code>, <code>A ⊕ B</code>.</p>`,s:()=>`${W(2,E5,{cell:val,terms:r5.terms})}<div class="kwl">${r5.terms.map((t,i)=>kT(2,r5.lit,t,i)).join('')}</div>`}]},
+ {t:'3 variáveis',f:[{x:`<p>Com 3 variáveis, o <code>A</code> fica nas linhas e o <code>BC</code> nas colunas. A ordem é <code>00, 01, 11, 10</code>, nunca <code>00, 01, 10, 11</code>.</p><p>De uma coluna para a vizinha, só 1 bit muda. O bit que mudou está marcado.</p>`,s:()=>`<div class="grayseq">${gs}</div>`},
+  {x:`<p>Por causa dessa ordem, as linhas da tabela entram no mapa assim: a linha <code>A=0</code> recebe <code>S1 S2 S4 S3</code>, e a linha <code>A=1</code> recebe <code>S5 S6 S8 S7</code>.</p>`,s:()=>W(3,[],{cell:m=>({h:`S<sub>${m+1}</sub>`})})},
+  {x:`<p>As bordas se tocam, como no Pac-Man. Com 3 variáveis, a coluna <code>10</code> encosta na <code>00</code>.</p><p>Aqui as duas colunas das pontas formam um quarteto. O <code>B</code> e o <code>A</code> mudam, e sobra <code>${X('!C')}</code>.</p>`,s:()=>grp(3,[0,2,4,6],[T(3,[0,2,4,6])],1)}]},
+ {t:'Exemplo da aula 10',f:[{x:`<p>Exemplo do vídeo: o mapa tem 1 nas células <code>010</code>, <code>011</code>, <code>110</code>, <code>111</code> e <code>101</code>.</p>`,s:()=>grp(3,V3,G3,0)},
+  {x:`<p>Primeiro grupo: um quarteto com as células <code>010</code>, <code>011</code>, <code>110</code> e <code>111</code>. O <code>B</code> fica 1 e entra. O <code>A</code> e o <code>C</code> mudam e saem.</p>`,s:()=>grp(3,V3,G3,1)},
+  {x:`<p>Segundo grupo: o par <code>101</code> e <code>111</code>. O <code>B</code> muda e sai. Sobra <code>${X('A·C')}</code>.</p><p>Resultado: <code>S = ${X('B+A·C')}</code>.</p>`,s:()=>grp(3,V3,G3,2)}]},
+ {t:'4 variáveis',f:[{x:`<p>Com 4 variáveis, o <code>AB</code> fica nas linhas e o <code>CD</code> nas colunas, as duas na ordem <code>00, 01, 11, 10</code>.</p><p>As bordas se tocam: a coluna <code>10</code> encosta na <code>00</code> e, além disso, a linha de cima encosta na de baixo.</p>`,s:()=>grp(4,V4,G4,0)},
+  ...G4.map((t,k)=>({x:`<p>Grupo ${k+1}: ${D4[k][0]}. ${D4[k][1]} Termo: <code>${X(LIT(4,t))}</code>.</p>${k===3?`<p>Resultado: <code style="white-space:normal">S = ${X('A·C·D+A·!B+!A·B·!C+!B·C·D')}</code>. A ordem dos termos não importa.</p>`:''}`,s:()=>grp(4,V4,G4,k+1)}))]},
+ {t:'Sua vez',f:[{x:`<p>Agora treine. Abra os exemplos das aulas no mapa, responda ao quiz e sorteie uma tabela no Treino.</p>`,s:()=>`<button type="button" class="btn pbtn kwgo" data-k="go">Ir para o mapa</button>`}]}];
+ const F=ST.flatMap((s,i)=>s.f.map((f,j)=>({...f,i,j,n:s.f.length})));
+ let p=0,prev=new Set(),first=true;
+ nav.innerHTML=ST.map((s,i)=>`<button type="button" role="tab" data-i="${i}">${i+1}. ${s.t}</button>`).join('');
+ const show=q=>{p=Math.min(F.length-1,Math.max(0,q));const f=F[p];tx.innerHTML=`<div class="swap" style="display:grid;gap:8px">${f.x}</div>`;st.innerHTML=f.s();
+  const ks=new Set();let d=0;st.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k;ks.add(k);if(!first&&!prev.has(k)&&!root.hasAttribute('data-kb')){e.style.setProperty('--d',Math.min(d++,8));e.classList.add('wa')}});prev=ks;first=false;
+  nav.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-current',j===f.i);b.classList.toggle('done',j<=f.i)});{const b=nav.children[f.i];nav.scrollTo({left:b.offsetLeft-nav.clientWidth/2+b.clientWidth/2})}
+  el.querySelector('.kwc').textContent=`Passo ${f.i+1} de ${ST.length}${f.n>1?` · parte ${f.j+1} de ${f.n}`:''}`;
+  el.querySelector('[data-d="-1"]').disabled=p===0;el.querySelector('[data-d="1"]').disabled=p===F.length-1};
+ nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(F.findIndex(f=>f.i===+b.dataset.i))});
+ el.querySelector('.stpc').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)show(p+ +b.dataset.d)});
+ nav.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){show(p+(e.key==='ArrowRight'?1:-1));nav.children[F[p].i].focus()}});
+ st.addEventListener('click',e=>{if(e.target.closest('.kwgo'))$('kbox').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
+ show(0);}
+
+/* ---- Treino: truth table -> map -> simplify ---- */
+const kPlace=(n,truth,rowBin,colBin)=>{const rv=n===4?2:1,cv=n-rv,R=gray(rv),C=gray(cv),out=new Set();
+ R.forEach((r,ri)=>C.forEach((c,ci)=>{if(truth.has(((rowBin?ri:r)<<cv)|(colBin?ci:c)))out.add((r<<cv)|c)}));return out};
+const kSame=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x));
+const kDiff=(n,t,m)=>new Set([...Array(1<<n).keys()].filter(x=>t.has(x)!==m.has(x)));
+/* classic mistake: reading the columns (or rows) in binary order 00 01 10 11 instead of Gray */
+const kSwap=(n,t,m)=>n<3||kSame(t,m)?null:[['col',0,1],['row',1,0],['ambos',1,1]].find(([k,rb,cb])=>(n===4||k==='col')&&kSame(m,kPlace(n,t,rb,cb)))?.[0]||null;
+const kGen=n=>{const N=1<<n,[lo,hi]=n===2?[1,2]:[2,4];let t,r;for(let k=0;k<300;k++){t=new Set([...Array(N).keys()].filter(()=>Math.random()<.3+Math.random()*.35));if(t.size<1||t.size>N-1)continue;r=kSolve(n,t);if(r.terms.length>=lo&&r.terms.length<=hi)return t}
+ do{t=new Set([...Array(N).keys()].filter(()=>Math.random()<.5))}while(t.size<1||t.size>N-1);return t};
+{const el=$('ktr'),inp=$('kin'),fb=el.querySelector('.kfb'),mf=el.querySelector('.kmfb'),sg=el.querySelector('.seg'),ph2=el.querySelector('.kph2'),tb=el.querySelector('.kttab'),gr=el.querySelector('.kgrid');
+ let n=3,truth,mine,r,marks,done;const V=()=>'ABCD'.slice(0,n),rc=m=>{const cv=n===4?2:n-1;return[bitsOf(m>>cv,n-cv),bitsOf(m&((1<<cv)-1),cv)]};
+ const drawT=hl=>{const v=V().split('');tb.innerHTML=`<div class="kwt" style="--tc:${n+2}"><div class="r h"><span>#</span>${v.map(x=>`<span>${x}</span>`).join('')}<span>S</span></div>${[...Array(1<<n).keys()].map(m=>`<button type="button" class="r${m===hl?' src':''}" data-m="${m}"><span>${m+1}</span>${v.map((x,i)=>`<span>${m>>(n-1-i)&1}</span>`).join('')}<span><b>${truth.has(m)?1:0}</b></span></button>`).join('')}</div>`};
+ const drawM=hl=>{gr.innerHTML=kHTML(n,mine,{nosm:true});marks.forEach(m=>gr.querySelector(`.kc[data-m="${m}"]`)?.classList.add('bad'));if(hl!=null)gr.querySelector(`.kc[data-m="${hl}"]`)?.classList.add('hlc')};
+ const nw=()=>{truth=kGen(n);r=kSolve(n,truth);mine=new Set();marks=new Set();done=false;el.dataset.ones=JSON.stringify([...truth]);ph2.hidden=true;inp.value='';el.querySelector('.kprev').innerHTML='';fb.hidden=true;mf.hidden=true;drawT();drawM()};
+ seg(sg,['2 variáveis','3 variáveis','4 variáveis'],1,i=>{n=i+2;nw()});
+ const say=(c,h)=>{mf.hidden=false;mf.className='fb kmfb '+c;mf.innerHTML=h};
+ gr.addEventListener('click',e=>{const c=e.target.closest('.kc[data-m]');if(!c||done)return;const m=+c.dataset.m;mine.has(m)?mine.delete(m):mine.add(m);marks.clear();mf.hidden=true;drawT();drawM();gr.querySelector(`.kc[data-m="${m}"]`)?.focus()});
+ tb.addEventListener('click',e=>{const b=e.target.closest('button.r');if(!b)return;const m=+b.dataset.m;drawT(m);drawM(m);setTimeout(()=>{if(!done){drawT();drawM()}},1600)});
+ el.querySelector('.kmchk').addEventListener('click',()=>{if(done)return;const W=kDiff(n,truth,mine);marks=W;drawM();
+  if(!W.size){done=true;say('good','<b>Mapa certo.</b> Cada 1 da tabela está na célula certa. Agora simplifique.');ph2.hidden=false;return}
+  const sw=kSwap(n,truth,mine),s=W.size===1?'':'s';
+  say('bad',`<b>${W.size} célula${s} errada${s}.</b> As marcadas em vermelho estão trocadas.`+(sw?` Parece que você usou a ordem <code>00, 01, 10, 11</code> ${sw==='col'?'nas colunas':sw==='row'?'nas linhas':'nas linhas e nas colunas'}. No mapa, a ordem é <code>00, 01, 11, 10</code>.`:''))});
+ el.querySelector('.khint').addEventListener('click',()=>{if(done)return;const m=[...truth].sort((a,b)=>a-b).find(x=>!mine.has(x));marks.clear();
+  if(m==null){drawT();drawM();say('bad','Todos os 1 da tabela já estão no mapa. Procure uma célula marcada com 1 que deveria ser 0.');return}
+  const [rr,cc]=rc(m);drawT(m);drawM(m);say('bad',`Falta um 1: linha <code>${m+1}</code> da tabela (${V().split('').map((v,i)=>`${v}=${m>>(n-1-i)&1}`).join(', ')}). Ela vai para a linha <code>${rr}</code> e a coluna <code>${cc}</code> do mapa. Lembre da ordem das colunas: <code>00, 01, 11, 10</code>.`+(n===3?' Com 3 variáveis, a linha <code>A=0</code> recebe <code>S1 S2 S4 S3</code>.':''))});
  inp.addEventListener('input',()=>{const p=el.querySelector('.kprev');if(!inp.value.trim()){p.innerHTML='';return}try{p.innerHTML='Você escreveu: S = '+H(P(inp.value))}catch(err){p.innerHTML=`<span class="err">${err.message}</span>`}});
  const check=()=>{fb.hidden=false;let u;try{u=P(inp.value)}catch(err){fb.className='fb kfb bad';fb.textContent=err.message;return}
   const d=same(u,P(r.expr));
-  if(d){const m=['A','B','C'].reduce((s,v)=>s*2+(d[v]|0),0);fb.className='fb kfb bad';fb.innerHTML=`<b>Ainda não.</b> Na célula ${m} (<code>A=${d.A|0}, B=${d.B|0}, C=${d.C|0}</code>) o mapa tem ${ones.has(m)?1:0}, mas a sua expressão dá ${ev(u,d)}.`;return}
+  if(d){const m=V().split('').reduce((s,v)=>s*2+(d[v]|0),0);fb.className='fb kfb bad';fb.innerHTML=`<b>Ainda não.</b> Na célula ${m} (<code>${V().split('').map(v=>`${v}=${d[v]|0}`).join(', ')}</code>) o mapa tem ${truth.has(m)?1:0}, mas a sua expressão dá ${ev(u,d)}.`;return}
   const L=nl(u);fb.className='fb kfb good';fb.innerHTML=L<=r.lits?'<b>Certo, e na forma mínima.</b>':`<b>Certo, mas dá para simplificar.</b> A forma mínima tem ${r.terms.length} termo${r.terms.length===1?'':'s'} e ${r.lits} letra${r.lits===1?'':'s'}. Você usou ${L}. Procure grupos maiores.`};
  el.querySelector('.kchk').addEventListener('click',check);inp.addEventListener('keydown',e=>{if(e.key==='Enter')check()});
- el.querySelector('.kans').addEventListener('click',()=>{el.querySelector('.kgrid').innerHTML=kHTML(3,ones,{ro:true,groups:true});fb.hidden=false;fb.className='fb kfb good';fb.innerHTML=`<b>Resposta: S = ${X(r.expr)}</b>${kTerms(3,r)}`});
- el.querySelector('.knew').addEventListener('click',nw);nw();}
+ el.querySelector('.kans').addEventListener('click',()=>{gr.innerHTML=kHTML(n,truth,{ro:true,groups:true,nosm:true});fb.hidden=false;fb.className='fb kfb good';fb.innerHTML=`<b>Resposta: S = ${X(r.expr)}</b>${kTerms(n,r)}`});
+ el.querySelector('.knew').addEventListener('click',nw);nw();
+ /* self-check: map check agrees with the table; the swap detector fires on a swapped map */
+ for(let z=0;z<30;z++)for(const k of[2,3,4]){const t=kGen(k),m=new Set(t),f=[...Array(1<<k).keys()][z%(1<<k)];console.assert(t.size>=1&&t.size<1<<k&&kDiff(k,t,m).size===0,'ktr gen/check',k);m.has(f)?m.delete(f):m.add(f);console.assert(kDiff(k,t,m).size===1,'ktr diff',k)}
+ {const t=new Set([1,2,5]),m=kPlace(3,t,0,1);console.assert(kSwap(3,t,m)==='col'&&kSwap(3,t,t)===null,'swap col');const t4=new Set([2,3,7,8]);console.assert(kSwap(4,t4,kPlace(4,t4,0,1))==='col'&&kSwap(4,t4,kPlace(4,t4,1,0))==='row'&&kSwap(4,t4,kPlace(4,t4,1,1))==='ambos','swap 4')}}
+
 /* self-check of the K-map solver */
 {const r=kSolve(3,new Set([0,1,4,5,7]));console.assert(r.terms.length===2&&r.lits===3&&!same(P(r.expr),P('!B+A·C')),'kmap known',r.expr);
  console.assert(kSolve(4,new Set([0,2,8,10])).expr==='!B·!D','kmap corners');
@@ -1149,14 +1311,15 @@ const kTerms=(n,r)=>r.terms.length&&r.expr!=='1'?r.terms.map((t,i)=>`<div class=
 /* ================= 10 Cola ================= */
 {const GT=[['AND','E','A·B','1 só se todas são 1'],['OR','OU','A+B','1 se alguma é 1'],['NOT','NÃO','!A','inverte o valor'],['NAND','NÃO E','!(A·B)','0 só se todas são 1'],['NOR','NÃO OU','!(A+B)','1 só se todas são 0'],['XOR','OU exclusivo','A^B','1 se diferentes'],['XNOR','NÃO OU exclusivo','!(A^B)','1 se iguais']];
  $('cola-g').innerHTML=GT.map(([k,pt,x,r])=>`<div class="panel"><b>${k} <span class="small">${pt}</span></b>${circ(P(x),{},{plain:true,nolab:true,k:1.05})}<span class="ex" style="font-size:16px">S = ${X(x)}</span><span class="small">${r}</span></div>`).join('');
- const exS=(x,e)=>ev(P(x),e);
+ const exS=(x,e)=>ev(P(x),e),KD=kSolve(2,new Set([1,2])),K4=kSolve(4,new Set([3,4,5,8,9,10,11,15]));
+ console.assert(KD.terms.length===2&&KD.lits===4&&K4.terms.some(t=>K4.lit(t)==='!B·C·D'),'simulado karnaugh');
  mcq($('q-sim'),[
  {q:'<code>1 + 1</code> = ?',a:1,why:'Na soma lógica, o máximo é 1.'},
  {q:'Porta <code>NAND</code> com <code>A=1</code> e <code>B=1</code>. <code>S = ?</code>',a:exS('!(A·B)',{A:1,B:1}),why:'A <code>NAND</code> só dá 0 quando todas as entradas são 1.'},
  {q:'Porta <code>XOR</code> com <code>A=1</code> e <code>B=0</code>. <code>S = ?</code>',a:exS('A^B',{A:1,B:0}),why:'As entradas são diferentes, então a <code>XOR</code> dá 1.'},
- {q:'Qual porta segue a regra "iguais = 1, diferentes = 0"?',o:['XOR','XNOR','NOR'],a:1,why:'A <code>XNOR</code> é o inverso da <code>XOR</code>. Ela detecta igualdade.'},
+ {q:`${kHTML(4,new Set([3,4,5,8,9,10,11,15]),{static:true})}Neste mapa, as células <code>0011</code> e <code>1011</code> formam um grupo que dá a volta de cima para baixo. Qual termo ele gera?`,o:[X('!B·C·D'),X('A·C·D'),X('B·C·D')],a:0,why:'Nas duas células, <code>B=0</code>, <code>C=1</code> e <code>D=1</code>. O <code>A</code> muda e sai. Sobra <code>!B·C·D</code>.'},
  {q:`<code>${X('!(A·B)')}</code> = ?`,o:[X('!A·!B'),X('!A+!B'),X('A+B')],a:1,why:'De Morgan: a barra quebra e o <code>·</code> vira <code>+</code>.'},
- {q:'Quantas linhas tem a tabela-verdade de 4 entradas?',o:['8','16','4'],a:1,why:'<code>2⁴ = 16</code>.'},
+ {q:`${kHTML(2,new Set([1,2]),{static:true})}Mapa de 2 variáveis, com 1 só nas células <code>01</code> e <code>10</code>. Qual é a forma mais simples?`,o:[X('A+B'),X(KD.expr),X('A·B')],a:1,why:'Os dois 1 estão na diagonal, e na diagonal nada simplifica. Esta é a tabela da <code>XOR</code>: <code>A ⊕ B</code>.'},
  {q:`Em <code>S = ${X('A+B·C')}</code>, qual porta gera a saída?`,o:['OU','E','NÃO'],a:0,why:'O <code>·</code> vem antes do <code>+</code>. O <code>+</code> é a última conta, então a porta da saída é a <code>OU</code>.'},
  {q:'Qual é a ordem das colunas de 2 bits no mapa de Karnaugh?',o:['00 01 10 11','00 01 11 10','00 11 01 10'],a:1,why:'Vizinhos mudam só um bit: <code>00 → 01 → 11 → 10</code>.'},
  {q:'Num mapa de 3 variáveis, um grupo de 4 células vira um termo com quantas letras?',o:['1','2','3'],a:0,why:'Um grupo de 4 apaga 2 letras. Sobra <code>3 − 2 = 1</code> letra.'},
