@@ -300,6 +300,10 @@ footer{font-size:14px;color:var(--ink2)}
 .kcols span,.krows span{display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--ink2)}
 .krows span{padding-inline:4px}
 .kcells{position:relative;display:grid;grid-template-columns:repeat(var(--c),var(--cs));grid-template-rows:repeat(var(--r),var(--cs));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:clip}
+#kw [data-m],#kw .kwtx code,#kw .kterm,#ktr [data-m],#ktr .kterm,#kbox .kterm,#kbox [data-m]{transition:background-color 120ms ease,box-shadow 120ms ease}
+#kw .xhl,#ktr .xhl,#kbox .xhl{background:color-mix(in oklch,var(--accent) 26%,var(--card));box-shadow:0 0 0 2px var(--accent)}
+#kw .kc.xhl,#ktr .kc.xhl,#kbox .kc.xhl{box-shadow:inset 0 0 0 2.5px var(--xh,var(--accent));background:color-mix(in oklch,var(--xh,var(--accent)) 22%,var(--card))}
+#kw .kterm.xhl,#ktr .kterm.xhl,#kbox .kterm.xhl{box-shadow:none;border-radius:8px;background:color-mix(in oklch,var(--g,var(--accent)) 18%,var(--card))}
 .kwm{display:inline-flex;align-items:flex-end;gap:1px;white-space:nowrap;font-size:.8em;padding-top:12px}
 .kcols span:has(.kl),.krows span:has(.kl){display:flex;gap:5px;align-items:center;justify-content:center;padding-top:4px}
 .kl{font-size:13px;font-weight:600;opacity:.75}
@@ -1132,7 +1136,7 @@ const bitsOf=(c,b)=>c.toString(2).padStart(b,'0');
 const kRuns=(p,N)=>{p.sort((a,b)=>a-b);const out=[];p.forEach(x=>{const l=out[out.length-1];if(l&&x===l.s+l.len)l.len++;else out.push({s:x,len:1})});const w=out.length===2&&out[0].s===0&&out[1].s+out[1].len===N;return out.map((r,k)=>({...r,a:w&&k===0,b:w&&k===1}))};
 const kLab=(v,b)=>b?`<span class="kl">${v}</span>`:`<span class="kl ov">${v}</span>`;
 function kHTML(n,ones,o={}){const V='ABCD'.slice(0,n),rv=n===4?2:1,cv=n-rv,R=gray(rv),C=gray(cv),ro=o.static||o.ro;
- const cells=R.map(r=>C.map(c=>{const m=(r<<cv)|c,on=ones.has(m);if(o.cell){const x=o.cell(m,on);return`<div class="kc ${x.c||''}" data-k="c${m}:${x.h.replace(/"/g,'&quot;')}">${x.h}</div>`}return ro?`<div class="kc${on?' one':''}"><small>${m}</small>${on?1:0}</div>`:`<button type="button" class="kc${on?' one':''}" data-m="${m}" aria-label="Célula ${m}, valor ${on?1:0}"><small>${m}</small>${on?1:0}</button>`}).join('')).join('');
+ const cells=R.map(r=>C.map(c=>{const m=(r<<cv)|c,on=ones.has(m);if(o.cell){const x=o.cell(m,on);return`<div class="kc ${x.c||''}" data-m="${m}" data-k="c${m}:${x.h.replace(/"/g,'&quot;')}">${x.h}</div>`}return ro?`<div class="kc${on?' one':''}"><small>${m}</small>${on?1:0}</div>`:`<button type="button" class="kc${on?' one':''}" data-m="${m}" aria-label="Célula ${m}, valor ${on?1:0}"><small>${m}</small>${on?1:0}</button>`}).join('')).join('');
  let gs='';
  if(o.groups||o.terms)(o.terms||kSolve(n,ones).terms).forEach((t,i)=>{const rs=[],cs=[];R.forEach((r,ri)=>C.forEach((c,ci)=>{const m=(r<<cv)|c;if((m&t.mask)===t.val){if(!rs.includes(ri))rs.push(ri);if(!cs.includes(ci))cs.push(ci)}}));
   const ins=4+(i>>2)*4+(i%2)*3;
@@ -1191,7 +1195,7 @@ const kTerms=(n,r)=>r.terms.length&&r.expr!=='1'?r.terms.map((t,i)=>kT(n,r.lit,t
  const lab=n=>m=>({h:`<small>${bitsOf(m,n)}</small><span class="kwm">${bitsOf(m,n).split('').map((b,i)=>+b?'ABCD'[i]:`<span class="ov">${'ABCD'[i]}</span>`).join('')}</span>`});
  const blank=(f=()=>'')=>m=>({h:'',c:f(m)});
  const none=()=>'';
- const tab=(ones,src)=>`<div class="kwt" style="--tc:3"><div class="r h" data-k="th"><span>A</span><span>B</span><span>S</span></div>${[0,1,2,3].map(m=>`<div class="r${src?' src':''}" data-k="t${m}${src?'s':''}"><span>${m>>1}</span><span>${m&1}</span><span>${ones.includes(m)?1:0}</span></div>`).join('')}</div>`;
+ const tab=(ones,src)=>`<div class="kwt" style="--tc:3"><div class="r h" data-k="th"><span>A</span><span>B</span><span>S</span></div>${[0,1,2,3].map(m=>`<div class="r${src?' src':''}" data-m="${m}" data-k="t${m}${src?'s':''}"><span>${m>>1}</span><span>${m&1}</span><span>${ones.includes(m)?1:0}</span></div>`).join('')}</div>`;
  const kl=(n,ts)=>`<div class="kwl">${ts.map((t,i)=>kT(n,t2=>LIT(n,t2),t,i)).join('')}</div>`;
  const rd=(n,ms)=>'ABCD'.slice(0,n).split('').map((v,i)=>{const b=1<<(n-1-i),vs=[...new Set(ms.map(m=>m&b?1:0))];return vs.length>1?`<b>${v}</b> vale 0 e 1 → muda → <b>sai</b>`:`<b>${v}</b> vale só ${vs[0]} → fica ${vs[0]} → ${vs[0]?`<b>${v}</b>`:`<b class="ov">${v}</b>`}`});
  const E1=[0,2],E4=[0,1,2],E5=[1,2],V3=[2,3,6,7,5],V4=[3,4,5,8,9,10,11,15];
@@ -1204,7 +1208,7 @@ const kTerms=(n,r)=>r.terms.length&&r.expr!=='1'?r.terms.map((t,i)=>kT(n,r.lit,t
  const gs=['00','01','11','10','00'].map((c,i,a)=>{const q=a[i-1];return`<span data-k="gs${i}">${i?'<svg class="i"><use href="#i-arrow"/></svg> ':''}${c.split('').map((ch,j)=>q&&q[j]!==ch?`<span class="hl">${ch}</span>`:ch).join('')}</span>`}).join('');
  const ST=[
  {t:'Para que serve',f:[{x:`<p>A tabela-verdade tem toda a informação, mas a expressão que sai dela é grande. Aqui, os 1 dão <code>S = ${X('!A·!B+A·!B')}</code>.</p><p>O mapa de Karnaugh acha a expressão mais curta.</p>`,s:()=>tab(E1)}]},
- {t:'Cada linha vira uma célula',f:[{x:`<p>O mapa é a mesma tabela, arrumada em grade. Cada linha da tabela vira uma célula.</p><p>A linha <code>00</code> é <code>${X('!A·!B')}</code>, a <code>01</code> é <code>${X('!A·B')}</code>, a <code>10</code> é <code>${X('A·!B')}</code> e a <code>11</code> é <code>A·B</code>.</p>`,s:()=>tab(E1)+W(2,[],{cell:lab(2),hc:none,hr:none})}]},
+ {t:'Cada linha vira uma célula',f:[{x:`<p>O mapa é a mesma tabela, arrumada em grade. Cada linha da tabela vira uma célula.</p><p>A linha <code>00</code> é <code data-m="0">${X('!A·!B')}</code>, a <code>01</code> é <code data-m="1">${X('!A·B')}</code>, a <code>10</code> é <code data-m="2">${X('A·!B')}</code> e a <code>11</code> é <code data-m="3">A·B</code>.</p>`,s:()=>tab(E1)+W(2,[],{cell:lab(2),hc:none,hr:none})}]},
  {t:'Rótulos',f:[{x:`<p>Veja a linha de cima: o <code>A</code> vale 0 o tempo todo, e só o <code>B</code> muda. Ela é a linha do <code>${X('!A')}</code>.</p><p>Os nomes saem das células e viram rótulos das linhas.</p>`,s:()=>tab(E1)+W(2,[],{cell:blank(m=>m<2?'hlr':''),hc:none})},
   {x:`<p>Agora as colunas: na esquerda o <code>B</code> vale 0 (<code>${X('!B')}</code>), e na direita vale 1 (<code>B</code>).</p><p>Nos livros, o mais comum é rotular só com <code>0</code> e <code>1</code>. As letras barradas ajudam a entender de onde vem o mapa.</p>`,s:()=>tab(E1)+W(2,[],{cell:blank(m=>m%2?'':'hlr')})}]},
  {t:'Preencher',f:[{x:`<p>Copie cada saída <code>S</code> da tabela para a sua célula, uma por uma. O erro mais comum é copiar para a célula errada: confira a linha e a coluna.</p><p>Outro jeito, o do vídeo: marque só os 1 e preencha o resto com 0.</p>`,s:()=>tab(E1,true)+W(2,E1,{cell:val})}]},
@@ -1384,4 +1388,14 @@ console.assert(!same(P('!(A·B)'),P('!A+!B'))&&!same(P('!(A+B)'),P('!A·!B')),'D
 console.assert(envs(['A','B']).map(e=>ev(P('!(A^B)'),e)).join('')==='1001','XNOR');
 console.assert(ev(P('!(!(A·B)+!(C·D))'),{A:1,B:0,C:0,D:1})===0,'final ex 2');
 }
+
+/* Cross-highlight: hovering a row, cell, minterm code or group term lights every reference to the same cells */
+{const bits=/^[01]{2,4}$/,key=e=>e.dataset.m!=null?[+e.dataset.m]:e.matches('.kwtx code')&&bits.test(e.textContent.trim())?[parseInt(e.textContent.trim(),2)]:null;
+ const cellsOf=t=>{const [,mask,val]=t.dataset.k.split(':').map(Number),all=t.closest('#kw,#ktr,#kbox').querySelectorAll('.kc[data-m]');return[...all].map(c=>+c.dataset.m).filter(m=>(m&mask)===val)};
+ const clear=()=>{document.querySelectorAll('.xhl').forEach(x=>x.classList.remove('xhl'));document.querySelectorAll('#kw,#ktr,#kbox').forEach(x=>x.style.removeProperty('--xh'))};
+ const on=ev=>{const sc=ev.target.closest?.('#kw,#ktr,#kbox');if(!sc)return;const el=ev.target.closest('[data-m],.kwtx code,.kterm');clear();if(!el||!sc.contains(el))return;
+  const isT=el.classList.contains('kterm'),ms=isT?cellsOf(el):key(el);if(!ms)return;if(isT)sc.style.setProperty('--xh',el.style.getPropertyValue('--g'));el.classList.add('xhl');
+  sc.querySelectorAll('[data-m],.kwtx code').forEach(x=>{const k=key(x);if(k&&ms.includes(k[0]))x.classList.add('xhl')})};
+ document.addEventListener('pointerover',on);document.addEventListener('focusin',on);
+ document.addEventListener('pointerout',e=>{if(e.target.closest?.('#kw,#ktr,#kbox')&&!e.relatedTarget?.closest?.('[data-m],.kwtx code,.kterm'))clear()});}
 </script>
