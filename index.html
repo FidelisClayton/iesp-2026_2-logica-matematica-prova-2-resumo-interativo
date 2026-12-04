@@ -1,0 +1,1155 @@
+<title>Portas lógicas, prova 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE   calm study page, Apple product-page restraint
+   IDEA    a logic bench: every circuit is live, 1 = blue lit wire, 0 = grey wire
+   PICTURE the hero is a working circuit (slide example 1) you switch by hand
+   COLOUR  white + #f5f5f7 bands, near-black ink, one blue accent = signal 1
+   TYPE    SF Pro via system stack, Inter fallback
+   LAYOUT  title across the top, live circuit + 30-second list; bands alternate; phone stacks */
+:root{color-scheme:light dark;
+--bg:light-dark(oklch(1 0 none),oklch(0 0 none));
+--bg2:light-dark(oklch(0.97 0.002 286),oklch(0.2 0.003 286));
+--card:light-dark(oklch(1 0 none),oklch(0.26 0.004 286));
+--ink:light-dark(oklch(0.22 0.004 286),oklch(0.96 0.002 286));
+--ink2:light-dark(oklch(0.52 0.008 286),oklch(0.74 0.007 286));
+--line:light-dark(oklch(0.89 0.006 286),oklch(0.34 0.004 286));
+--w0:light-dark(oklch(0.8 0.006 286),oklch(0.46 0.006 286));
+--accent:light-dark(oklch(0.56 0.19 257),oklch(0.68 0.17 252));
+--danger:light-dark(oklch(0.55 0.21 25),oklch(0.7 0.19 27));
+--ok:light-dark(oklch(0.55 0.15 150),oklch(0.78 0.18 150));
+--warn:light-dark(oklch(0.58 0.15 55),oklch(0.8 0.15 70));
+--ease:cubic-bezier(0.23,1,0.32,1);
+--r:18px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+.chal .opt{background:var(--card)}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:color-mix(in oklch,var(--accent) 25%,transparent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4{margin:0;letter-spacing:-0.022em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,60px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:700}
+h3{font-size:20px;font-weight:600;letter-spacing:-0.012em;line-height:1.25}
+h4{font-size:15px;font-weight:600;color:var(--ink2);letter-spacing:0}
+p{margin:0;max-width:68ch;text-wrap:pretty}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--bg2)}
+.in{max-width:1180px;margin-inline:auto;display:grid;gap:clamp(24px,3.4vw,40px)}
+.lede{font-size:clamp(19px,2vw,23px);line-height:1.4;color:var(--ink2);max-width:50ch;margin-block-start:14px;font-weight:450}
+.lede b{color:var(--ink);font-weight:600}
+.small{font-size:14px;color:var(--ink2)}
+.note{font-size:14px;color:var(--ink2);display:flex;gap:8px;align-items:flex-start}
+.panel{background:var(--card);border-radius:var(--r);padding:clamp(18px,2.6vw,30px);border:1px solid var(--line);display:grid;gap:14px;align-content:start}
+.alt .panel{border-color:transparent}
+.grid2{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.grid3{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.scroll{overflow-x:auto}
+ul.clean{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.clean li{display:flex;gap:10px;align-items:flex-start}
+ul.clean li svg{margin-block-start:3px;color:var(--accent)}
+.warnbox{display:flex;gap:12px;padding:16px 18px;border-radius:14px;background:color-mix(in oklch,var(--warn) 11%,var(--card));font-size:16px}
+.warnbox svg{color:var(--warn);margin-block-start:2px}
+.warnbox b{font-weight:600}
+.btn{all:unset;cursor:pointer;font-size:14px;font-weight:500;padding:8px 16px;border-radius:99px;background:var(--bg2);color:var(--ink);transition:background-color 150ms ease,scale 140ms var(--ease)}
+.btn:active{scale:0.97}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.pbtn{background:var(--ink);color:var(--bg)}
+@media (hover:hover) and (pointer:fine){.btn:hover:not(.pbtn){background:color-mix(in oklch,var(--ink) 9%,var(--bg2))}.pbtn:hover{background:color-mix(in oklch,var(--ink) 82%,var(--bg))}}
+.pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.pill.gray{background:var(--bg2);color:var(--ink2)}
+.pill.blue{background:color-mix(in oklch,var(--accent) 13%,transparent);color:var(--accent)}
+.seg{display:inline-flex;flex-wrap:wrap;padding:3px;border-radius:18px;background:var(--bg2);gap:2px;align-self:flex-start;justify-self:start}
+.seg button{all:unset;cursor:pointer;padding:7px 13px;border-radius:99px;font-size:14px;font-weight:500;color:var(--ink2);transition:background-color 150ms ease,color 150ms ease}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px oklch(0 0 none / 0.12)}
+.seg button:focus-visible{outline:2px solid var(--accent)}
+.seg button:active{scale:.97}
+.alt .panel .seg{background:var(--bg2)}
+
+/* nav and progress */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in oklch,var(--bg) 78%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-block-end:1px solid var(--line)}
+.top .bar{max-width:1180px;margin-inline:auto;display:flex;gap:4px;align-items:center;padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));overflow-x:auto;scrollbar-width:none;box-sizing:content-box}
+.top a{font-size:14px;color:var(--ink2);text-decoration:none;padding:6px 12px;border-radius:99px;white-space:nowrap;transition:background-color 150ms ease,color 150ms ease}
+.top a[aria-current=true]{background:var(--ink);color:var(--bg)}
+.top a.ok::after{content:"";display:inline-block;width:7px;height:7px;border-radius:99px;background:var(--ok);margin-inline-start:6px;vertical-align:1px}
+.top a:active{scale:0.97}
+.prog{position:absolute;inset-inline:0;inset-block-end:-1px;height:2px;background:var(--accent);transform-origin:0 50%;scale:0 1}
+@supports (animation-timeline:scroll()){.prog{animation:grow linear both;animation-timeline:scroll(root)}}
+@keyframes grow{to{scale:1 1}}
+@media (hover:hover) and (pointer:fine){.top a:hover:not([aria-current=true]){background:var(--bg2);color:var(--ink)}}
+
+/* hero */
+.hero h1{max-width:20ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-block-start:22px;font-size:14px;color:var(--ink2)}
+.meta span{display:inline-flex;gap:6px;align-items:center}
+.heroGrid{display:grid;gap:24px;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:stretch}
+.gfig{background:var(--bg2);border-radius:var(--r);padding:20px;display:grid;gap:14px;align-content:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2)}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-inline-end:6px;vertical-align:3px}
+.tldr ol{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:n}
+.tldr li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:16px;line-height:1.45;counter-increment:n}
+.tldr li::before{content:counter(n);width:26px;height:26px;border-radius:99px;background:var(--bg2);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--ink2)}
+.pmeter{display:flex;gap:10px;align-items:center}
+.pmeter .tr{width:90px;height:6px;border-radius:3px;background:var(--line);overflow:clip}
+.pmeter .tr i{display:block;height:100%;background:var(--ok);transform-origin:0 50%;scale:0 1;transition:scale 400ms var(--ease)}
+@media (max-width:860px){.heroGrid{grid-template-columns:minmax(0,1fr)}}
+
+/* hover card terms */
+dfn{font-style:normal;text-decoration:underline dotted color-mix(in oklch,var(--accent) 70%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;border-radius:3px}
+dfn[aria-expanded=true]{background:color-mix(in oklch,var(--accent) 12%,transparent)}
+#hc{position:fixed;z-index:50;max-width:min(330px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 12px 32px oklch(0 0 none / 0.14),0 2px 6px oklch(0 0 none / 0.06);opacity:0;scale:0.96;pointer-events:none;transition:opacity 140ms var(--ease),scale 140ms var(--ease)}
+#hc[data-open]{opacity:1;scale:1;pointer-events:auto}
+#hc[data-instant]{transition-duration:0ms}
+#hc b{display:block;font-size:15px;margin-block-end:4px}
+#hc p{font-size:14px;line-height:1.5;color:var(--ink2)}
+
+/* bento */
+.bento{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(170px,auto)}
+.bc{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:24px;background:var(--bg2);color:var(--ink);text-decoration:none;overflow:clip;transition:scale 220ms var(--ease),box-shadow 220ms ease}
+.bc.w2{grid-column:span 2}.bc.h2{grid-row:span 2}
+.bc .bn{font-size:clamp(36px,3.8vw,52px);font-weight:700;letter-spacing:-0.035em;line-height:1;font-variant-numeric:tabular-nums}
+.bc .bt{font-size:17px;font-weight:600;line-height:1.25;max-width:24ch}
+.bc .bs{font-size:14px;color:var(--ink2);max-width:40ch}
+.bc .bv{margin-block-start:auto;padding-block-start:14px}
+.bc .go{position:absolute;top:18px;right:18px;width:30px;height:30px;border-radius:99px;display:grid;place-items:center;background:var(--card);color:var(--ink2);transition:translate 220ms var(--ease),color 150ms ease}
+.bc .go svg{width:16px;height:16px;rotate:-45deg}
+a.bc:active{scale:0.98}
+@media (hover:hover) and (pointer:fine){a.bc:hover{box-shadow:0 14px 34px oklch(0 0 none / 0.08)}a.bc:hover .go{translate:2px -2px;color:var(--accent)}}
+@media (max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:540px){.bento{grid-template-columns:minmax(0,1fr)}.bc.w2{grid-column:auto}.bc.h2{grid-row:auto}}
+.mchips{display:flex;flex-wrap:wrap;gap:4px}.mchips span{font-size:13px;padding:3px 9px;border-radius:99px;background:var(--card);color:var(--ink2)}
+.mwaf{display:grid;grid-template-columns:repeat(8,14px);gap:4px}.mwaf i{width:14px;height:14px;border-radius:4px;background:color-mix(in oklch,var(--accent) 22%,var(--card))}
+.ops{display:grid;gap:10px}
+.ops div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.ops b{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--card);font-size:22px;color:var(--accent)}
+
+/* expressions */
+.ov{display:inline-block;border-top:2px solid currentColor;padding-top:2px;line-height:1.15;margin-inline:1px}
+.ex{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.6}
+.exbig{font-size:clamp(24px,3.2vw,34px);font-weight:650;letter-spacing:-0.01em;line-height:1.5}
+
+/* live circuit groups */
+.grp{display:grid;gap:14px}
+.tg{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums;transition:scale 140ms var(--ease),border-color 150ms ease}
+.sw .sk{width:36px;height:22px;border-radius:99px;background:var(--line);position:relative;transition:background-color 150ms ease}
+.sw .sk i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:99px;background:oklch(1 0 none);box-shadow:0 1px 2px oklch(0 0 none / .25);transition:translate 180ms var(--ease)}
+.sw[aria-pressed=true]{border-color:var(--accent)}
+.sw[aria-pressed=true] .sk{background:var(--accent)}
+.sw[aria-pressed=true] .sk i{translate:14px 0}
+.sw output{font-weight:700;color:var(--ink2)}
+.sw[aria-pressed=true] output{color:var(--accent)}
+.sw:active{scale:.96}
+.sw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.labs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.lab{display:grid;gap:10px;align-content:start;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.grp.one .lab{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;column-gap:20px}
+.grp.one .lab>h4,.grp.one .lab>.ex{grid-column:1/-1}
+.grp.flat .lab{grid-template-columns:minmax(0,1fr);background:transparent;border:0;padding:0}
+@media (max-width:700px){.grp.one .lab{grid-template-columns:minmax(0,1fr)}}
+.circ{display:block;width:100%;height:auto;margin-inline:auto}
+.circ text{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.gfig .circ text{stroke:var(--bg2)}
+.circ .pin{cursor:pointer}
+.circ .pin:focus-visible{outline:none}
+.circ .pin:focus-visible rect{stroke:var(--accent);stroke-width:2.5}
+.circ path,.circ rect,.circ circle{transition:stroke 160ms ease,fill 160ms ease}
+
+/* truth tables */
+table{border-collapse:collapse}
+.tt{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;font-size:15px;margin-inline:auto}
+.tt th,.tt td{padding:5px 12px;text-align:center}
+.tt th{font-size:13px;color:var(--ink2);font-weight:600;border-block-end:1px solid var(--line);vertical-align:bottom}
+.tt th small{display:block;font-weight:500;font-size:12px;white-space:nowrap;margin-block-start:2px}
+.tt th.s{color:var(--ink)}
+.tt .s{border-inline-start:1px solid var(--line)}
+.tt .m{background:color-mix(in oklch,var(--ink2) 6%,transparent)}
+.tt td.one{color:var(--accent);font-weight:700}
+.tt tr[data-e]{cursor:pointer}
+.tt tr.cur td{background:color-mix(in oklch,var(--accent) 14%,transparent)}
+.tt tr.cur td:first-child{border-radius:8px 0 0 8px}.tt tr.cur td:last-child{border-radius:0 8px 8px 0}
+@media (hover:hover) and (pointer:fine){.tt tr[data-e]:not(.cur):hover td{background:var(--bg2)}}
+.tt .cell{all:unset;cursor:pointer;width:30px;height:28px;border-radius:7px;display:grid;place-items:center;background:var(--bg2);font-weight:700;margin-inline:auto}
+.tt .cell:focus-visible{outline:2px solid var(--accent)}
+.tt .cell.bad{background:color-mix(in oklch,var(--danger) 18%,var(--card));color:var(--danger)}
+.tt .cell.good{background:color-mix(in oklch,var(--ok) 16%,var(--card));color:var(--ok)}
+
+/* quiz */
+.quiz{display:grid;gap:14px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.qq{font-size:19px;font-weight:500;line-height:1.5}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{all:unset;cursor:pointer;min-width:30px;text-align:center;padding:10px 18px;border-radius:12px;background:var(--bg2);font-size:17px;font-weight:600;border:1.5px solid transparent;transition:background-color 150ms ease,border-color 150ms ease,scale 140ms var(--ease)}
+.opt:active:not(:disabled){scale:.96}
+.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.right{background:color-mix(in oklch,var(--ok) 16%,var(--card));border-color:var(--ok)}
+.opt.wrong{background:color-mix(in oklch,var(--danger) 13%,var(--card));border-color:var(--danger)}
+@media (hover:hover) and (pointer:fine){.opt:hover:not(:disabled){border-color:var(--line)}}
+.fb{padding:12px 14px;border-radius:12px;font-size:16px}
+.fb.good{background:color-mix(in oklch,var(--ok) 12%,var(--card))}
+.fb.bad{background:color-mix(in oklch,var(--danger) 10%,var(--card))}
+.mini{display:flex;flex-wrap:wrap;gap:6px;margin-block:6px 10px}
+.mini span{display:grid;justify-items:center;gap:2px;padding:8px 12px;border-radius:10px;background:var(--bg2)}
+.mini small{font-size:12px;color:var(--ink2);font-weight:500}
+.mini b{font-size:20px}
+.mini b.one{color:var(--accent)}
+
+/* part furniture */
+.kicker{display:flex;gap:8px;align-items:center}
+.kicker svg{color:var(--accent)}
+.got{all:unset;cursor:pointer;justify-self:start;display:inline-flex;gap:8px;align-items:center;padding:10px 18px;border-radius:99px;border:1.5px solid var(--line);font-weight:600;font-size:15px;transition:background-color 160ms ease,scale 140ms var(--ease)}
+.got[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:oklch(1 0 none)}
+.got:active{scale:.97}
+.got:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.names{display:grid;gap:0;font-size:15px}
+.names div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:12px;padding-block:9px;border-block-end:1px solid var(--line)}
+.names div:last-child{border:0}
+.names span:first-child{font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
+.names span:first-child b{color:var(--accent)}
+.lampfig svg{display:block;width:100%;height:auto;max-width:380px;margin-inline:auto}
+.lampfig text{font-size:14px;font-weight:600;fill:var(--ink)}
+.status{font-weight:600}
+.status.on{color:var(--accent)}
+.pairs{display:grid;gap:10px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:10px;align-items:center}
+.pg{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg2)}
+.pg b{font-size:15px}
+.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.cells i{font-style:normal;height:26px;border-radius:6px;display:grid;place-items:center;font-size:14px;font-weight:700;background:var(--card);color:var(--ink2)}
+.cells i.on{background:var(--accent);color:oklch(1 0 none)}
+.pr>svg{color:var(--ink2);justify-self:center}
+.phd{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:10px;font-size:12px;color:var(--ink2)}
+.phd div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;padding-inline:12px}
+.phd div span{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;text-align:center}
+.rule{display:grid;gap:10px;align-content:start}
+.rule .gname{font-size:40px;font-weight:700;letter-spacing:-0.03em;line-height:1}
+.rule .gname small{font-size:17px;font-weight:500;color:var(--ink2);letter-spacing:0;margin-inline-start:8px}
+.think{padding:12px 14px;border-radius:12px;background:color-mix(in oklch,var(--accent) 9%,var(--card));font-size:16px}
+.dm{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr);gap:10px;align-items:stretch}
+.dm .st{display:grid;gap:8px;align-content:start;justify-items:center;text-align:center;padding:20px 14px;border-radius:16px;background:var(--bg2)}
+.dm .st .exbig{min-height:1.6em}
+.dm .st p{font-size:14px;color:var(--ink2)}
+.dm>svg{align-self:center;justify-self:center;color:var(--ink2)}
+.dm .q{color:var(--warn)}
+.dm .swp{color:var(--accent)}
+@media (max-width:760px){.dm{grid-template-columns:minmax(0,1fr)}.dm>svg{rotate:90deg}}
+.stpn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stpn button{all:unset;cursor:pointer;display:grid;gap:8px;font-size:14px;color:var(--ink2);line-height:1.3}
+.stpn button::before{content:"";height:4px;border-radius:2px;background:var(--line);transition:background-color 200ms ease}
+.stpn button.done::before{background:var(--accent)}
+.stpn button[aria-current=true]{color:var(--ink);font-weight:600}
+.stpn button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.stpb{display:grid;gap:14px;min-height:220px;align-content:start}
+.stpc{display:flex;gap:8px;justify-content:flex-end}
+.hl{background:color-mix(in oklch,var(--accent) 16%,transparent);border-radius:6px;padding-inline:3px}
+.hl2{background:color-mix(in oklch,var(--warn) 22%,transparent);border-radius:6px;padding-inline:3px}
+.inp{font:inherit;font-size:18px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%;max-width:520px}
+.inp:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.prev{min-height:1.8em}
+.err{color:var(--danger);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pcols{display:flex;gap:10px;justify-content:center}
+.pc{display:grid;gap:3px;justify-items:center;font-variant-numeric:tabular-nums}
+.pc b{font-size:15px;margin-block-end:4px}
+.pc i{font-style:normal;width:38px;height:22px;border-radius:5px;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--bg2);color:var(--ink2)}
+.pc i.on{background:var(--accent);color:oklch(1 0 none)}
+.pc small{font-size:12px;color:var(--ink2);margin-block-start:4px;text-align:center;max-width:7em;line-height:1.3}
+.bigfig{display:grid;gap:4px;align-content:center}
+.bigfig strong{font-size:clamp(48px,6vw,72px);font-weight:700;letter-spacing:-0.04em;line-height:1;font-variant-numeric:tabular-nums}
+.bigfig span{font-size:15px;color:var(--ink2)}
+details.hint{border-radius:12px;background:var(--bg2);padding:0 14px}
+details.hint summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:15px}
+details.hint p{padding-block-end:12px;font-size:16px}
+.gsearch{display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:14px;background:var(--bg2);max-width:520px;color:var(--ink2)}
+.gsearch input{all:unset;flex:1;font-size:16px;color:var(--ink)}
+.gsearch:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.gcat{margin-block-end:28px}
+.gcat h3{margin-block-end:6px;display:flex;gap:10px;align-items:baseline}
+.gcat h3 span{font-size:14px;font-weight:400;color:var(--ink2)}
+.gloss{columns:2 340px;column-gap:40px}
+.gloss div{break-inside:avoid;padding-block:10px;border-block-end:1px solid var(--line)}
+.gloss b{font-size:15px}
+.gloss p{font-size:14px;color:var(--ink2);margin-block-start:2px}
+footer{font-size:14px;color:var(--ink2)}
+.kmap{--cs:clamp(50px,13vw,70px);display:grid;grid-template-columns:auto auto;gap:6px;justify-content:center;align-items:end;font-variant-numeric:tabular-nums}
+.kmap.small{--cs:40px;justify-content:start;margin-block-end:12px}
+.kcorner{font-size:13px;font-weight:700;color:var(--ink2);display:flex;gap:2px;align-items:center;justify-content:center;padding-inline:4px}
+.kcorner span{font-weight:400}
+.kcols{display:grid;grid-template-columns:repeat(var(--c),var(--cs))}
+.krows{display:grid;grid-template-rows:repeat(var(--r),var(--cs))}
+.kcols span,.krows span{display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--ink2)}
+.krows span{padding-inline:4px}
+.kcells{position:relative;display:grid;grid-template-columns:repeat(var(--c),var(--cs));grid-template-rows:repeat(var(--r),var(--cs));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:clip}
+.kc{all:unset;position:relative;display:grid;place-items:center;background:var(--card);font-size:22px;font-weight:700;color:var(--ink2)}
+.small .kc{font-size:16px}
+button.kc{cursor:pointer}
+button.kc:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.kc.one{color:var(--accent)}
+.kc small{position:absolute;top:3px;left:6px;font-size:11px;font-weight:500;color:var(--ink2);opacity:.65}
+.small .kc small{display:none}
+.kg{position:absolute;border:2.5px solid var(--g);background:color-mix(in oklch,var(--g) 9%,transparent);border-radius:12px;pointer-events:none}
+@media (hover:hover) and (pointer:fine){button.kc:hover{background:var(--bg2)}}
+.kout{display:grid;gap:12px;align-content:start}
+.kterm{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
+.kterm>i{width:14px;height:14px;border-radius:4px;border:2.5px solid var(--g);margin-block-start:4px}
+.grayseq{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.grayseq svg{color:var(--ink2);width:16px;height:16px}
+.cola{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+.chal .btn{background:var(--card)}
+.cola .panel{gap:6px;padding:14px}
+.cola .circ{max-height:96px}
+.cola2{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.cola2 .panel span{font-size:15px}
+@media (prefers-reduced-motion:no-preference){
+.swap{animation:swap 240ms var(--ease)}
+.play.bento .bc{animation:rise 420ms var(--ease) backwards;animation-delay:calc(var(--n,0)*60ms)}
+.play.dm .st{animation:rise 480ms var(--ease) backwards;animation-delay:calc(var(--n,0)*420ms)}
+.play.dm>svg{animation:nudge 420ms var(--ease) backwards;animation-delay:calc(var(--n,0)*420ms + 200ms)}
+.play.pairs .pr{animation:rise 420ms var(--ease) backwards;animation-delay:calc(var(--n,0)*150ms)}
+.play .cells i.on{animation:pop 320ms var(--ease) backwards;animation-delay:calc(var(--n,0)*150ms + 250ms)}
+.pc i{animation:pop 260ms var(--ease) backwards;animation-delay:calc(var(--k,0)*18ms)}
+}
+@keyframes swap{from{opacity:0;translate:0 6px}}
+@keyframes rise{from{opacity:0;translate:0 10px}}
+@keyframes pop{from{opacity:0;scale:0.5}}
+@keyframes nudge{from{opacity:0;translate:-12px 0}}
+</style>
+
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.3"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 1h13"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5v-6a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7 6 6 0 0 1-5-3l-2.5-4.3a1.5 1.5 0 0 1 2.6-1.5L8 15"/></symbol>
+<symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></symbol>
+</svg>
+
+<nav class="top" aria-label="Partes"><div class="bar">
+<a href="#glance">Mapa</a><a href="#bits">1 · Bits</a><a href="#portas">2 · E, OU, NÃO</a><a href="#derivadas">3 · Derivadas</a><a href="#morgan">4 · De Morgan</a><a href="#montar">5 · Montar</a><a href="#ler">6 · Ler circuito</a><a href="#tabela">7 · Tabela</a><a href="#karnaugh">8 · Karnaugh</a><a href="#finais">9 · Finais</a><a href="#cola">10 · Cola</a><a href="#glossary">Glossário</a>
+</div><div class="prog"></div></nav>
+
+<header class="band hero"><div class="in">
+<div>
+<h1>Todo circuito lógico é uma conta com 0 e 1</h1>
+<p class="lede">Cada porta faz uma conta pequena. <b>Ligue as portas e você tem uma expressão. Teste todas as entradas e você tem a tabela-verdade.</b></p>
+<div class="meta">
+<span><svg class="i"><use href="#i-clock"/></svg>Cerca de 80 minutos</span>
+<span><svg class="i"><use href="#i-layers"/></svg>10 partes, cada uma com exercício</span>
+<span><svg class="i"><use href="#i-book"/></svg>Passe o mouse ou toque numa <dfn data-t="porta">palavra pontilhada</dfn></span>
+<span class="pmeter"><span class="tr"><i id="pbar"></i></span><span id="pdone">0 de 10</span> partes entendidas</span>
+</div>
+</div>
+<div class="heroGrid">
+<figure class="gfig" style="margin:0">
+<div class="legend"><span><i style="background:var(--accent)"></i>fio com 1</span><span><i style="background:var(--w0)"></i>fio com 0</span><span>Clique em A, B ou C para trocar o valor.</span></div>
+<div id="hero" aria-label="Circuito do exemplo 1 dos slides: S = A·B + C, com entradas que você liga e desliga"></div>
+<p class="small">Exemplo 1 da aula 07. Valores iniciais do slide: A=0, B=1, C=1.</p>
+</figure>
+<aside class="panel tldr"><h3>Em 30 segundos</h3><ol>
+<li>Um <dfn data-t="bit">bit</dfn> tem só dois valores: 0 (desligado) e 1 (ligado).</li>
+<li>Três operações fazem tudo: <dfn data-t="produto">produto</dfn> (·, porta E), <dfn data-t="soma">soma</dfn> (+, porta OU) e <dfn data-t="inversao">inversão</dfn> (barra, porta NÃO).</li>
+<li>Bolinha na saída de uma porta inverte o resultado dela.</li>
+<li><dfn data-t="morgan">De Morgan</dfn>: quebre a barra e troque o sinal.</li>
+<li>Expressão, circuito e <dfn data-t="tabela">tabela-verdade</dfn> descrevem a mesma coisa de três jeitos.</li>
+</ol></aside>
+</div>
+</div></header>
+
+<section class="band" id="glance" style="padding-block-start:0"><div class="in">
+<div><h2>O mapa da prova</h2><p class="lede">A prova cobre as aulas 07 a 10. <b>Esta página cobre as quatro aulas.</b> Clique num cartão para ir à parte.</p></div>
+<div class="bento" id="bento" data-play data-seq=".bc"></div>
+</div></section>
+
+<!-- 1 BITS -->
+<section class="band alt" id="bits"><div class="in">
+<div><h2>0 e 1 são um interruptor: desligado ou ligado</h2>
+<p class="lede">Um <dfn data-t="digital">sistema digital</dfn> só conhece dois valores. <b>Toda porta lógica faz uma conta com esses dois valores.</b></p></div>
+<div class="grid2">
+<div class="panel"><h3>Quatro nomes para o mesmo par</h3>
+<div class="names">
+<div><span>0</span><span>1</span></div>
+<div><span>Desligado</span><span>Ligado</span></div>
+<div><span>Nível baixo</span><span>Nível alto</span></div>
+<div><span><dfn data-t="gnd">GND</dfn> (terra)</span><span><dfn data-t="vcc">VCC</dfn></span></div>
+<div><span>Falso</span><span>Verdadeiro</span></div>
+</div>
+<p class="small">Truque do slide: "Fals<b>0</b>" e "Verda<b>de1ro</b>". O 0 e o 1 estão escondidos nas palavras.</p></div>
+<div class="panel"><h3>As 3 operações primárias</h3>
+<div class="ops">
+<div><b>·</b><span><b style="all:unset;font-weight:600">Produto lógico (porta E).</b> É multiplicação normal. 1·1 = 1. Qualquer 0 zera o resultado.</span></div>
+<div><b>+</b><span><b style="all:unset;font-weight:600">Soma lógica (porta OU).</b> É soma, mas o máximo é 1. Então 1+1 = 1.</span></div>
+<div><b><span class="ov" style="font-size:18px">A</span></b><span><b style="all:unset;font-weight:600">Inversão (porta NÃO).</b> A barra troca o valor. <span class="ov">0</span> = 1 e <span class="ov">1</span> = 0.</span></div>
+</div>
+<p class="small">Segundo a aula 07, todas as operações lógicas saem dessas três.</p></div>
+</div>
+<div class="grid2">
+<div class="panel"><div class="kicker"><svg class="i"><use href="#i-spark"/></svg><h3>Por que 1 + 1 = 1?</h3></div>
+<p>O resultado só pode ser 0 ou 1. A soma lógica pergunta: "pelo menos uma entrada é 1?". Em 1+1 a resposta é sim, então o resultado é 1.</p>
+<p>O produto pergunta outra coisa: "todas as entradas são 1?". Por isso um único 0 zera o produto, igual na multiplicação.</p>
+<div class="warnbox"><svg class="i"><use href="#i-alert"/></svg><span><b>Armadilha:</b> o · vem antes do +, como na matemática. A·B+C quer dizer (A·B)+C.</span></div>
+</div>
+<div class="panel"><div class="kicker"><svg class="i"><use href="#i-hand"/></svg><h3>Sua vez: calcule</h3></div><div class="quiz" id="q-bits"></div></div>
+</div>
+<button class="got" data-part="bits"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
+</div></section>
+
+<!-- 2 PORTAS -->
+<section class="band" id="portas"><div class="in">
+<div><h2>A porta E precisa de todos. A porta OU precisa de um só.</h2>
+<p class="lede">A aula 07 explica as duas com interruptores e uma lâmpada. <b>Em série é E. Em paralelo é OU.</b> Clique nos interruptores.</p></div>
+<div class="grid2">
+<div class="panel lampfig" id="lamp-and"><h3>Porta <dfn data-t="and">E (AND)</dfn>: interruptores em série</h3><div class="tg"></div><div class="svw"></div><p class="status"></p><div class="mt scroll"></div></div>
+<div class="panel lampfig" id="lamp-or"><h3>Porta <dfn data-t="or">OU (OR)</dfn>: interruptores em paralelo</h3><div class="tg"></div><div class="svw"></div><p class="status"></p><div class="mt scroll"></div></div>
+</div>
+<div class="grid2">
+<div class="panel"><h3>Porta <dfn data-t="not">NÃO (NOT)</dfn>: uma entrada, inverte</h3><p class="small">O triângulo com a bolinha é a porta NÃO. A bolinha é o sinal de "inverte".</p><div id="g-not"></div></div>
+<div class="panel"><div class="kicker"><svg class="i"><use href="#i-spark"/></svg><h3>Por que funciona</h3></div>
+<p>Em série, a corrente passa pelos dois interruptores. Se um deles abre, a lâmpada apaga. Isso é multiplicar: um 0 zera tudo.</p>
+<p>Em paralelo, a corrente tem dois caminhos. Basta um caminho fechado para a lâmpada acender. Isso é a soma com máximo 1.</p>
+<div class="warnbox"><svg class="i"><use href="#i-alert"/></svg><span><b>Armadilha:</b> na tabela, a porta E só dá 1 na última linha (1 e 1). A porta OU só dá 0 na primeira (0 e 0).</span></div>
+</div>
+</div>
+<div class="panel"><div class="kicker"><svg class="i"><use href="#i-hand"/></svg><h3>Sua vez: os exemplos 1, 2 e 3 dos slides</h3></div><p class="small">Calcule S antes de olhar. Depois confira o circuito do exemplo 1 no topo da página.</p><div class="quiz" id="q-ex"></div></div>
+<button class="got" data-part="portas"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
+</div></section>
+
+<!-- 3 DERIVADAS -->
+<section class="band alt" id="derivadas"><div class="in">
+<div><h2>Bolinha na saída quer dizer: inverta o resultado</h2>
+<p class="lede">NAND, NOR, XOR e XNOR saem das três operações. <b>Aprenda a regra de cada porta, não a tabela.</b> A tabela você monta quando precisar.</p></div>
+<div class="panel">
+<div class="seg" id="gsel" role="group" aria-label="Escolha a porta"></div>
+<div class="grid2" style="align-items:start">
+<div id="g-lab"></div>
+<div class="rule" id="g-rule"></div>
+</div>
+</div>
+<div class="grid2">
+<div class="panel"><h3>Cada porta com bolinha é o avesso da porta sem bolinha</h3>
+<p class="small">Saída para as entradas AB = 00, 01, 10, 11. Azul = 1.</p>
+<div class="phd"><div><span></span><span><span>00</span><span>01</span><span>10</span><span>11</span></span></div><span></span><div><span></span><span><span>00</span><span>01</span><span>10</span><span>11</span></span></div></div>
+<div class="pairs" id="pairs" data-play data-seq=".pr"></div>
+<p class="note"><svg class="i"><use href="#i-flip"/></svg><span>Em cada linha, todos os quatro valores trocam. É só isso que a bolinha faz.</span></p>
+</div>
+<div class="panel"><div class="kicker"><svg class="i"><use href="#i-hand"/></svg><h3>Sua vez: qual porta é?</h3></div><div class="quiz" id="q-gate"></div></div>
+</div>
+<div class="warnbox"><svg class="i"><use href="#i-alert"/></svg><span><b>Armadilha:</b> <dfn data-t="xor">XOR</dfn> não é OU. Com A=1 e B=1, a porta OU dá 1, mas a XOR dá 0, porque as entradas são iguais.</span></div>
+<button class="got" data-part="derivadas"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
+</div></section>
+
+<!-- 4 DE MORGAN -->
+<section class="band" id="morgan"><div class="in">
+<div><h2>De Morgan: quebre a barra e troque o sinal</h2>
+<p class="lede">Uma barra sobre uma conta inteira pode ser dividida entre as letras. <b>Quando a barra quebra, o · vira + e o + vira ·.</b></p></div>
+<div class="panel">
+<div class="row" style="justify-content:space-between"><div class="seg" id="dsel" role="group" aria-label="Escolha a lei"><button aria-pressed="true" data-l="0">NAND</button><button aria-pressed="false" data-l="1">NOR</button></div><button class="btn" data-replay="dm">Ver de novo</button></div>
+<div class="dm" id="dm" data-play data-seq=".st,svg"></div>
+<p class="small" id="dmq"></p>
+</div>
+<div class="panel"><h3>A prova: os dois circuitos dão sempre o mesmo S</h3>
+<p class="small">As duas entradas mudam os dois circuitos juntos. Teste as 4 combinações. A linha azul da tabela é a combinação atual.</p>
+<div id="g-dm"></div></div>
+<div class="grid2">
+<div class="panel"><div class="kicker"><svg class="i"><use href="#i-spark"/></svg><h3>Por que funciona</h3></div>
+<p>A NAND dá 0 só num caso: A=1 e B=1.</p>
+<p><span class="ov">A</span> + <span class="ov">B</span> também dá 0 só num caso: quando <span class="ov">A</span>=0 e <span class="ov">B</span>=0. Isso é A=1 e B=1. O caso é o mesmo, então as tabelas são iguais.</p>
+<p>Duas barras uma sobre a outra se cancelam: inverter duas vezes volta ao valor inicial.</p>
+<div class="warnbox"><svg class="i"><use href="#i-alert"/></svg><span><b>Armadilha:</b> quebrar a barra sem trocar o sinal dá errado. Com A=1 e B=0, a barra sobre A·B dá 1, mas <span class="ov">A</span>·<span class="ov">B</span> dá 0.</span></div>
+</div>
+<div class="panel"><div class="kicker"><svg class="i"><use href="#i-hand"/></svg><h3>Sua vez</h3></div><div class="quiz" id="q-dm"></div></div>
+</div>
+<button class="got" data-part="morgan"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
+</div></section>
+
+<!-- 5 MONTAR -->
+<section class="band alt" id="montar"><div class="in">
+<div><h2>Expressão vira circuito de dentro para fora</h2>
+<p class="lede">Cada operação da expressão é uma porta. <b>Os parênteses viram as primeiras portas. A última conta vira a porta da saída.</b></p></div>
+<div class="panel" id="stp">
+<h3>O exemplo da aula 07, passo a passo: S = (A+B)·C·(B+D)</h3>
+<div class="stpn" role="tablist"></div>
+<div class="stpb"></div>
+<div class="stpc"><button class="btn" data-d="-1">Anterior</button><button class="btn pbtn" data-d="1">Próximo</button></div>
+</div>
+<div class="grid2">
+<div class="panel"><div class="kicker"><svg class="i"><use href="#i-spark"/></svg><h3>Por que de dentro para fora</h3></div>
+<p>Uma porta só calcula quando as entradas dela já existem. As contas de dentro dos parênteses ficam à esquerda, perto das entradas. A última conta fica na direita, na saída.</p>
+<p>Por isso a <dfn data-t="principal">última conta</dfn> da expressão é sempre a porta que gera S.</p>
+</div>
+<div class="panel"><h3>A <dfn data-t="precedencia">ordem das contas</dfn> muda o circuito</h3>
+<div class="grid2" style="gap:12px" id="prec"></div>
+<p class="small">Sem parênteses, o · vem antes do +. Os parênteses mudam a ordem.</p></div>
+</div>
+<div class="panel" id="prat">
+<div class="kicker"><svg class="i"><use href="#i-hand"/></svg><h3>Sua vez: exercícios em sala 01 a 06 (aula 08)</h3></div>
+<div class="seg" role="group" aria-label="Escolha o exercício"></div>
+<p class="exbig pex"></p>
+<p class="small">1. Esboce o circuito no papel. 2. Abra a dica se travar. 3. Mostre o circuito e compare.</p>
+<details class="hint"><summary>Dica: qual é a última conta?</summary><p class="phint"></p></details>
+<div class="row"><button class="btn pbtn pshow">Mostrar circuito</button></div>
+<div class="pgrp" hidden></div>
+<div class="panel chal" style="background:var(--bg2);border:0">
+<h3>Desafio de valores</h3>
+<p class="pq"></p>
+<div class="opts pans"><button class="opt" data-v="0">S = 0</button><button class="opt" data-v="1">S = 1</button></div>
+<div class="fb pfb" hidden></div>
+<div class="row"><button class="btn pnew">Outro desafio</button></div>
+</div>
+</div>
+<div class="warnbox"><svg class="i"><use href="#i-alert"/></svg><span><b>Armadilha:</b> uma barra sobre o grupo não é igual a uma barra em cada letra. A barra sobre A+B é uma porta <dfn data-t="nor">NOR</dfn>. Já <span class="ov">A</span>+<span class="ov">B</span> é uma porta OU com duas portas NÃO.</span></div>
+<button class="got" data-part="montar"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
+</div></section>
+
+<!-- 6 LER -->
+<section class="band" id="ler"><div class="in">
+<div><h2>Circuito vira expressão: dê um nome a cada saída</h2>
+<p class="lede">Leia o circuito da esquerda para a direita. <b>Escreva a saída de cada porta como S1, S2 e junte tudo no fim.</b></p></div>
+<div class="grid3">
+<div class="panel"><span class="pill blue" style="justify-self:start">Passo 1</span><p>Ache as portas que só recebem entradas (A, B, C, D). Escreva a conta de cada uma: S1, S2.</p></div>
+<div class="panel"><span class="pill blue" style="justify-self:start">Passo 2</span><p>Vá para a próxima porta. As entradas dela agora são S1, S2. Escreva a conta.</p></div>
+<div class="panel"><span class="pill blue" style="justify-self:start">Passo 3</span><p>Bolinha na porta? Ponha uma barra sobre <b>tudo</b> que a porta calculou. Repita até chegar em S.</p></div>
+</div>
+<div class="panel" id="ler-box">
+<div class="kicker"><svg class="i"><use href="#i-hand"/></svg><h3>Sua vez: escreva a expressão deste circuito</h3></div>
+<div class="seg" role="group" aria-label="Escolha o circuito"></div>
+<div class="lcirc"></div>
+<label for="lin" class="small">Use + para OU, · ou * para E, ^ para XOR, e ! antes do grupo para a barra. Exemplo: !(A+B) é a barra sobre A+B.</label>
+<input id="lin" class="inp" autocomplete="off" spellcheck="false" placeholder="Ex.: !(A+B)+C">
+<p class="prev ex lprev"></p>
+<div class="row"><button class="btn pbtn lchk">Conferir</button><button class="btn lshow">Mostrar a resposta</button></div>
+<div class="fb lfb" hidden></div>
+<div class="names lans" hidden></div>
+</div>
+<div class="panel"><div class="kicker"><svg class="i"><use href="#i-spark"/></svg><h3>Como o conferidor sabe que você acertou</h3></div>
+<p>Ele monta a tabela-verdade da sua expressão e a do circuito. Se as tabelas são iguais, as expressões são <dfn data-t="equivalente">equivalentes</dfn>. Então ele aceita qualquer forma correta, até uma que usa De Morgan.</p></div>
+<button class="got" data-part="ler"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
+</div></section>
+
+<!-- 7 TABELA -->
+<section class="band alt" id="tabela"><div class="in">
+<div><h2>A tabela-verdade testa todas as entradas, uma por linha</h2>
+<p class="lede">Com n entradas há 2<sup>n</sup> combinações. <b>Cada entrada nova dobra o número de linhas.</b></p></div>
+<div class="panel" id="pat">
+<div class="row" style="justify-content:space-between"><h3>Como escrever as entradas sem esquecer nenhuma</h3><div class="seg" role="group" aria-label="Número de entradas"><button data-n="1">1 entrada</button><button data-n="2">2</button><button data-n="3" aria-pressed="true">3</button><button data-n="4">4</button></div></div>
+<div class="grid2" style="align-items:center">
+<div class="pcols scroll"></div>
+<div class="bigfig"><strong class="pnum"></strong><span class="pfor"></span><p class="small" style="margin-block-start:10px">A primeira coluna fica metade 0 e metade 1. Cada coluna seguinte troca duas vezes mais rápido. A última alterna 0, 1, 0, 1. Isso é contar em binário.</p></div>
+</div>
+</div>
+<div class="grid2">
+<div class="panel"><h3>O truque da aula 08: uma coluna para cada porta</h3>
+<p class="small">Em S = A·B + C, a professora cria a coluna S1 = A·B antes de S. Assim cada conta é pequena. Clique numa linha para ver o circuito com aqueles valores.</p>
+<div id="g-s1"></div></div>
+<div class="panel" id="fill"><div class="kicker"><svg class="i"><use href="#i-hand"/></svg><h3>Sua vez: preencha a tabela</h3></div>
+<div class="seg" role="group" aria-label="Escolha a expressão"></div>
+<p class="ex fex"></p>
+<p class="small">Clique numa célula para trocar entre 0 e 1. Preencha as colunas S1, S2 primeiro.</p>
+<div class="fwrap scroll"></div>
+<div class="row"><button class="btn pbtn fchk">Conferir</button><button class="btn fclr">Limpar</button></div>
+<div class="fb ffb" hidden></div></div>
+</div>
+<div class="panel" id="calc"><h3>Calculadora: digite qualquer expressão e veja circuito e tabela</h3>
+<label for="cin" class="small">Use as letras A, B, C, D. Use + · ^ e ! (barra). Use parênteses para agrupar.</label>
+<input id="cin" class="inp" value="!(A+B)·C" autocomplete="off" spellcheck="false">
+<p class="err cerr" hidden></p>
+<div class="cgrp"></div>
+</div>
+<div class="warnbox"><svg class="i"><use href="#i-alert"/></svg><span><b>Armadilha:</b> não pule linhas. Escreva as entradas na ordem da contagem binária: 000, 001, 010, 011… Assim nenhuma combinação falta.</span></div>
+<button class="got" data-part="tabela"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
+</div></section>
+
+<!-- 8 KARNAUGH -->
+<section class="band" id="karnaugh"><div class="in">
+<div><h2>Mapa de Karnaugh: junte os 1 vizinhos e apague a letra que muda</h2>
+<p class="lede">O <dfn data-t="karnaugh">mapa de Karnaugh</dfn> é a tabela-verdade arrumada em grade. <b>Cada grupo de 1 vizinhos vira um termo curto, e a expressão fica menor.</b></p>
+<p class="note" style="margin-block-start:14px"><svg class="i"><use href="#i-book"/></svg><span>As aulas 09 e 10 são vídeos. Esta parte ensina o método padrão do mapa, não um resumo dos vídeos.</span></p></div>
+<div class="grid2">
+<div class="panel"><h3>Por que a ordem é 00, 01, 11, 10</h3>
+<div class="grayseq" id="gray"></div>
+<p>O mapa usa o <dfn data-t="gray">código Gray</dfn>: de uma coluna para a vizinha, só um bit muda. O bit marcado é o que mudou.</p>
+<p>Por isso, quando dois 1 vizinhos se juntam, só uma letra muda entre eles. Essa letra não importa e sai do termo.</p>
+<p class="ex" id="kdemo"></p></div>
+<div class="panel"><h3>As regras dos grupos</h3>
+<ul class="clean">
+<li><svg class="i"><use href="#i-check"/></svg>Um <dfn data-t="grupo">grupo</dfn> tem só células com 1.</li>
+<li><svg class="i"><use href="#i-check"/></svg>O tamanho é 1, 2, 4 ou 8, e o formato é um retângulo.</li>
+<li><svg class="i"><use href="#i-check"/></svg>Faça os grupos o maior possível. Grupo maior tem menos letras.</li>
+<li><svg class="i"><use href="#i-check"/></svg>Grupos podem se sobrepor. A borda direita toca a esquerda, e a de cima toca a de baixo. Com 4 variáveis, os 4 cantos formam um grupo.</li>
+<li><svg class="i"><use href="#i-check"/></svg>Cada grupo vira um termo com ·. Os termos se juntam com +. O resultado é uma <dfn data-t="sop">soma de produtos</dfn>.</li>
+</ul></div>
+</div>
+<div class="panel" id="kbox">
+<div class="row" style="justify-content:space-between"><h3>Monte o mapa: clique numa célula para trocar 0 e 1</h3><div class="seg" role="group" aria-label="Número de variáveis"></div></div>
+<div class="grid2" style="align-items:start">
+<div style="display:grid;gap:12px"><div class="kgrid"></div><p class="small">O número pequeno em cada célula é o <dfn data-t="mintermo">mintermo</dfn>: a linha da tabela-verdade daquela célula.</p>
+<div class="row"><button class="btn kclr">Limpar</button><button class="btn kcalc">Trazer a expressão da calculadora (parte 7)</button></div><p class="small kmsg"></p></div>
+<div class="kout"></div>
+</div>
+</div>
+<div class="grid2">
+<div class="panel"><div class="kicker"><svg class="i"><use href="#i-spark"/></svg><h3>Por que funciona</h3></div>
+<p>Juntar dois 1 vizinhos é usar a regra X + <span class="ov">X</span> = 1. Exemplo:</p>
+<p class="ex" id="kwhy"></p>
+<p>Um grupo de 2 apaga 1 letra. Um grupo de 4 apaga 2 letras. Um grupo de 8 apaga 3 letras.</p>
+<div class="warnbox"><svg class="i"><use href="#i-alert"/></svg><span><b>Armadilha:</b> não existe grupo de 3 ou de 6. E não esqueça a volta: a coluna 10 é vizinha da coluna 00.</span></div>
+</div>
+<div class="panel"><div class="kicker"><svg class="i"><use href="#i-hand"/></svg><h3>Sua vez: qual é a forma mais simples?</h3></div><div class="quiz" id="q-k"></div></div>
+</div>
+<div class="panel" id="ktr">
+<div class="kicker"><svg class="i"><use href="#i-hand"/></svg><h3>Treino: simplifique um mapa sorteado</h3></div>
+<div class="grid2" style="align-items:start">
+<div class="kgrid"></div>
+<div style="display:grid;gap:10px;align-content:start">
+<label for="kin" class="small">Escreva a soma de produtos. Use · para E, + para OU e ! para a barra. Exemplo: !A·C+B</label>
+<input id="kin" class="inp" autocomplete="off" spellcheck="false" placeholder="Ex.: !B+A·C">
+<p class="prev ex kprev"></p>
+<div class="row"><button class="btn pbtn kchk">Conferir</button><button class="btn kans">Mostrar os grupos</button><button class="btn knew">Outro mapa</button></div>
+<div class="fb kfb" hidden></div>
+</div></div>
+</div>
+<button class="got" data-part="karnaugh"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
+</div></section>
+
+<!-- 9 FINAIS -->
+<section class="band alt" id="finais"><div class="in">
+<div><h2>Exercícios finais: resolva no papel antes de abrir a resposta</h2>
+<p class="lede">São as questões 1 a 3 do fim da aula 08. <b>Tente primeiro. Depois compare com o circuito ao vivo.</b></p></div>
+<div class="panel"><div class="kicker"><svg class="i"><use href="#i-hand"/></svg><h3>Questão 1: esboce à mão os circuitos destas expressões</h3></div>
+<div class="grid2">
+<div id="f1a" style="display:grid;gap:12px;align-content:start"><p class="exbig fx"></p>
+<details class="hint"><summary>Dica: qual é a última conta?</summary><p>O + é a última conta, e há três termos. Então a saída é uma porta OU de 3 entradas. Os termos são A·B (porta E), <span class="ov">C</span> (porta NÃO) e a barra sobre C·D (porta NAND).</p></details>
+<div class="row"><button class="btn pbtn fshow">Mostrar circuito</button></div><div class="fgrp" hidden></div></div>
+<div id="f1b" style="display:grid;gap:12px;align-content:start"><p class="exbig fx"></p>
+<details class="hint"><summary>Dica: qual é a última conta?</summary><p>É o mesmo do exercício em sala 01. O · entre os parênteses é a última conta: uma porta E com duas portas OU antes.</p></details>
+<div class="row"><button class="btn pbtn fshow">Mostrar circuito</button></div><div class="fgrp" hidden></div></div>
+</div></div>
+<div class="panel" id="f2"><div class="kicker"><svg class="i"><use href="#i-hand"/></svg><h3>Questão 2: escreva a expressão e calcule com A=1, B=0, C=0, D=1</h3></div>
+<div class="grid2" style="align-items:center"><div class="fc"></div>
+<div class="panel chal" style="background:var(--bg2);border:0"><p>Escreva a expressão no papel. Depois escolha: quanto vale S?</p>
+<div class="opts pans"><button class="opt" data-v="0">S = 0</button><button class="opt" data-v="1">S = 1</button></div>
+<div class="fb pfb" hidden></div><div class="row"><button class="btn fsk">Mostrar a resolução</button></div></div></div>
+<div class="fsol" hidden style="display:grid;gap:14px"></div>
+</div>
+<div class="panel" id="f3"><div class="kicker"><svg class="i"><use href="#i-hand"/></svg><h3>Questão 3: circuito e tabela-verdade de uma função</h3></div>
+<p class="exbig fex3"></p>
+<div class="grid2" style="align-items:start">
+<div style="display:grid;gap:12px;align-content:start"><h4>a) O circuito, com AND, OR, NOT e XOR</h4><div class="quiz q3a"></div><div class="row"><button class="btn pbtn f3show">Mostrar circuito</button></div><div class="f3g" hidden></div></div>
+<div style="display:grid;gap:12px;align-content:start"><h4>b) A tabela-verdade, uma coluna por vez</h4><p class="small">Aqui a saída S do circuito é o F. Preencha cada coluna no papel e depois revele.</p><p class="f3cap"></p><div class="f3t scroll"></div>
+<div class="row"><button class="btn pbtn f3n">Próxima coluna</button><button class="btn f3a">Mostrar tudo</button><button class="btn f3r">Recomeçar</button></div></div>
+</div></div>
+<div class="warnbox"><svg class="i"><use href="#i-alert"/></svg><span><b>Armadilha:</b> na questão 1, a barra sobre C·D é uma porta NAND, não duas portas NÃO. Barra sobre o grupo inverte o resultado do grupo inteiro.</span></div>
+<button class="got" data-part="finais"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
+</div></section>
+
+<!-- 10 COLA -->
+<section class="band" id="cola"><div class="in">
+<div><h2>Cola de uma tela: tudo o que cai na prova</h2>
+<p class="lede">Revise esta tela antes de entrar na sala. <b>Depois faça o simulado e veja a sua nota.</b></p></div>
+<div class="cola" id="cola-g"></div>
+<div class="cola cola2">
+<div class="panel"><b>Ordem das contas</b><span>Parênteses e barras, depois ·, depois +.</span><span class="ex" style="font-size:16px">A·B + C = (A·B) + C</span></div>
+<div class="panel"><b>De Morgan</b><span>Quebre a barra e troque o sinal.</span><span class="ex" style="font-size:16px"><span class="ov">A·B</span> = <span class="ov">A</span> + <span class="ov">B</span></span><span class="ex" style="font-size:16px"><span class="ov">A+B</span> = <span class="ov">A</span> · <span class="ov">B</span></span></div>
+<div class="panel"><b>Duas barras</b><span>Inverter duas vezes volta ao início.</span><span class="ex" style="font-size:16px"><span class="ov"><span class="ov">A</span></span> = A</span></div>
+<div class="panel"><b>Tabela-verdade</b><span>n entradas = 2<sup>n</sup> linhas. Escreva as entradas contando em binário.</span><span class="small">2 → 4, 3 → 8, 4 → 16</span></div>
+<div class="panel"><b>Karnaugh</b><span>Colunas e linhas em 00, 01, 11, 10. Grupos de 1, 2, 4 ou 8, só com 1, o maior possível. As bordas se tocam.</span></div>
+</div>
+<div class="warnbox"><svg class="i"><use href="#i-alert"/></svg><span><b>As três armadilhas mais comuns:</b> 1 + 1 = 1. Barra sobre o grupo não é barra em cada letra. XOR com 1 e 1 dá 0.</span></div>
+<div class="panel"><div class="kicker"><svg class="i"><use href="#i-hand"/></svg><h3>Simulado: 10 questões de todas as partes</h3></div><div class="quiz" id="q-sim"></div></div>
+<button class="got" data-part="cola"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
+</div></section>
+
+<section class="band alt" id="glossary"><div class="in">
+<div><h2>Glossário</h2><p class="lede">Todas as palavras pontilhadas da página. <b>Os termos de portas e expressões vêm primeiro.</b></p></div>
+<label class="gsearch"><svg class="i"><use href="#i-book"/></svg><input id="gq" type="search" placeholder="Procure um termo" autocomplete="off"></label>
+<div id="gloss"></div>
+<p class="small" id="gnone" hidden>Nenhum termo encontrado. Tente uma palavra menor.</p>
+<footer><p>Fonte: slides LM-07 (aula 07, Portas lógicas) e LM-08 (aula 08, Portas lógicas + exercício), Lógica Matemática, Profa. Priscilla Almeida. Os exemplos e exercícios com número vêm dos slides. Os desafios de valores são sorteados pela página. As aulas 09 e 10 (mapa de Karnaugh) são vídeos. A parte 8 ensina o método padrão do mapa e não resume os vídeos. Os mapas do treino são sorteados pela página.</p></footer>
+</div></section>
+
+<div id="hc" role="tooltip"><b></b><p></p></div>
+
+<script>
+{
+const $=(id)=>document.getElementById(id);
+
+/* ================= Boolean engine ================= */
+/* Syntax: A-D (and S1..S9), 0 1, + OR, · * . & AND (or implicit), ^ ⊕ XOR, ! ~ ¬ prefix NOT, ' postfix NOT, ( ) [ ] */
+const neg=a=>({t:'not',a});
+function P(src){const s=String(src).toUpperCase().replace(/\s+/g,'');let i=0;
+ const fail=m=>{throw new Error(m)};
+ const or=()=>{const k=[xr()];while(s[i]==='+'){i++;k.push(xr())}return k.length>1?{t:'or',k}:k[0]};
+ const xr=()=>{const k=[and()];while(s[i]==='^'||s[i]==='⊕'){i++;k.push(and())}return k.length>1?{t:'xor',k}:k[0]};
+ const and=()=>{const k=[un()];for(;;){const c=s[i];if(c!==undefined&&'·*.&'.includes(c)){i++;k.push(un())}else if(c!==undefined&&/[A-Z01!~¬(\[]/.test(c))k.push(un());else break}return k.length>1?{t:'and',k}:k[0]};
+ const un=()=>{const c=s[i];if(c!==undefined&&'!~¬'.includes(c)){i++;return neg(un())}let a=atom();while(s[i]==="'"){i++;a=neg(a)}return a};
+ const atom=()=>{const c=s[i];if(c===undefined)fail('A expressão termina cedo demais.');
+  if(c==='('||c==='['){i++;const e=or();const cl=c==='('?')':']';if(s[i]!==cl)fail('Falta fechar um parêntese.');i++;return{...e,p:c}}
+  if(c==='0'||c==='1'){i++;return{t:'c',v:+c}}
+  if(/[A-Z]/.test(c)){i++;let n=c;if(c==='S'&&/[0-9]/.test(s[i]||''))n+=s[i++];return{t:'v',n}}
+  fail(`Não entendi o símbolo "${c}".`)};
+ if(!s)fail('Digite uma expressão.');
+ const e=or();if(i<s.length)fail(`Sobrou "${s.slice(i)}" no fim. Falta um operador ou sobra um parêntese.`);return e}
+const PR={or:1,xor:2,and:3};
+function H(n,par=0){
+ if(n.t==='v')return n.n.replace(/^S(\d)$/,'S<sub>$1</sub>');
+ if(n.t==='c')return String(n.v);
+ if(n.t==='not')return `<span class="ov">${H(n.a,0)}</span>`;
+ const sep={or:' + ',xor:' ⊕ ',and:' · '}[n.t];const body=n.k.map(c=>H(c,PR[n.t])).join(sep);
+ if(n.p==='[')return `[${body}]`;
+ return (n.p||PR[n.t]<par)?`(${body})`:body}
+function ev(n,e){switch(n.t){case'v':return e[n.n]|0;case'c':return n.v;case'not':return 1-ev(n.a,e);case'and':return n.k.every(c=>ev(c,e))?1:0;case'or':return n.k.some(c=>ev(c,e))?1:0;case'xor':return n.k.reduce((s,c)=>s^ev(c,e),0)}}
+const VS=n=>[...new Set((function f(n){return n.t==='v'?[n.n]:n.t==='c'?[]:n.t==='not'?f(n.a):n.k.flatMap(f)})(n))].sort();
+/* gate tree: NOT over AND/OR/XOR folds into NAND/NOR/XNOR; names S1.. in post-order, root is S */
+function build(ast){const list=[];
+ const G=n=>{if(n.t==='v'||n.t==='c')return{g:'IN',ast:n};let g;
+  if(n.t==='not'&&PR[n.a.t])g={g:{and:'NAND',or:'NOR',xor:'XNOR'}[n.a.t],k:n.a.k.map(G),ast:n};
+  else if(n.t==='not')g={g:'NOT',k:[G(n.a)],ast:n};
+  else g={g:n.t.toUpperCase(),k:n.k.map(G),ast:n};
+  list.push(g);return g};
+ const root=G(ast);let c=0;list.forEach(g=>g.nm=g===root?'S':'S'+(++c));return{root,list}}
+const envs=vs=>Array.from({length:2**vs.length},(_,r)=>Object.fromEntries(vs.map((v,j)=>[v,(r>>(vs.length-1-j))&1])));
+const same=(a,b)=>{const vs=[...new Set([...VS(a),...VS(b)])].sort();return envs(vs).find(e=>ev(a,e)!==ev(b,e))||null};
+
+/* circuit drawing: tree layout, inputs on the left, output on the right */
+function circ(ast,env={},o={}){const{root}=build(ast);let row=0;const RH=50,CW=106,X0=66;
+ const lay=g=>{if(g.g==='IN'){g.lv=0;g.y=row++*RH+RH/2+6;return}g.k.forEach(lay);g.lv=1+Math.max(...g.k.map(c=>c.lv));g.y=g.k.reduce((s,c)=>s+c.y,0)/g.k.length};
+ lay(root);
+ let W1='',G1='',L1='';const plain=!!o.plain;
+ const val=g=>ev(g.ast,env);
+ const wc=v=>plain?'var(--ink2)':v?'var(--accent)':'var(--w0)';
+ const ww=v=>plain?1.8:v?3.2:2;
+ const draw=g=>{
+  if(g.g==='IN'){const v=val(g),lab=g.ast.t==='v'?g.ast.n:String(g.ast.v),isv=g.ast.t==='v'&&!plain;
+   G1+=`<g${isv?` data-var="${g.ast.n}" role="button" tabindex="0" class="pin" aria-label="Entrada ${lab}, valor ${v}. Clique para trocar."`:''}><rect x="4" y="${g.y-14}" width="${X0-12}" height="28" rx="14" fill="${!plain&&v?'color-mix(in oklch,var(--accent) 16%,var(--card))':'var(--bg2)'}" stroke="${!plain&&v?'var(--accent)':'var(--line)'}" stroke-width="1.4"/><text x="${4+(X0-12)/2}" y="${g.y+5}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">${plain?lab:lab+' = '+v}</text></g>`;
+   return X0-8}
+  const xs=g.k.map(draw);const n=g.k.length,x=X0+(g.lv-1)*CW+36,y=g.y;
+  const core={AND:'A',NAND:'A',OR:'O',NOR:'O',XOR:'X',XNOR:'X',NOT:'N'}[g.g],bub=/^N|^XN/.test(g.g);
+  const h=core==='N'?26:Math.max(36,n*22),t=y-h/2,b=y+h/2;let d,ex='',out,px;
+  if(core==='A'){d=`M${x},${t}H${x+22}A${h/2},${h/2} 0 0 1 ${x+22},${b}H${x}Z`;out=x+22+h/2;px=()=>x}
+  else if(core==='N'){d=`M${x},${t}L${x+28},${y}L${x},${b}Z`;out=x+28;px=()=>x}
+  else{d=`M${x},${t}Q${x+32},${t} ${x+52},${y}Q${x+32},${b} ${x},${b}Q${x+13},${y} ${x},${t}Z`;out=x+52;const off=core==='X'?-8:0;
+   if(off)ex=`<path d="M${x-8},${t}Q${x+5},${y} ${x-8},${b}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>`;
+   px=py=>{const u=(py-t)/h;return x+off+26*u*(1-u)}}
+  const v=val(g);
+  g.k.forEach((c,i)=>{const py=n===1?y:t+(i+0.5)*h/n,cy=c.y,cx=xs[i],pX=px(py),cv=val(c);
+   const mid=Math.max(cx+8,pX-14-Math.abs(i-(n-1)/2)*8);
+   W1+=`<path d="${Math.abs(cy-py)<0.5?`M${cx},${cy}H${pX}`:`M${cx},${cy}H${mid}V${py}H${pX}`}" fill="none" stroke="${wc(cv)}" stroke-width="${ww(cv)}" stroke-linejoin="round"/>`});
+  G1+=`<path d="${d}" fill="${!plain&&v?'color-mix(in oklch,var(--accent) 12%,var(--card))':'var(--card)'}" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>${ex}`;
+  if(bub){G1+=`<circle cx="${out+5}" cy="${y}" r="5" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/>`;out+=10}
+  if(g!==root&&!o.nolab)L1+=`<text x="${out+5}" y="${y-8}" font-size="12" font-weight="600" fill="${plain?'var(--ink2)':v?'var(--accent)':'var(--ink2)'}">${g.nm}${plain?'':' = '+v}</text>`;
+  return out};
+ const ox=draw(root),sv=val(root);const W=ox+(plain?60:96),Hh=row*RH+12;
+ W1+=`<path d="M${ox},${root.y}H${ox+24}" stroke="${wc(sv)}" stroke-width="${ww(sv)}"/>`;
+ L1+=`<circle cx="${ox+26}" cy="${root.y}" r="4" fill="${wc(sv)}"/><text x="${ox+34}" y="${root.y+6}" font-size="17" font-weight="700" fill="${plain?'var(--ink)':sv?'var(--accent)':'var(--ink)'}">${plain?'S':'S = '+sv}</text>`;
+ return `<svg class="circ" viewBox="0 0 ${W} ${Hh}" style="max-width:${Math.round(W*(o.k||1.25))}px" font-family="inherit" role="img" aria-label="Circuito de S">${W1}${G1}${L1}</svg>`}
+
+/* truth table; o.inter adds a column per inner gate (S1, S2...) */
+function tt(ast,env,o={}){const{root,list}=build(ast);const vs=VS(ast),n=vs.length;const cols=(o.inter?list:list.filter(g=>g===root)).slice(0,o.upto??99);
+ const cur=env?vs.reduce((r,v)=>r*2+(env[v]|0),0):-1;
+ const head=`<tr>${vs.map(v=>`<th>${v}</th>`).join('')}${cols.map(g=>`<th class="${g===root?'s':'m'}">${g.nm}${o.inter&&g!==root?`<small>${H(g.ast)}</small>`:''}</th>`).join('')}</tr>`;
+ const body=envs(vs).map((e,r)=>`<tr data-e="${vs.map(v=>v+e[v]).join(',')}"${r===cur?' class="cur"':''}>${vs.map(v=>`<td>${e[v]}</td>`).join('')}${cols.map(g=>{const x=ev(g.ast,e);return`<td class="${g===root?'s':'m'}${x?' one':''}">${x}</td>`}).join('')}</tr>`).join('');
+ return `<table class="tt"><thead>${head}</thead><tbody>${body}</tbody></table>`}
+
+/* live group: shared input switches, one or more circuits, optional tables */
+function group(el,defs,o={}){const asts=defs.map(d=>P(d.x));const vs=[...new Set(asts.flatMap(VS))].sort();const env=o.env||{};vs.forEach(v=>{env[v]=env[v]|0});
+ el.classList.add('grp');el.classList.toggle('one',defs.length===1&&o.table!==false);el.classList.toggle('flat',!!o.flat);
+ el.innerHTML=`<div class="tg">${vs.map(v=>`<button type="button" class="sw" data-var="${v}"><span class="sk"><i></i></span><b>${v}</b><output></output></button>`).join('')}</div><div class="labs">${defs.map((d,i)=>`<div class="lab">${d.t?`<h4>${d.t}</h4>`:''}${o.noex?'':`<p class="ex">S = ${H(asts[i])}</p>`}<div class="cv scroll"></div>${o.table===false?'':'<div class="ttw scroll"></div>'}</div>`).join('')}</div>`;
+ const draw=()=>{el.querySelectorAll('.sw').forEach(b=>{const v=env[b.dataset.var];b.setAttribute('aria-pressed',v?'true':'false');b.querySelector('output').textContent=v});
+  el.querySelectorAll('.lab').forEach((L,i)=>{L.querySelector('.cv').innerHTML=circ(asts[i],env,o);const t=L.querySelector('.ttw');if(t)t.innerHTML=tt(asts[i],env,{inter:o.inter})});o.on?.(env)};
+ const flip=v=>{env[v]^=1;draw()};
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-var]');if(b){flip(b.dataset.var);return}
+  const r=e.target.closest('tr[data-e]');if(r){r.dataset.e.split(',').forEach(s=>env[s.slice(0,-1)]=+s.slice(-1));draw()}});
+ el.addEventListener('keydown',e=>{const b=e.target.closest('g[data-var]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const v=b.dataset.var;flip(v);el.querySelector(`g[data-var="${v}"]`)?.focus()}});
+ draw();return{env,draw,vs,asts}}
+
+/* multiple choice quiz, one question at a time */
+function mcq(el,items){let i=0,ok=0,done=false;
+ const r=()=>{const it=items[i],o=it.o||['0','1'];el.innerHTML=`<div class="qhead"><span class="pill gray">${i+1} de ${items.length}</span><span class="small">${ok} certas</span></div><div class="qq swap">${it.q}</div><div class="opts">${o.map((t,j)=>`<button class="opt" data-j="${j}">${t}</button>`).join('')}</div><div class="fb" hidden></div><div class="row"><button class="btn nx" hidden></button></div>`};
+ el.addEventListener('click',e=>{const b=e.target.closest('.opt');
+  if(b&&!done){done=true;const j=+b.dataset.j,it=items[i],right=j===it.a;if(right)ok++;
+   el.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(k===it.a)x.classList.add('right');else if(k===j)x.classList.add('wrong')});
+   const fb=el.querySelector('.fb');fb.hidden=false;fb.className='fb '+(right?'good':'bad');fb.innerHTML=`<b>${right?'Certo.':'Ainda não.'}</b> ${it.why}`;
+   el.querySelector('.qhead .small').textContent=`${ok} certas`;
+   const nx=el.querySelector('.nx');nx.hidden=false;nx.textContent=i<items.length-1?'Próxima':`Fim: ${ok} de ${items.length}. Recomeçar`;nx.focus({preventScroll:true});return}
+  if(e.target.closest('.nx')){if(i<items.length-1)i++;else{i=0;ok=0}done=false;r()}});
+ r()}
+const seg=(el,labels,cur,on)=>{el.innerHTML=labels.map((l,i)=>`<button type="button" aria-pressed="${i===cur}" data-i="${i}">${l}</button>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));on(+b.dataset.i)})};
+const X=s=>H(P(s));
+
+/* ================= Glossary ================= */
+const GL={
+bit:["Bit","Um dígito binário. Tem só dois valores possíveis: 0 ou 1."],
+nivel:["Nível lógico","O nome dos dois valores de um sistema digital: 0 (nível baixo) e 1 (nível alto)."],
+digital:["Sistema digital","Um sistema que guarda e processa informação como números no sistema binário, só com 0 e 1."],
+vcc:["VCC","O fio de alimentação do circuito. Representa o nível alto, o 1."],
+gnd:["GND (terra)","O fio de referência zero do circuito. Representa o nível baixo, o 0."],
+boole:["Álgebra de Boole","Ramo da matemática criado por George Boole no século XIX. Trabalha com variáveis que só valem 0 ou 1 e é a base dos circuitos digitais."],
+porta:["Porta lógica","Um bloco do circuito que recebe entradas de 0 e 1 e faz uma operação lógica. A saída também é 0 ou 1."],
+produto:["Produto lógico (·)","A operação da porta E. Funciona como a multiplicação: o resultado é 1 só se todos os valores são 1."],
+soma:["Soma lógica (+)","A operação da porta OU. O resultado é 1 se pelo menos um valor é 1. Por isso 1+1 = 1."],
+inversao:["Inversão (barra)","A operação da porta NÃO. Troca o valor: 0 vira 1 e 1 vira 0. Na escrita, é uma barra em cima."],
+and:["Porta E (AND)","Saída 1 só quando todas as entradas são 1. Expressão: S = A·B."],
+or:["Porta OU (OR)","Saída 1 quando pelo menos uma entrada é 1. Expressão: S = A+B."],
+not:["Porta NÃO (NOT)","Uma entrada só. A saída é o inverso da entrada. Desenho: triângulo com bolinha."],
+nand:["Porta NAND (NÃO E)","Uma porta E seguida de inversão. Saída 0 só quando todas as entradas são 1."],
+nor:["Porta NOR (NÃO OU)","Uma porta OU seguida de inversão. Saída 1 só quando todas as entradas são 0."],
+xor:["Porta XOR (OU exclusivo)","Saída 1 quando as entradas são diferentes. Iguais = 0, diferentes = 1. Símbolo: ⊕."],
+xnor:["Porta XNOR (NÃO OU exclusivo)","O inverso da XOR. Saída 1 quando as entradas são iguais."],
+morgan:["Teorema de De Morgan","NAND é igual a OU com as entradas invertidas. NOR é igual a E com as entradas invertidas. Na escrita: quebre a barra e troque o sinal."],
+tabela:["Tabela-verdade","Uma tabela com todas as combinações de entradas, uma por linha, e a saída de cada uma."],
+expressao:["Expressão booleana","A conta que o circuito faz, escrita com letras, ·, +, ⊕ e barras. Exemplo: S = A·B + C."],
+principal:["Última conta","A operação calculada por último na expressão. Ela vira a porta que gera a saída S."],
+precedencia:["Ordem das contas","Primeiro os parênteses e as barras, depois o ·, depois o +. Igual à matemática."],
+inter:["Saída intermediária (S1, S2)","O nome que damos à saída de uma porta no meio do circuito. Ajuda a montar a expressão e a tabela em partes."],
+equivalente:["Expressões equivalentes","Duas expressões com a mesma tabela-verdade. Elas fazem o mesmo circuito, mesmo se a escrita é diferente."],
+karnaugh:["Mapa de Karnaugh","Uma tabela-verdade arrumada em grade. Os 1 vizinhos formam grupos, e cada grupo vira um termo curto da expressão."],
+gray:["Código Gray","Uma ordem de contagem em que cada número muda só um bit em relação ao anterior: 00, 01, 11, 10. O mapa de Karnaugh usa essa ordem."],
+grupo:["Grupo (Karnaugh)","Um retângulo de 1, 2, 4 ou 8 células com 1 no mapa. As letras que mudam dentro do grupo saem do termo."],
+mintermo:["Mintermo","Uma combinação de entradas, ou seja, uma linha da tabela-verdade. O número pequeno em cada célula do mapa é o número dessa linha."],
+sop:["Soma de produtos","Uma expressão feita de termos com · ligados por +. Exemplo: A·B + B·C. O mapa de Karnaugh dá a expressão nesse formato."],
+academo:["Simulador Academo","O simulador de portas lógicas que a aula 08 usa: academo.org/demos/logic-gate-simulator."]};
+const CAT=[["Portas e operações","porta produto soma inversao and or not nand nor xor xnor morgan"],["Mapa de Karnaugh","karnaugh gray grupo mintermo sop"],["Expressões e tabelas","expressao tabela principal precedencia inter equivalente"],["Sinais e sistemas","bit nivel digital vcc gnd boole"],["Ferramentas","academo"]];
+
+document.querySelectorAll('.tldr li,.note,ul.clean li,.warnbox').forEach(el=>{if(el.querySelector(':scope>span:only-of-type')&&el.children.length<=2)return;const sp=document.createElement('span');[...el.childNodes].filter(n=>n.nodeName.toLowerCase()!=='svg').forEach(n=>sp.appendChild(n));el.appendChild(sp)});
+
+/* ================= Hero ================= */
+group($('hero'),[{x:'A·B+C'}],{table:false,env:{A:0,B:1,C:1},k:1.9,flat:true});
+
+/* ================= Bento ================= */
+{const C=o=>`<${o.h?'a':'div'} class="bc ${o.c||''}"${o.h?` href="#${o.h}"`:''}>${o.h?'<span class="go"><svg class="i"><use href="#i-arrow"/></svg></span>':''}<span class="bn">${o.n}</span><span class="bt">${o.t}</span><span class="bs">${o.s}</span><div class="bv">${o.v||''}</div></${o.h?'a':'div'}>`;
+$('bento').innerHTML=[
+{h:'bits',c:'w2 h2',n:'3',t:'operações primárias fazem todas as outras',s:'Produto, soma e inversão. Aprenda as três e o resto é combinação.',v:`<div class="ops"><div><b>·</b><span>produto, porta E</span></div><div><b>+</b><span>soma, porta OU</span></div><div><b><span class="ov" style="font-size:18px">A</span></b><span>inversão, porta NÃO</span></div></div>`},
+{h:'derivadas',c:'w2',n:'7',t:'portas lógicas',s:'3 básicas e 4 derivadas. Cada derivada é uma básica com algo a mais.',v:`<div class="mchips">${['AND','OR','NOT','NAND','NOR','XOR','XNOR'].map(g=>`<span>${g}</span>`).join('')}</div>`},
+{h:'morgan',n:'2',t:'leis de De Morgan',s:'Quebre a barra, troque o sinal.'},
+{h:'tabela',n:'2ⁿ',t:'linhas na tabela-verdade',s:'3 entradas = 8 linhas.',v:`<div class="mwaf">${'<i></i>'.repeat(8)}</div>`},
+{h:'montar',c:'w2',n:'6',t:'exercícios em sala para treinar',s:'Os exercícios 01 a 06 da aula 08, com circuito ao vivo e desafio de valores.'},
+{h:'finais',n:'3',t:'exercícios finais',s:'Questões 1 a 3 da aula 08, com resolução passo a passo.'},
+{h:'karnaugh',n:'K',t:'Mapa de Karnaugh',s:'2, 3 e 4 variáveis. Aulas 09 e 10.'}
+].map(C).join('');}
+
+/* ================= 1 Bits ================= */
+mcq($('q-bits'),[
+{q:'1 · 0 = ?',a:0,why:'Produto é multiplicação: 1 × 0 = 0.'},
+{q:'1 + 1 = ?',a:1,why:'A soma lógica pergunta "pelo menos um é 1?". Sim. O máximo é 1.'},
+{q:'0 + 0 = ?',a:0,why:'Nenhum valor é 1, então a soma dá 0.'},
+{q:'<span class="ov">1</span> = ?',a:0,why:'A barra inverte: 1 vira 0.'},
+{q:'1 + 0 · 0 = ?',a:1,why:'Primeiro o ·: 0·0 = 0. Depois 1 + 0 = 1.'},
+{q:'<span class="ov">0 + 0</span> = ?',a:1,why:'Primeiro a conta debaixo da barra: 0+0 = 0. Depois a barra inverte: 1.'}]);
+
+/* ================= 2 Portas: switch circuits ================= */
+{const SWI=(x1,x2,y,on,c,lab)=>`<line x1="${x1}" y1="${y}" x2="${on?x2:x2-6}" y2="${on?y:y-20}" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/><circle cx="${x1}" cy="${y}" r="4" fill="${c}"/><circle cx="${x2}" cy="${y}" r="4" fill="var(--card)" stroke="${c}" stroke-width="2"/><text x="${(x1+x2)/2}" y="${y-26}" text-anchor="middle">${lab}</text>`;
+ const LAMP=(x,y,on)=>`${on?`<circle cx="${x}" cy="${y}" r="26" fill="color-mix(in oklch,var(--accent) 20%,transparent)"/>`:''}<circle cx="${x}" cy="${y}" r="15" fill="${on?'var(--accent)':'var(--card)'}" stroke="${on?'var(--accent)':'var(--ink2)'}" stroke-width="2"/><path d="M${x-7},${y-7}L${x+7},${y+7}M${x+7},${y-7}L${x-7},${y+7}" stroke="${on?'oklch(1 0 none)':'var(--ink2)'}" stroke-width="2"/>`;
+ const BAT=(x,y,c)=>`<path d="M${x+6},${y-14}V${y+14}M${x-6},${y-8}V${y+8}" stroke="${c}" stroke-width="3"/>`;
+ const S=(c,w=2.6)=>`fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"`;
+ const svg=(par,A,B)=>{const on=par?(A|B):(A&B),cl=on?'var(--accent)':'var(--w0)';const ca=on&&A?'var(--accent)':'var(--w0)',cb=on&&B?'var(--accent)':'var(--w0)';
+  let s='';
+  if(!par){s=`<path d="M40,50H100" ${S(cl)}/>${SWI(100,140,50,A,cl,'A')}<path d="M140,50H190" ${S(cl)}/>${SWI(190,230,50,B,cl,'B')}<path d="M230,50H300V67M300,101V140H182M170,140H40V50" ${S(cl)}/>${BAT(176,140,cl)}${LAMP(300,84,on)}`}
+  else{s=`<path d="M40,50H100" ${S(ca)}/>${SWI(100,140,50,A,ca,'A')}<path d="M140,50H220" ${S(ca)}/><path d="M40,105H100" ${S(cb)}/>${SWI(100,140,105,B,cb,'B')}<path d="M140,105H220" ${S(cb)}/><path d="M220,50V105M220,78H300V100M300,134V150H182M170,150H40V50" ${S(cl)}/>${BAT(176,150,cl)}${LAMP(300,117,on)}`}
+  return `<svg viewBox="0 0 340 ${par?172:162}" role="img" aria-label="Circuito com interruptores A e B e uma lâmpada ${on?'acesa':'apagada'}">${s}</svg>`};
+ const mk=(id,par)=>{const el=$(id),st={A:0,B:1},ast=P(par?'A+B':'A·B');
+  el.querySelector('.tg').innerHTML=['A','B'].map(v=>`<button type="button" class="sw" data-var="${v}"><span class="sk"><i></i></span><b>Interruptor ${v}</b><output></output></button>`).join('');
+  const draw=()=>{const on=ev(ast,st);el.querySelectorAll('.sw').forEach(b=>{const v=st[b.dataset.var];b.setAttribute('aria-pressed',v?'true':'false');b.querySelector('output').textContent=v});
+   el.querySelector('.svw').innerHTML=svg(par,st.A,st.B);const p=el.querySelector('.status');p.className='status'+(on?' on':'');p.textContent=on?`Lâmpada acesa: S = ${par?'A+B':'A·B'} = 1`:`Lâmpada apagada: S = ${par?'A+B':'A·B'} = 0`;
+   el.querySelector('.mt').innerHTML=tt(ast,st)};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-var]');if(b){st[b.dataset.var]^=1;draw()}const r=e.target.closest('tr[data-e]');if(r){r.dataset.e.split(',').forEach(s=>st[s[0]]=+s.slice(-1));draw()}});draw()};
+ mk('lamp-and',false);mk('lamp-or',true);}
+group($('g-not'),[{x:'!A'}],{k:1.6});
+mcq($('q-ex'),[
+{q:`Exemplo 1: A=0, B=1, C=1.<br>S = ${X('A·B+C')} = ?`,a:1,why:'Primeiro A·B = 0·1 = 0. Depois 0 + C = 0 + 1 = 1.'},
+{q:`Exemplo 2: A=0, B=1, C=1, D=1.<br>S = ${X('(A+B)·(C+D)')} = ?`,a:1,why:'(A+B) = 0+1 = 1. (C+D) = 1+1 = 1. Depois 1·1 = 1.'},
+{q:`Exemplo 3: A=0, B=1.<br>S = ${X('A+!B')} = ?`,a:0,why:`A barra inverte B: <span class="ov">1</span> = 0. Depois A + 0 = 0 + 0 = 0.`}]);
+
+/* ================= 3 Derivadas ================= */
+{const GATES=[
+ {k:'AND',pt:'E',x:'A·B',r:'Dá 1 só quando <b>todas</b> as entradas são 1.',p:'Pense em multiplicação: um 0 zera tudo.'},
+ {k:'OR',pt:'OU',x:'A+B',r:'Dá 1 quando <b>pelo menos uma</b> entrada é 1.',p:'Alguém ligado? Então a saída é 1.'},
+ {k:'NOT',pt:'NÃO',x:'!A',r:'Tem uma entrada só e <b>inverte</b> o valor.',p:'0 vira 1. 1 vira 0.'},
+ {k:'NAND',pt:'NÃO E',x:'!(A·B)',r:'Dá 0 só quando <b>todas</b> as entradas são 1.',p:'Faça a porta E e inverta o resultado.'},
+ {k:'NOR',pt:'NÃO OU',x:'!(A+B)',r:'Dá 1 só quando <b>todas</b> as entradas são 0.',p:'Faça a porta OU e inverta o resultado.'},
+ {k:'XOR',pt:'OU exclusivo',x:'A^B',r:'Dá 1 quando as entradas são <b>diferentes</b>.',p:'Detector de diferença. Do slide: iguais = 0, diferentes = 1.'},
+ {k:'XNOR',pt:'NÃO OU exclusivo',x:'!(A^B)',r:'Dá 1 quando as entradas são <b>iguais</b>.',p:'Detector de igualdade. Do slide: iguais = 1, diferentes = 0.'}];
+ const env={A:0,B:0};const lab=$('g-lab'),rule=$('g-rule');
+ const show=i=>{const g=GATES[i];group(lab,[{x:g.x}],{env,k:1.6,noex:true});
+  rule.innerHTML=`<div class="gname swap">${g.k}<small>${g.pt}</small></div><p class="ex">S = ${X(g.x)}</p><p style="font-size:19px">${g.r}</p><div class="think"><b>Pense assim:</b> ${g.p}</div>`};
+ seg($('gsel'),GATES.map(g=>g.k),0,show);show(0);
+ const col=x=>envs(['A','B']).map(e=>ev(P(x),e));
+ $('pairs').innerHTML=[[0,3],[1,4],[5,6]].map(([a,b])=>{const c=k=>`<div class="pg"><b>${GATES[k].k}</b><span class="cells">${col(GATES[k].x).map(v=>`<i class="${v?'on':''}">${v}</i>`).join('')}</span></div>`;return `<div class="pr">${c(a)}<svg class="i"><use href="#i-flip"/></svg>${c(b)}</div>`}).join('');
+ $('pairs').querySelectorAll('.pr').forEach((el,i)=>el.style.setProperty('--n',i));
+ const order=[3,5,1,4,0,6];const names=['AND','OR','NAND','NOR','XOR','XNOR'];
+ mcq($('q-gate'),order.map(k=>{const o=col(GATES[k].x);return{q:`<div class="mini">${['00','01','10','11'].map((c,i)=>`<span><small>AB = ${c}</small><b class="${o[i]?'one':''}">${o[i]}</b></span>`).join('')}</div>Qual porta dá essa saída?`,o:names,a:names.indexOf(GATES[k].k),why:`É a ${GATES[k].k}. ${GATES[k].r}`}}));}
+
+/* ================= 4 De Morgan ================= */
+{const L=[
+ {a:'!(A·B)',b:'!A+!B',s:[`<span class="ov">A · B</span>`,`<span class="ov">A</span> <span class="q">?</span> <span class="ov">B</span>`,`<span class="ov">A</span> <span class="swp">+</span> <span class="ov">B</span>`],op:'· vira +',t:['NAND','OU com as entradas invertidas'],q:'Do slide: "Uma operação NAND é igual a uma operação OR com todas as entradas invertidas."'},
+ {a:'!(A+B)',b:'!A·!B',s:[`<span class="ov">A + B</span>`,`<span class="ov">A</span> <span class="q">?</span> <span class="ov">B</span>`,`<span class="ov">A</span> <span class="swp">·</span> <span class="ov">B</span>`],op:'+ vira ·',t:['NOR','E com as entradas invertidas'],q:'Do slide: "Uma operação NOR é igual a uma operação AND com todas as entradas invertidas."'}];
+ const env={A:1,B:0};
+ const show=i=>{const l=L[i],cap=['1. Uma barra só, sobre a conta inteira.','2. Quebre a barra: cada letra ganha a sua.',`3. Troque o sinal: ${l.op}.`];
+  const dm=$('dm');dm.innerHTML=l.s.map((s,j)=>`<div class="st"><span class="exbig">${s}</span><p>${cap[j]}</p></div>`).join('<svg class="i"><use href="#i-arrow"/></svg>');
+  dm.querySelectorAll('.st,svg').forEach((el,j)=>el.style.setProperty('--n',el.matches('svg')?(j-1)/2+0.5:j/2));
+  dm.classList.remove('play');void dm.offsetWidth;dm.classList.add('play');
+  $('dmq').textContent=l.q;
+  group($('g-dm'),[{x:l.a,t:l.t[0]},{x:l.b,t:l.t[1]}],{env})};
+ $('dsel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('dsel').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));show(+b.dataset.l)});
+ show(0);
+ mcq($('q-dm'),[
+ {q:`Pela lei de De Morgan, ${X('!(A+B)')} = ?`,o:[X('!A+!B'),X('!A·!B'),X('A·B')],a:1,why:'A barra quebra e o + vira ·.'},
+ {q:`${X('!A+!B')} é igual a qual porta?`,o:['NAND','NOR','AND'],a:0,why:`Faça o caminho de volta: junte as barras e troque o + por ·. Fica ${X('!(A·B)')}, que é a NAND.`},
+ {q:`Exercício em sala 04: S = ${X('!(!(A+B)+!(C·D))')}.<br>Quebre a barra grande. O que fica?`,o:[X('(A+B)·(C·D)'),X('(A+B)+(C·D)'),X('!(A+B)·!(C·D)')],a:0,why:'A barra grande quebra e o + do meio vira ·. Cada pedaço fica com duas barras, e duas barras se cancelam.'},
+ {q:`Com A=1 e B=0, quanto dá ${X('!A·!B')}?`,a:0,why:`<span class="ov">A</span> = 0 e <span class="ov">B</span> = 1. Então 0·1 = 0. Já ${X('!(A·B)')} dá 1. Por isso quebrar a barra sem trocar o sinal dá errado.`}]);}
+
+/* ================= 5 Montar ================= */
+{const steps=[
+ {t:'Leia a expressão',b:`<p class="exbig">S = <span class="hl">(A+B)</span> · C · <span class="hl">(B+D)</span></p><p>Ache os parênteses. Cada parêntese é uma conta que precisa ser feita antes. Aqui há dois: A+B e B+D. Os dois são somas, então os dois viram portas OU.</p>`},
+ {t:'Monte os parênteses',b:`<p>Primeiro passo da aula 07: uma porta OU para cada parêntese. Dê um nome para cada saída.</p><div class="grid2" style="gap:12px"><div><p class="ex">S<sub>1</sub> = A + B</p>${circ(P('A+B'),{},{plain:true,k:1.4})}</div><div><p class="ex">S<sub>2</sub> = B + D</p>${circ(P('B+D'),{},{plain:true,k:1.4})}</div></div>`},
+ {t:'Monte a última conta',b:`<p class="exbig">S = S<sub>1</sub> <span class="hl2">·</span> C <span class="hl2">·</span> S<sub>2</sub></p><p>Segundo passo: o que sobrou é uma multiplicação de três coisas. Isso é uma porta E com 3 entradas: S1, C e S2.</p>${circ(P('S1·C·S2'),{},{plain:true,k:1.4})}`},
+ {t:'Ligue tudo e teste',b:`<p>Terceiro passo: as saídas S1 e S2 entram na porta E. Ligue as entradas e veja o sinal correr.</p><div class="sgrp"></div>`}];
+ const el=$('stp'),nav=el.querySelector('.stpn'),body=el.querySelector('.stpb');let cur=0;const env={A:0,B:1,C:1,D:0};
+ nav.innerHTML=steps.map((s,i)=>`<button type="button" role="tab" data-i="${i}">${i+1}. ${s.t}</button>`).join('');
+ const show=i=>{cur=i;nav.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-current',j===i);b.classList.toggle('done',j<=i)});
+  body.innerHTML=`<div class="swap" style="display:grid;gap:14px">${steps[i].b}</div>`;const g=body.querySelector('.sgrp');if(g)group(g,[{x:'(A+B)·C·(B+D)'}],{env,inter:true});
+  el.querySelector('[data-d="-1"]').disabled=i===0;el.querySelector('[data-d="1"]').disabled=i===steps.length-1};
+ nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+ el.querySelector('.stpc').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)show(Math.min(steps.length-1,Math.max(0,cur+ +b.dataset.d)))});
+ nav.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){show(Math.min(steps.length-1,Math.max(0,cur+(e.key==='ArrowRight'?1:-1))));nav.children[cur].focus()}});
+ show(0);
+ $('prec').innerHTML=[['A·B+C','Primeiro o ·. A porta OU vem por último.'],['A·(B+C)','Primeiro o parêntese. A porta E vem por último.']].map(([x,c])=>`<div><p class="ex">S = ${X(x)}</p>${circ(P(x),{},{plain:true,k:1.3,nolab:true})}<p class="small">${c}</p></div>`).join('');}
+
+{const EX=[
+ {x:'(A+B)·(C+D)',h:'A última conta é o · entre os dois parênteses. Então a saída é uma porta E. Antes dela, duas portas OU.'},
+ {x:'(A·B)+C',h:'A última conta é o +. Então a saída é uma porta OU. Antes dela, uma porta E faz A·B.'},
+ {x:'(A+!B)',h:'A barra está só no B. O B passa por uma porta NÃO e depois entra na porta OU com o A.'},
+ {x:'!(!(A+B)+!(C·D))',h:'Três barras. A barra sobre A+B vira NOR. A barra sobre C·D vira NAND. A barra grande sobre a soma vira uma NOR na saída.'},
+ {x:'!(A^B)^(B·C)',h:'A barra sobre A⊕B vira XNOR. B·C é uma porta E. O ⊕ do meio é a última conta: uma porta XOR na saída.'},
+ {x:'!(B+!D)·[(B·!C)+!(A+!D)]',h:'O · fora dos colchetes é a última conta: uma porta E na saída. Uma entrada dela é a NOR de B e D̄. A outra é uma OU que junta B·C̄ com a NOR de A e D̄.'}];
+ const el=$('prat');let cur=0,g=null,chal=null,answered=false;const env={};
+ const newChal=()=>{const vs=VS(P(EX[cur].x));chal=Object.fromEntries(vs.map(v=>[v,Math.random()<.5?1:0]));answered=false;
+  el.querySelector('.pq').innerHTML=`Com ${vs.map(v=>`<b>${v}=${chal[v]}</b>`).join(', ')}, quanto vale S = ${X(EX[cur].x)}?`;
+  el.querySelectorAll('.pans .opt').forEach(b=>{b.disabled=false;b.className='opt'});el.querySelector('.pfb').hidden=true};
+ const show=i=>{cur=i;el.querySelector('.pex').innerHTML=`S = ${X(EX[i].x)}`;el.querySelector('.phint').textContent=EX[i].h;el.querySelector('details').open=false;
+  const pg=el.querySelector('.pgrp');pg.hidden=true;el.querySelector('.pshow').textContent='Mostrar circuito';Object.keys(env).forEach(k=>delete env[k]);g=group(pg,[{x:EX[i].x}],{env,inter:true,noex:true});newChal()};
+ seg(el.querySelector('.seg'),EX.map((_,i)=>`Ex. 0${i+1}`),0,show);
+ el.querySelector('.pshow').addEventListener('click',e=>{const pg=el.querySelector('.pgrp');pg.hidden=!pg.hidden;e.target.textContent=pg.hidden?'Mostrar circuito':'Esconder circuito'});
+ el.querySelector('.pans').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||answered)return;answered=true;const right=ev(P(EX[cur].x),chal);const ok=+b.dataset.v===right;
+  el.querySelectorAll('.pans .opt').forEach(x=>{x.disabled=true;if(+x.dataset.v===right)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+  const fb=el.querySelector('.pfb');fb.hidden=false;fb.className='fb pfb '+(ok?'good':'bad');fb.innerHTML=`<b>${ok?'Certo.':'Ainda não.'}</b> S = ${right}. O circuito abaixo agora mostra esses valores. Siga os fios azuis para ver onde o 1 passa.`;
+  Object.assign(g.env,chal);g.draw();el.querySelector('.pgrp').hidden=false;el.querySelector('.pshow').textContent='Esconder circuito'});
+ el.querySelector('.pnew').addEventListener('click',newChal);
+ show(0);}
+
+/* ================= 6 Ler circuito ================= */
+{const C=[{x:'A+!B',t:'Exemplo 3'},{x:'!(!(A+B)+!(C·D))',t:'Exercício 04'},{x:'!(A^B)^(B·C)',t:'Exercício 05'},{x:'!(!(A·B)+!(C·D))',t:'Exercício final 2'}];
+ const el=$('ler-box'),inp=$('lin');let cur=0;
+ const show=i=>{cur=i;el.querySelector('.lcirc').innerHTML=circ(P(C[i].x),{},{plain:true,k:1.5});inp.value='';el.querySelector('.lprev').innerHTML='';el.querySelector('.lfb').hidden=true;el.querySelector('.lans').hidden=true};
+ seg(el.querySelector('.seg'),C.map(c=>c.t),0,show);
+ inp.addEventListener('input',()=>{const p=el.querySelector('.lprev');if(!inp.value.trim()){p.innerHTML='';return}try{p.innerHTML='Você escreveu: S = '+H(P(inp.value))}catch(err){p.innerHTML=`<span class="err">${err.message}</span>`}});
+ const check=()=>{const fb=el.querySelector('.lfb');fb.hidden=false;let u;try{u=P(inp.value)}catch(err){fb.className='fb lfb bad';fb.textContent=err.message;return}
+  const a=P(C[cur].x),d=same(u,a);
+  if(!d){fb.className='fb lfb good';fb.innerHTML=`<b>Equivalente.</b> Sua expressão dá a mesma tabela-verdade do circuito.`}
+  else{const vs=Object.keys(d).sort();fb.className='fb lfb bad';fb.innerHTML=`<b>Ainda não.</b> Com ${vs.map(v=>v+'='+d[v]).join(', ')}, sua expressão dá ${ev(u,d)} e o circuito dá ${ev(a,d)}. Confira as barras e a porta da saída.`}};
+ el.querySelector('.lchk').addEventListener('click',check);inp.addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+ el.querySelector('.lshow').addEventListener('click',()=>{const{list}=build(P(C[cur].x));const a=el.querySelector('.lans');a.hidden=false;
+  a.innerHTML=list.map(g=>`<div><span>${g.nm==='S'?'<b>S</b>':g.nm.replace(/\d+/,'<sub>$&</sub>')} (${g.g})</span><span class="ex" style="font-size:17px">${H(g.ast)}</span></div>`).join('')});
+ show(0);}
+
+/* ================= 7 Tabela ================= */
+{const el=$('pat'),sg=el.querySelector('.seg');
+ const draw=n=>{const R=2**n,V='ABCD'.slice(0,n).split('');
+  el.querySelector('.pcols').innerHTML=V.map((v,j)=>`<div class="pc"><b>${v}</b>${Array.from({length:R},(_,r)=>{const b=(r>>(n-1-j))&1;return`<i class="${b?'on':''}" style="--k:${r}">${b}</i>`}).join('')}<small>${2**(n-1-j)===1?'troca a cada linha':`troca a cada ${2**(n-1-j)} linhas`}</small></div>`).join('');
+  el.querySelector('.pnum').textContent=`${R} linhas`;el.querySelector('.pfor').innerHTML=`2<sup>${n}</sup> = ${R}. ${n} entrada${n>1?'s':''}, cada uma com 2 valores.`};
+ sg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(+b.dataset.n)});
+ sg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==='3'));draw(3);}
+group($('g-s1'),[{x:'A·B+C'}],{inter:true,env:{A:1,B:1,C:0},k:1.3});
+{const F=[{x:'A+!B',t:'Slide 29: A + B̄'},{x:'A·B+C',t:'Slide 26: A·B + C'},{x:'!(A^B)^(B·C)',t:'Exercício 05'}];
+ const el=$('fill');let cur=0;
+ const show=i=>{cur=i;const a=P(F[i].x),{list}=build(a),vs=VS(a);el.querySelector('.fex').innerHTML=`S = ${H(a)}`;
+  el.querySelector('.fwrap').innerHTML=`<table class="tt"><thead><tr>${vs.map(v=>`<th>${v}</th>`).join('')}${list.map(g=>`<th class="${g.nm==='S'?'s':'m'}">${g.nm}${g.nm!=='S'?`<small>${H(g.ast)}</small>`:''}</th>`).join('')}</tr></thead><tbody>${envs(vs).map((e,r)=>`<tr>${vs.map(v=>`<td>${e[v]}</td>`).join('')}${list.map((g,k)=>`<td class="${g.nm==='S'?'s':'m'}"><button class="cell" data-r="${r}" data-k="${k}" aria-label="Linha ${r+1}, ${g.nm}"></button></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  el.querySelector('.ffb').hidden=true};
+ seg(el.querySelector('.seg'),F.map(f=>f.t),0,show);
+ el.querySelector('.fwrap').addEventListener('click',e=>{const b=e.target.closest('.cell');if(!b)return;b.textContent=b.textContent==='0'?'1':'0';b.classList.remove('bad','good')});
+ el.querySelector('.fchk').addEventListener('click',()=>{const a=P(F[cur].x),{list}=build(a),es=envs(VS(a));let ok=0,empty=0,tot=0;
+  el.querySelectorAll('.cell').forEach(b=>{tot++;const want=ev(list[+b.dataset.k].ast,es[+b.dataset.r]);if(b.textContent===''){empty++;b.classList.remove('good','bad');return}const r=+b.textContent===want;b.classList.toggle('good',r);b.classList.toggle('bad',!r);if(r)ok++});
+  const fb=el.querySelector('.ffb');fb.hidden=false;const all=ok===tot;fb.className='fb ffb '+(all?'good':'bad');
+  fb.innerHTML=all?'<b>Tabela completa e certa.</b> Todas as células batem.':`<b>${ok} de ${tot} certas.</b> ${empty?`${empty} vazias. `:''}As vermelhas estão erradas. Refaça a conta da coluna, linha por linha.`});
+ el.querySelector('.fclr').addEventListener('click',()=>show(cur));
+ show(0);}
+{const el=$('calc'),inp=$('cin'),err=el.querySelector('.cerr'),box=el.querySelector('.cgrp');const env={};
+ const run=()=>{try{const a=P(inp.value);if(VS(a).length>4)throw new Error('Use no máximo 4 letras.');err.hidden=true;group(box,[{x:inp.value}],{env,inter:true})}catch(e){err.hidden=false;err.textContent=e.message}};
+ inp.addEventListener('input',run);run();}
+
+/* ================= 8 Karnaugh ================= */
+const pc=x=>x.toString(2).replace(/0/g,'').length;
+const nl=a=>a.t==='v'?1:a.t==='c'?0:a.t==='not'?nl(a.a):a.k.reduce((s,c)=>s+nl(c),0);
+/* minimal sum of products: prime implicants (cubes), essentials, then smallest cover */
+function kSolve(n,ones){const N=1<<n,V='ABCD'.slice(0,n);
+ const lit=t=>V.split('').map((v,i)=>{const b=1<<(n-1-i);return t.mask&b?(t.val&b?v:'!'+v):''}).filter(Boolean).join('·')||'1';
+ const onesM=[...ones].reduce((s,m)=>s|1<<m,0);
+ if(!onesM)return{terms:[],expr:'0',lits:0,lit};
+ const cubes=[];for(let mask=0;mask<N;mask++)for(let val=0;val<N;val++){if(val&~mask)continue;let cm=0;for(let m=0;m<N;m++)if((m&mask)===val)cm|=1<<m;if((cm&onesM)===cm)cubes.push({mask,val,cm})}
+ const primes=cubes.filter(c=>!cubes.some(d=>d.cm!==c.cm&&(d.cm&c.cm)===c.cm));
+ const ms=[...ones];
+ const ess=primes.filter(p=>ms.some(m=>(p.cm>>m&1)&&primes.filter(q=>q.cm>>m&1).length===1));
+ const got=ess.reduce((s,p)=>s|p.cm,0);
+ const cand=primes.filter(p=>!ess.includes(p)&&(p.cm&onesM&~got));
+ // shortcut: brute force over the non-essential primes; fine for ≤4 variables
+ let best={s:0,t:1e9,l:1e9};
+ for(let s=0;s<1<<cand.length;s++){let c=got,t=0,l=0;for(let j=0;j<cand.length;j++)if(s>>j&1){c|=cand[j].cm;t++;l+=pc(cand[j].mask)}if(c!==onesM)continue;if(t<best.t||(t===best.t&&l<best.l))best={s,t,l}}
+ const terms=[...ess,...cand.filter((_,j)=>best.s>>j&1)].sort((a,b)=>pc(a.mask)-pc(b.mask)||a.cm-b.cm);
+ return{terms,expr:terms.map(lit).join('+'),lits:terms.reduce((s,t)=>s+pc(t.mask),0),lit}}
+const GC=['var(--accent)','var(--ok)','var(--warn)','var(--danger)'];
+const gray=b=>b===1?[0,1]:[0,1,3,2];
+const bitsOf=(c,b)=>c.toString(2).padStart(b,'0');
+const kRuns=(p,N)=>{p.sort((a,b)=>a-b);const out=[];p.forEach(x=>{const l=out[out.length-1];if(l&&x===l.s+l.len)l.len++;else out.push({s:x,len:1})});const w=out.length===2&&out[0].s===0&&out[1].s+out[1].len===N;return out.map((r,k)=>({...r,a:w&&k===0,b:w&&k===1}))};
+function kHTML(n,ones,o={}){const V='ABCD'.slice(0,n),rv=n===4?2:1,cv=n-rv,R=gray(rv),C=gray(cv),ro=o.static||o.ro;
+ const cells=R.map(r=>C.map(c=>{const m=(r<<cv)|c,on=ones.has(m);return ro?`<div class="kc${on?' one':''}"><small>${m}</small>${on?1:0}</div>`:`<button type="button" class="kc${on?' one':''}" data-m="${m}" aria-label="Célula ${m}, valor ${on?1:0}"><small>${m}</small>${on?1:0}</button>`}).join('')).join('');
+ let gs='';
+ if(o.groups)kSolve(n,ones).terms.forEach((t,i)=>{const rs=[],cs=[];R.forEach((r,ri)=>C.forEach((c,ci)=>{const m=(r<<cv)|c;if((m&t.mask)===t.val){if(!rs.includes(ri))rs.push(ri);if(!cs.includes(ci))cs.push(ci)}}));
+  const ins=4+(i>>2)*4+(i%2)*3;
+  kRuns(rs,R.length).forEach(rr=>kRuns(cs,C.length).forEach(cc=>{const l=cc.a?-3:ins,r=cc.b?-3:ins,tp=rr.a?-3:ins,bt=rr.b?-3:ins;
+   gs+=`<i class="kg" style="--g:${GC[i%4]};left:calc(${cc.s/C.length*100}% + ${l}px);width:calc(${cc.len/C.length*100}% - ${l+r}px);top:calc(${rr.s/R.length*100}% + ${tp}px);height:calc(${rr.len/R.length*100}% - ${tp+bt}px);${cc.a?'border-left-style:dashed;':''}${cc.b?'border-right-style:dashed;':''}${rr.a?'border-top-style:dashed;':''}${rr.b?'border-bottom-style:dashed;':''}"></i>`}))});
+ return `<div class="kmap${o.static?' small':''}" style="--c:${C.length};--r:${R.length}"><div class="kcorner">${V.slice(0,rv)}<span>\\</span>${V.slice(rv)}</div><div class="kcols">${C.map(c=>`<span>${bitsOf(c,cv)}</span>`).join('')}</div><div class="krows">${R.map(r=>`<span>${bitsOf(r,rv)}</span>`).join('')}</div><div class="kcells">${cells}${gs}</div></div>`}
+const kWhy=(n,t)=>'ABCD'.slice(0,n).split('').map((v,i)=>{const b=1<<(n-1-i);return t.mask&b?(t.val&b?`${v} fica 1 → ${v}`:`${v} fica 0 → <span class="ov">${v}</span>`):`${v} muda → sai`}).join(' · ');
+const kTerms=(n,r)=>r.terms.length&&r.expr!=='1'?r.terms.map((t,i)=>`<div class="kterm" style="--g:${GC[i%4]}"><i></i><span><b>${1<<(n-pc(t.mask))} célula${1<<(n-pc(t.mask))===1?'':'s'} → ${X(r.lit(t))}</b><br><span class="small">${kWhy(n,t)}</span></span></div>`).join(''):`<p class="small">${r.expr==='0'?'Nenhum 1 no mapa: S = 0.':'Todas as células têm 1: S = 1.'}</p>`;
+{const codes=['00','01','11','10','00'];$('gray').innerHTML=codes.map((c,i)=>{const p=codes[i-1];const s=c.split('').map((ch,j)=>p&&p[j]!==ch?`<span class="hl">${ch}</span>`:ch).join('');return(i?'<svg class="i"><use href="#i-arrow"/></svg>':'')+`<span${i===4?' class="small" style="font-size:22px"':''}>${s}</span>`}).join('')+'<span class="small">(volta ao início)</span>';
+ $('kdemo').innerHTML=`${X('A·!B·C')} + ${X('A·B·C')} = ${X('A·C')}. O B muda, então sai.`;
+ $('kwhy').innerHTML=`${X('A·!B·C+A·B·C')} = ${X('A·C·(!B+B)')} = A·C·1 = A·C`;}
+{const el=$('kbox'),PRE={2:[1,2,3],3:[0,1,4,5,7],4:[0,2,8,10,5,7,13,15]};let n=3,ones=new Set(PRE[3]);const sg=el.querySelector('.seg');
+ const draw=()=>{el.querySelector('.kgrid').innerHTML=kHTML(n,ones,{groups:true});const r=kSolve(n,ones);
+  const okm=envs('ABCD'.slice(0,n).split('')).every((e,m)=>ev(P(r.expr),e)===(ones.has(m)?1:0));
+  el.querySelector('.kout').innerHTML=`<p class="exbig">S = ${X(r.expr)}</p><div class="row"><span class="pill ${okm?'blue':'gray'}">${okm?'Confere com todas as células':'Não confere'}</span><span class="small">${r.terms.length} grupo${r.terms.length===1?'':'s'}, ${r.lits} letra${r.lits===1?'':'s'}</span></div>${kTerms(n,r)}`};
+ seg(sg,['2 variáveis','3 variáveis','4 variáveis'],1,i=>{n=i+2;ones=new Set(PRE[n]);el.querySelector('.kmsg').textContent='';draw()});
+ el.addEventListener('click',e=>{const c=e.target.closest('.kc[data-m]');if(!c)return;const m=+c.dataset.m;ones.has(m)?ones.delete(m):ones.add(m);draw();el.querySelector(`.kc[data-m="${m}"]`)?.focus()});
+ el.querySelector('.kclr').addEventListener('click',()=>{ones=new Set();draw()});
+ el.querySelector('.kcalc').addEventListener('click',()=>{const msg=el.querySelector('.kmsg');try{const a=P($('cin').value),vs=VS(a);if(vs.some(v=>!'ABCD'.includes(v)))throw new Error('Use só as letras A, B, C e D.');
+  n=Math.max(2,...vs.map(v=>'ABCD'.indexOf(v)+1));ones=new Set(envs('ABCD'.slice(0,n).split('')).map((e,m)=>ev(a,e)?m:-1).filter(m=>m>=0));
+  sg.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n-2));msg.textContent=`Carreguei a expressão ${$('cin').value} com ${n} variáveis.`;draw()}catch(err){msg.textContent=err.message}});
+ draw();}
+{const KQ=[[2,[2,3],['B','A·B']],[3,[0,2,4,6],['C','!A·!C']],[4,[0,2,8,10],['!B','B·D']],[3,[3,6,7],['A·B·C','B']]];
+ mcq($('q-k'),KQ.map(([n,ms,ds],i)=>{const r=kSolve(n,new Set(ms));const o=[...ds];o.splice(i%3,0,r.expr);
+  ds.forEach(d=>console.assert(same(P(d),P(r.expr)),'K distractor equals answer',d));
+  return{q:`${kHTML(n,new Set(ms),{static:true})}Qual é a forma mais simples?`,o:o.map(X),a:i%3,why:r.terms.map(t=>`Grupo de ${1<<(n-pc(t.mask))}: ${kWhy(n,t)}.`).join(' ')}}));}
+{const el=$('ktr'),inp=$('kin'),fb=el.querySelector('.kfb');let ones,r;
+ const nw=()=>{do{ones=new Set([...Array(8).keys()].filter(()=>Math.random()<.45))}while(ones.size<2||ones.size>6);r=kSolve(3,ones);
+  el.querySelector('.kgrid').innerHTML=kHTML(3,ones,{ro:true});inp.value='';el.querySelector('.kprev').innerHTML='';fb.hidden=true};
+ inp.addEventListener('input',()=>{const p=el.querySelector('.kprev');if(!inp.value.trim()){p.innerHTML='';return}try{p.innerHTML='Você escreveu: S = '+H(P(inp.value))}catch(err){p.innerHTML=`<span class="err">${err.message}</span>`}});
+ const check=()=>{fb.hidden=false;let u;try{u=P(inp.value)}catch(err){fb.className='fb kfb bad';fb.textContent=err.message;return}
+  const d=same(u,P(r.expr));
+  if(d){const m=['A','B','C'].reduce((s,v)=>s*2+(d[v]|0),0);fb.className='fb kfb bad';fb.innerHTML=`<b>Ainda não.</b> Na célula ${m} (A=${d.A|0}, B=${d.B|0}, C=${d.C|0}) o mapa tem ${ones.has(m)?1:0}, mas a sua expressão dá ${ev(u,d)}.`;return}
+  const L=nl(u);fb.className='fb kfb good';fb.innerHTML=L<=r.lits?'<b>Certo, e na forma mínima.</b>':`<b>Certo, mas dá para simplificar.</b> A forma mínima tem ${r.terms.length} termo${r.terms.length===1?'':'s'} e ${r.lits} letra${r.lits===1?'':'s'}. Você usou ${L}. Procure grupos maiores.`};
+ el.querySelector('.kchk').addEventListener('click',check);inp.addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+ el.querySelector('.kans').addEventListener('click',()=>{el.querySelector('.kgrid').innerHTML=kHTML(3,ones,{ro:true,groups:true});fb.hidden=false;fb.className='fb kfb good';fb.innerHTML=`<b>Resposta: S = ${X(r.expr)}</b>${kTerms(3,r)}`});
+ el.querySelector('.knew').addEventListener('click',nw);nw();}
+/* self-check of the K-map solver */
+{const r=kSolve(3,new Set([0,1,4,5,7]));console.assert(r.terms.length===2&&r.lits===3&&!same(P(r.expr),P('!B+A·C')),'kmap known',r.expr);
+ console.assert(kSolve(4,new Set([0,2,8,10])).expr==='!B·!D','kmap corners');
+ for(let k=0;k<30;k++){const n=2+k%3,N=1<<n,on=new Set([...Array(N).keys()].filter(()=>Math.random()<.5)),s=kSolve(n,on);console.assert(envs('ABCD'.slice(0,n).split('')).every((e,m)=>ev(P(s.expr),e)===(on.has(m)?1:0)),'kmap random',n,[...on])}}
+
+/* ================= 9 Finais ================= */
+{const mk=(id,x)=>{const el=$(id);let g=null;el.querySelector('.fx').innerHTML=`S = ${X(x)}`;
+  el.querySelector('.fshow').addEventListener('click',e=>{const box=el.querySelector('.fgrp');if(!g)g=group(box,[{x}],{inter:true,noex:true});box.hidden=!box.hidden;e.target.textContent=box.hidden?'Mostrar circuito':'Esconder circuito'})};
+ mk('f1a','A·B+!C+!(C·D)');mk('f1b','(A+B)·(C+D)');}
+{const el=$('f2'),X2='!(!(A·B)+!(C·D))',E2={A:1,B:0,C:0,D:1},right=ev(P(X2),E2);let g=null;
+ el.querySelector('.fc').innerHTML=circ(P(X2),{},{plain:true,k:1.4});
+ const sol=el.querySelector('.fsol');
+ sol.innerHTML=`<p class="exbig">S = ${X(X2)}</p><div class="names">
+<div><span>S<sub>1</sub> (NAND)</span><span>${X('!(A·B)')} = ${X('!(1·0)')} = <span class="ov">0</span> = 1</span></div>
+<div><span>S<sub>2</sub> (NAND)</span><span>${X('!(C·D)')} = ${X('!(0·1)')} = <span class="ov">0</span> = 1</span></div>
+<div><span><b>S</b> (NOR)</span><span>${X('!(S1+S2)')} = ${X('!(1+1)')} = <span class="ov">1</span> = 0</span></div></div>
+<p>Com De Morgan: ${X(X2)} = ${X('!!(A·B)·!!(C·D)')} = ${X('(A·B)·(C·D)')}. A barra grande quebra, o + vira ·, e as barras duplas se cancelam. O circuito é um E de 4 entradas: S = 1 só quando A, B, C e D valem 1.</p>
+<p class="small">No simulador da aula, <a href="https://academo.org/demos/logic-gate-simulator/">academo.org/demos/logic-gate-simulator</a>, monte duas NAND e uma NOR. Ligue A e D e deixe B e C desligados. A saída fica apagada: S = 0.</p><div class="fgrp2"></div>`;
+ const reveal=()=>{sol.hidden=false;if(!g)g=group(sol.querySelector('.fgrp2'),[{x:X2}],{env:{...E2},table:false,noex:true})};
+ el.querySelector('.pans').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const ok=+b.dataset.v===right;
+  el.querySelectorAll('.pans .opt').forEach(x=>{x.disabled=true;if(+x.dataset.v===right)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+  const fb=el.querySelector('.pfb');fb.hidden=false;fb.className='fb pfb '+(ok?'good':'bad');fb.innerHTML=`<b>${ok?'Certo.':'Ainda não.'}</b> S = ${right}. A resolução está abaixo.`;reveal()});
+ el.querySelector('.fsk').addEventListener('click',reveal);
+ console.assert(right===0&&!same(P(X2),P('A·B·C·D')),'final ex 2');}
+{const el=$('f3'),XF='(A·!B+!C)^(A·B)',a=P(XF),{list}=build(a);let k=0,g=null;
+ el.querySelector('.fex3').innerHTML=`F(A, B, C) = ${X(XF)}`;
+ mcq(el.querySelector('.q3a'),[
+ {q:'Qual porta gera a saída F?',o:['XOR','OU','E'],a:0,why:'O ⊕ fica fora dos parênteses. Ele é a última conta, então a porta da saída é a XOR.'},
+ {q:'Quantas portas NÃO o circuito precisa?',o:['1','2','3'],a:1,why:'Há duas barras, uma sobre B e outra sobre C. Cada barra sobre uma letra é uma porta NÃO.'},
+ {q:`E quantas portas E?`,o:['1','2','3'],a:1,why:`Uma para ${X('A·!B')} e outra para A·B.`}]);
+ el.querySelector('.f3show').addEventListener('click',e=>{const box=el.querySelector('.f3g');if(!g)g=group(box,[{x:XF}],{table:false,noex:true});box.hidden=!box.hidden;e.target.textContent=box.hidden?'Mostrar circuito':'Esconder circuito'});
+ const RULE={NOT:'a porta NÃO inverte a entrada',AND:'a porta E dá 1 só quando todas as entradas são 1',OR:'a porta OU dá 1 quando alguma entrada é 1',XOR:'a porta XOR dá 1 quando as entradas são diferentes',NAND:'a NAND dá 0 só quando todas são 1',NOR:'a NOR dá 1 só quando todas são 0',XNOR:'a XNOR dá 1 quando as entradas são iguais'};
+ const tb=el.querySelector('.f3t'),cap=el.querySelector('.f3cap'),nx=el.querySelector('.f3n');
+ const drawT=()=>{tb.innerHTML=`<div class="swap">${tt(a,null,{inter:true,upto:k})}</div>`;const gg=list[k-1];
+  cap.innerHTML=k?`<b>${gg.nm==='S'?'F':gg.nm} = ${H(gg.ast)}</b>: ${RULE[gg.g]}.${k===list.length?' A tabela está completa.':''}`:'Comece pelas entradas: 3 letras, então 2³ = 8 linhas. Depois clique em "Próxima coluna".';nx.disabled=k===list.length};
+ nx.addEventListener('click',()=>{k=Math.min(list.length,k+1);drawT()});el.querySelector('.f3a').addEventListener('click',()=>{k=list.length;drawT()});el.querySelector('.f3r').addEventListener('click',()=>{k=0;drawT()});
+ drawT();}
+
+/* ================= 10 Cola ================= */
+{const GT=[['AND','E','A·B','1 só se todas são 1'],['OR','OU','A+B','1 se alguma é 1'],['NOT','NÃO','!A','inverte o valor'],['NAND','NÃO E','!(A·B)','0 só se todas são 1'],['NOR','NÃO OU','!(A+B)','1 só se todas são 0'],['XOR','OU exclusivo','A^B','1 se diferentes'],['XNOR','NÃO OU exclusivo','!(A^B)','1 se iguais']];
+ $('cola-g').innerHTML=GT.map(([k,pt,x,r])=>`<div class="panel"><b>${k} <span class="small">${pt}</span></b>${circ(P(x),{},{plain:true,nolab:true,k:1.05})}<span class="ex" style="font-size:16px">S = ${X(x)}</span><span class="small">${r}</span></div>`).join('');
+ const exS=(x,e)=>ev(P(x),e);
+ mcq($('q-sim'),[
+ {q:'1 + 1 = ?',a:1,why:'Na soma lógica, o máximo é 1.'},
+ {q:'Porta NAND com A=1 e B=1. S = ?',a:exS('!(A·B)',{A:1,B:1}),why:'A NAND só dá 0 quando todas as entradas são 1.'},
+ {q:'Porta XOR com A=1 e B=0. S = ?',a:exS('A^B',{A:1,B:0}),why:'As entradas são diferentes, então a XOR dá 1.'},
+ {q:'Qual porta segue a regra "iguais = 1, diferentes = 0"?',o:['XOR','XNOR','NOR'],a:1,why:'A XNOR é o inverso da XOR. Ela detecta igualdade.'},
+ {q:`${X('!(A·B)')} = ?`,o:[X('!A·!B'),X('!A+!B'),X('A+B')],a:1,why:'De Morgan: a barra quebra e o · vira +.'},
+ {q:'Quantas linhas tem a tabela-verdade de 4 entradas?',o:['8','16','4'],a:1,why:'2⁴ = 16.'},
+ {q:`Em S = ${X('A+B·C')}, qual porta gera a saída?`,o:['OU','E','NÃO'],a:0,why:'O · vem antes do +. O + é a última conta, então a porta da saída é a OU.'},
+ {q:'Qual é a ordem das colunas de 2 bits no mapa de Karnaugh?',o:['00 01 10 11','00 01 11 10','00 11 01 10'],a:1,why:'Vizinhos mudam só um bit: 00 → 01 → 11 → 10.'},
+ {q:'Num mapa de 3 variáveis, um grupo de 4 células vira um termo com quantas letras?',o:['1','2','3'],a:0,why:'Um grupo de 4 apaga 2 letras. Sobra 3 − 2 = 1 letra.'},
+ {q:`Exemplo 4 dos slides: A=0, B=1, C=0, D=1.<br>S = ${X('!(!(A+B)+!(C·D))')} = ?`,a:exS('!(!(A+B)+!(C·D))',{A:0,B:1,C:0,D:1}),why:'A+B = 1, e a NOR dá 0. C·D = 0, e a NAND dá 1. Depois 0 + 1 = 1, e a barra grande inverte: 0.'}]);
+ console.assert(exS('!(A·B)',{A:1,B:1})===0&&exS('A^B',{A:1,B:0})===1&&exS('!(!(A+B)+!(C·D))',{A:0,B:1,C:0,D:1})===0,'simulado answers');}
+
+/* ================= Progress ("entendi") ================= */
+const links=[...document.querySelectorAll('.top a')];
+{const K='lm2-done';let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem(K)||'[]'))}catch{}
+ const sync=()=>{document.querySelectorAll('.got').forEach(b=>{const on=done.has(b.dataset.part);b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Entendi esta parte':'Marcar como entendida'});
+  links.forEach(a=>a.classList.toggle('ok',done.has(a.hash.slice(1))));$('pdone').textContent=`${done.size} de 10`;$('pbar').style.scale=`${done.size/10} 1`};
+ document.addEventListener('click',e=>{const b=e.target.closest('.got');if(!b)return;const k=b.dataset.part;done.has(k)?done.delete(k):done.add(k);try{localStorage.setItem(K,JSON.stringify([...done]))}catch{}sync()});
+ sync();}
+
+/* ================= Glossary render ================= */
+{const gl=$('gloss');
+ gl.innerHTML=CAT.map(([t,ks])=>{const items=ks.split(' ').filter(k=>GL[k]).sort((a,b)=>GL[a][0].localeCompare(GL[b][0]));if(!items.length)return'';return`<section class="gcat"><h3>${t}<span>${items.length}</span></h3><div class="gloss">${items.map(k=>`<div data-k="${(GL[k][0]+' '+GL[k][1]).toLowerCase().replace(/"/g,'')}"><b>${GL[k][0]}</b><p>${GL[k][1]}</p></div>`).join('')}</div></section>`}).join('');
+ $('gq').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let any=false;gl.querySelectorAll('.gcat').forEach(c=>{let n=0;c.querySelectorAll('.gloss>div').forEach(d=>{const on=!q||d.dataset.k.includes(q);d.hidden=!on;if(on)n++});c.hidden=!n;if(n)any=true});$('gnone').hidden=any});}
+
+/* ================= Hover cards ================= */
+const hc=$('hc'),hb=hc.querySelector('b'),hp=hc.querySelector('p');
+const SEL='dfn[data-t],[data-ct]';
+let openT=null,closeT=null,active=null,lastClose=0,openedAt=0;
+const prep=()=>document.querySelectorAll('dfn[data-t]:not([tabindex])').forEach(d=>{d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-expanded','false')});
+prep();new MutationObserver(prep).observe(document.body,{childList:true,subtree:true});
+const place=el=>{const r=el.getBoundingClientRect(),cw=hc.offsetWidth,ch=hc.offsetHeight,vw=innerWidth,vh=innerHeight;
+ let left=Math.min(Math.max(12,r.left+r.width/2-cw/2),vw-cw-12);const below=r.bottom+ch+12<vh;const top=below?r.bottom+8:r.top-ch-8;
+ hc.style.left=left+'px';hc.style.top=Math.max(8,top)+'px';hc.style.transformOrigin=`${r.left+r.width/2-left}px ${below?0:ch}px`};
+const open=(el,instant)=>{const g=el.dataset.t?GL[el.dataset.t]:[el.dataset.ct,el.dataset.cb];if(!g||!g[0])return;clearTimeout(closeT);
+ if(active&&active!==el)active.setAttribute('aria-expanded','false');active=el;hb.textContent=g[0];hp.textContent=g[1]||'';
+ if(instant)hc.setAttribute('data-instant','');else hc.removeAttribute('data-instant');
+ openedAt=Date.now();place(el);hc.setAttribute('data-open','');el.setAttribute('aria-expanded','true');el.setAttribute('aria-describedby','hc')};
+const close=()=>{clearTimeout(openT);if(!active)return;hc.removeAttribute('data-open');active.setAttribute('aria-expanded','false');active.removeAttribute('aria-describedby');active=null;lastClose=Date.now()};
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const d=e.target.closest(SEL);
+ if(d){clearTimeout(closeT);if(d===active)return;clearTimeout(openT);const warm=active||Date.now()-lastClose<400;openT=setTimeout(()=>open(d,warm),warm?0:280)}
+ else if(!e.target.closest('#hc')&&active){clearTimeout(openT);closeT=setTimeout(close,120)}
+ else if(!e.target.closest('#hc'))clearTimeout(openT)});
+document.addEventListener('focusin',e=>{const d=e.target.closest(SEL);if(d)open(d,!!active);else if(active)close()});
+document.addEventListener('click',e=>{const d=e.target.closest(SEL);if(d){if(d.matches('dfn'))e.preventDefault();if(d===active&&Date.now()-openedAt>350)close();else if(d!==active)open(d,false)}else if(!e.target.closest('#hc'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if((e.key==='Enter'||e.key===' ')&&e.target.matches('dfn[data-t]')){e.preventDefault();e.target===active?close():open(e.target,false)}});
+addEventListener('scroll',()=>{if(active&&!active.matches(':focus'))close();else if(active)place(active)},{passive:true});
+
+/* ================= Motion + scroll spy ================= */
+document.querySelectorAll('[data-seq]').forEach(c=>{if(c.id==='dm')return;c.querySelectorAll(c.dataset.seq).forEach((el,i)=>el.style.setProperty('--n',i))});
+const playIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('play');playIO.unobserve(e.target)}}),{threshold:0.3});
+document.querySelectorAll('[data-play]').forEach(el=>{if(el.id!=='dm')playIO.observe(el)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-replay]');if(!b)return;const el=$(b.dataset.replay);el.classList.remove('play');void el.offsetWidth;el.classList.add('play')});
+const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+en.target.id;a.setAttribute('aria-current',on);if(on){const bar=a.parentElement;bar.scrollTo({left:a.offsetLeft-bar.clientWidth/2+a.clientWidth/2})}})}}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>spy.observe(s));
+/* self-check of the engine: De Morgan holds, NAND table, parser keeps bars */
+console.assert(!same(P('!(A·B)'),P('!A+!B'))&&!same(P('!(A+B)'),P('!A·!B')),'De Morgan');
+console.assert(envs(['A','B']).map(e=>ev(P('!(A^B)'),e)).join('')==='1001','XNOR');
+console.assert(ev(P('!(!(A·B)+!(C·D))'),{A:1,B:0,C:0,D:1})===0,'final ex 2');
+}
+</script>
