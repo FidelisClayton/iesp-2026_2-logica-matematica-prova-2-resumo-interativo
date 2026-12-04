@@ -300,6 +300,9 @@ footer{font-size:14px;color:var(--ink2)}
 .kcols span,.krows span{display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--ink2)}
 .krows span{padding-inline:4px}
 .kcells{position:relative;display:grid;grid-template-columns:repeat(var(--c),var(--cs));grid-template-rows:repeat(var(--r),var(--cs));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:clip}
+.kwm{display:inline-flex;align-items:flex-end;gap:1px;white-space:nowrap;font-size:.8em;padding-top:12px}
+.kcols span:has(.kl),.krows span:has(.kl){display:flex;gap:5px;align-items:center;justify-content:center;padding-top:4px}
+.kl{font-size:13px;font-weight:600;opacity:.75}
 .kwtx{display:grid;gap:8px;min-height:7.5em;align-content:start}
 .kws{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-start;justify-content:center;min-height:250px}
 .kwc{margin-inline-end:auto;align-self:center}
@@ -1129,7 +1132,7 @@ const bitsOf=(c,b)=>c.toString(2).padStart(b,'0');
 const kRuns=(p,N)=>{p.sort((a,b)=>a-b);const out=[];p.forEach(x=>{const l=out[out.length-1];if(l&&x===l.s+l.len)l.len++;else out.push({s:x,len:1})});const w=out.length===2&&out[0].s===0&&out[1].s+out[1].len===N;return out.map((r,k)=>({...r,a:w&&k===0,b:w&&k===1}))};
 const kLab=(v,b)=>b?`<span class="kl">${v}</span>`:`<span class="kl ov">${v}</span>`;
 function kHTML(n,ones,o={}){const V='ABCD'.slice(0,n),rv=n===4?2:1,cv=n-rv,R=gray(rv),C=gray(cv),ro=o.static||o.ro;
- const cells=R.map(r=>C.map(c=>{const m=(r<<cv)|c,on=ones.has(m);if(o.cell){const x=o.cell(m,on);return`<div class="kc ${x.c||''}" data-k="c${m}:${x.h}">${x.h}</div>`}return ro?`<div class="kc${on?' one':''}"><small>${m}</small>${on?1:0}</div>`:`<button type="button" class="kc${on?' one':''}" data-m="${m}" aria-label="Célula ${m}, valor ${on?1:0}"><small>${m}</small>${on?1:0}</button>`}).join('')).join('');
+ const cells=R.map(r=>C.map(c=>{const m=(r<<cv)|c,on=ones.has(m);if(o.cell){const x=o.cell(m,on);return`<div class="kc ${x.c||''}" data-k="c${m}:${x.h.replace(/"/g,'&quot;')}">${x.h}</div>`}return ro?`<div class="kc${on?' one':''}"><small>${m}</small>${on?1:0}</div>`:`<button type="button" class="kc${on?' one':''}" data-m="${m}" aria-label="Célula ${m}, valor ${on?1:0}"><small>${m}</small>${on?1:0}</button>`}).join('')).join('');
  let gs='';
  if(o.groups||o.terms)(o.terms||kSolve(n,ones).terms).forEach((t,i)=>{const rs=[],cs=[];R.forEach((r,ri)=>C.forEach((c,ci)=>{const m=(r<<cv)|c;if((m&t.mask)===t.val){if(!rs.includes(ri))rs.push(ri);if(!cs.includes(ci))cs.push(ci)}}));
   const ins=4+(i>>2)*4+(i%2)*3;
@@ -1185,7 +1188,7 @@ const kTerms=(n,r)=>r.terms.length&&r.expr!=='1'?r.terms.map((t,i)=>kT(n,r.lit,t
  const chk=(n,ms,ans,lits=true)=>{const r=kSolve(n,new Set(ms));console.assert(eq(r.expr,ans)&&(!lits||r.lits===nl(P(ans))),'kw step expression',n,ms,r.expr,ans)};
  const W=(n,ones,o)=>kHTML(n,new Set(ones),{ro:true,...o});
  const val=(m,on)=>({h:`${on?1:0}`,c:on?'one':''});
- const lab=n=>m=>({h:`<small>${bitsOf(m,n)}</small>${bitsOf(m,n).split('').map((b,i)=>+b?'ABCD'[i]:`<span class="ov">${'ABCD'[i]}</span>`).join('')}`});
+ const lab=n=>m=>({h:`<small>${bitsOf(m,n)}</small><span class="kwm">${bitsOf(m,n).split('').map((b,i)=>+b?'ABCD'[i]:`<span class="ov">${'ABCD'[i]}</span>`).join('')}</span>`});
  const blank=(f=()=>'')=>m=>({h:'',c:f(m)});
  const none=()=>'';
  const tab=(ones,src)=>`<div class="kwt" style="--tc:3"><div class="r h" data-k="th"><span>A</span><span>B</span><span>S</span></div>${[0,1,2,3].map(m=>`<div class="r${src?' src':''}" data-k="t${m}${src?'s':''}"><span>${m>>1}</span><span>${m&1}</span><span>${ones.includes(m)?1:0}</span></div>`).join('')}</div>`;
