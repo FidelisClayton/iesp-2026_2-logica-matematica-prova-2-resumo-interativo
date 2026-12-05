@@ -1,0 +1,1737 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Proposições e tabela-verdade, prova 1</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>document.documentElement.classList.add("rv-on")</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Math&text=%E2%86%92%E2%86%94&display=swap" rel="stylesheet">
+<style>
+/* VOICE   calm study page, Apple product-page restraint (same family as prova 2)
+   IDEA    a logic bench: V and F are two states you flip by hand, tables are computed live
+   COLOUR  white + #f5f5f7 bands, near-black ink, one blue accent = V, green/red tints only on results
+   TYPE    SF Pro via system stack, Inter fallback, JetBrains Mono for symbols and V/F */
+:root{color-scheme:light dark;
+--bg:light-dark(oklch(1 0 none),oklch(0 0 none));
+--bg2:light-dark(oklch(0.97 0.002 286),oklch(0.2 0.003 286));
+--card:light-dark(oklch(1 0 none),oklch(0.26 0.004 286));
+--ink:light-dark(oklch(0.22 0.004 286),oklch(0.96 0.002 286));
+--ink2:light-dark(oklch(0.52 0.008 286),oklch(0.74 0.007 286));
+--line:light-dark(oklch(0.89 0.006 286),oklch(0.34 0.004 286));
+--w0:light-dark(oklch(0.8 0.006 286),oklch(0.46 0.006 286));
+--accent:light-dark(oklch(0.56 0.19 257),oklch(0.68 0.17 252));
+--danger:light-dark(oklch(0.55 0.21 25),oklch(0.7 0.19 27));
+--ok:light-dark(oklch(0.55 0.15 150),oklch(0.78 0.18 150));
+--warn:light-dark(oklch(0.58 0.15 55),oklch(0.8 0.15 70));
+--ease:cubic-bezier(0.23,1,0.32,1);
+--r:18px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:color-mix(in oklch,var(--accent) 25%,transparent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4{margin:0;letter-spacing:-0.022em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,60px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:700}
+h3{font-size:20px;font-weight:600;letter-spacing:-0.012em;line-height:1.25}
+h4{font-size:15px;font-weight:600;color:var(--ink2);letter-spacing:0}
+p{margin:0;max-width:68ch;text-wrap:pretty}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--bg2)}
+.in{max-width:1180px;margin-inline:auto;display:grid;gap:clamp(24px,3.4vw,40px)}
+.lede{font-size:clamp(19px,2vw,23px);line-height:1.4;color:var(--ink2);max-width:50ch;margin-block-start:14px;font-weight:450}
+.lede b{color:var(--ink);font-weight:600}
+.small{font-size:14px;color:var(--ink2)}
+.note{font-size:14px;color:var(--ink2);display:flex;gap:8px;align-items:flex-start}
+.panel{background:var(--card);border-radius:var(--r);padding:clamp(18px,2.6vw,30px);border:1px solid var(--line);display:grid;gap:14px;align-content:start}
+.alt .panel{border-color:transparent}
+.grid2{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.grid3{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.scroll{overflow-x:auto}
+ul.clean{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.clean li{display:flex;gap:10px;align-items:flex-start}
+ul.clean li svg{margin-block-start:3px;color:var(--accent)}
+.warnbox{display:flex;gap:12px;padding:16px 18px;border-radius:14px;background:color-mix(in oklch,var(--warn) 11%,var(--card));font-size:16px}
+.warnbox svg{color:var(--warn);margin-block-start:2px}
+.warnbox b{font-weight:600}
+.btn{all:unset;cursor:pointer;font-size:14px;font-weight:500;padding:8px 16px;border-radius:99px;background:var(--bg2);color:var(--ink);transition:background-color 150ms ease,transform 160ms ease-out}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.pbtn{background:var(--ink);color:var(--bg)}
+@media (hover:hover) and (pointer:fine){.btn:hover:not(.pbtn){background:color-mix(in oklch,var(--ink) 9%,var(--bg2))}.pbtn:hover{background:color-mix(in oklch,var(--ink) 82%,var(--bg))}}
+.pill{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.pill.gray{background:var(--bg2);color:var(--ink2)}
+.pill.blue{background:color-mix(in oklch,var(--accent) 13%,transparent);color:var(--accent)}
+.seg{display:inline-flex;flex-wrap:wrap;padding:3px;border-radius:18px;background:var(--bg2);gap:2px;align-self:flex-start;justify-self:start}
+.seg button{all:unset;cursor:pointer;padding:7px 13px;border-radius:99px;font-size:14px;font-weight:500;color:var(--ink2);transition:background-color 150ms ease,color 150ms ease,transform 160ms ease-out}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px oklch(0 0 none / 0.12)}
+.seg button:focus-visible{outline:2px solid var(--accent)}
+.seg button:active{transform:scale(.97)}
+.alt .panel .seg{background:var(--bg2)}
+/* nav and progress */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in oklch,var(--bg) 78%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-block-end:1px solid var(--line)}
+.top .bar{max-width:1180px;margin-inline:auto;display:flex;gap:4px;align-items:center;padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));overflow-x:auto;scrollbar-width:none;box-sizing:content-box;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.top .bar::-webkit-scrollbar{display:none}
+.top a{scroll-snap-align:center}
+.top{--m:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent)}
+.top .bar{-webkit-mask-image:var(--m);mask-image:var(--m)}
+.top a{font-size:14px;color:var(--ink2);text-decoration:none;padding:6px 12px;border-radius:99px;white-space:nowrap;flex:none;transition:background-color 150ms ease,color 150ms ease,transform 160ms ease-out}
+.top a[aria-current=true]{background:var(--ink);color:var(--bg)}
+.top a.ok::after{content:"";display:inline-block;width:7px;height:7px;border-radius:99px;background:var(--ok);margin-inline-start:6px;vertical-align:1px}
+.top a:active{transform:scale(.97)}
+.prog{position:absolute;inset-inline:0;inset-block-end:-1px;height:2px;background:var(--accent);transform-origin:0 50%;scale:0 1}
+@supports (animation-timeline:scroll()){.prog{animation:grow linear both;animation-timeline:scroll(root)}}
+@keyframes grow{to{scale:1 1}}
+@media (hover:hover) and (pointer:fine){.top a:hover:not([aria-current=true]){background:var(--bg2);color:var(--ink)}}
+.top a.home{color:var(--ink);font-weight:600;margin-inline-end:6px;padding-inline-end:16px;border-radius:99px 0 0 99px;border-inline-end:1px solid var(--line)}
+
+/* hero */
+.hero h1{max-width:20ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-block-start:22px;font-size:14px;color:var(--ink2)}
+.meta span{display:inline-flex;gap:6px;align-items:center}
+.heroGrid{display:grid;gap:24px;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:stretch}
+.gfig{background:var(--bg2);border-radius:var(--r);padding:20px;display:grid;gap:14px;align-content:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2)}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-inline-end:6px;vertical-align:3px}
+.tldr ol{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:n}
+.tldr li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:16px;line-height:1.45;counter-increment:n}
+.tldr li::before{content:counter(n);width:26px;height:26px;border-radius:99px;background:var(--bg2);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--ink2)}
+.pmeter{display:flex;gap:10px;align-items:center}
+.pmeter .tr{width:90px;height:6px;border-radius:3px;background:var(--line);overflow:clip}
+.pmeter .tr i{display:block;height:100%;background:var(--ok);transform-origin:0 50%;scale:0 1;transition:scale 400ms var(--ease)}
+@media (max-width:860px){.heroGrid{grid-template-columns:minmax(0,1fr)}}
+
+/* hover card terms */
+dfn{font-style:normal;text-decoration:underline dotted color-mix(in oklch,var(--accent) 70%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;border-radius:3px}
+dfn[aria-expanded=true]{background:color-mix(in oklch,var(--accent) 12%,transparent)}
+#hc{position:fixed;z-index:50;max-width:min(330px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 12px 32px oklch(0 0 none / 0.14),0 2px 6px oklch(0 0 none / 0.06);opacity:0;scale:0.96;pointer-events:none;transition:opacity 140ms var(--ease),transform 160ms ease-out}
+#hc[data-open]{opacity:1;scale:1;pointer-events:auto}
+#hc[data-instant]{transition-duration:0ms}
+#hc b{display:block;font-size:15px;margin-block-end:4px}
+#hc p{font-size:14px;line-height:1.5;color:var(--ink2)}
+/* bento */
+.bento{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(170px,auto)}
+.bc{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:24px;background:var(--bg2);color:var(--ink);text-decoration:none;overflow:clip;transition:transform 160ms ease-out,box-shadow 220ms ease}
+.bc.w2{grid-column:span 2}.bc.h2{grid-row:span 2}
+.bc .bn{font-size:clamp(36px,3.8vw,52px);font-weight:700;letter-spacing:-0.035em;line-height:1;font-variant-numeric:tabular-nums}
+.bc .bt{font-size:17px;font-weight:600;line-height:1.25;max-width:24ch}
+.bc .bs{font-size:14px;color:var(--ink2);max-width:40ch}
+.bc .bv{margin-block-start:auto;padding-block-start:14px}
+.bc .go{position:absolute;top:18px;right:18px;width:30px;height:30px;border-radius:99px;display:grid;place-items:center;background:var(--card);color:var(--ink2);transition:translate 220ms var(--ease),color 150ms ease}
+.bc .go svg{width:16px;height:16px;rotate:-45deg}
+a.bc:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){a.bc:hover{box-shadow:0 14px 34px oklch(0 0 none / 0.08)}a.bc:hover .go{translate:2px -2px;color:var(--accent)}}
+@media (max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:540px){.bento{grid-template-columns:minmax(0,1fr)}.bc.w2{grid-column:auto}.bc.h2{grid-row:auto}}
+/* expressions */
+.ov{display:inline-block;border-top:2px solid currentColor;padding-top:2px;line-height:1.15;margin-inline:1px}
+code{font-family:"Noto Sans Math","JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:max(.9em,13px);line-height:1;font-weight:600;font-variant-numeric:tabular-nums;padding:.08em .28em;border-radius:5px;background:color-mix(in oklch,var(--accent) 12%,transparent);color:inherit;white-space:nowrap}
+.ex{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.6}
+.exbig{font-size:clamp(24px,3.2vw,34px);font-weight:650;letter-spacing:-0.01em;line-height:1.5}
+.tg{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums;transition:transform 160ms ease-out,border-color 150ms ease}
+.sw .sk{width:36px;height:22px;border-radius:99px;background:var(--line);position:relative;transition:background-color 150ms ease}
+.sw .sk i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:99px;background:oklch(1 0 none);box-shadow:0 1px 2px oklch(0 0 none / .25);transition:translate 180ms var(--ease)}
+.sw[aria-pressed=true]{border-color:var(--accent)}
+.sw[aria-pressed=true] .sk{background:var(--accent)}
+.sw[aria-pressed=true] .sk i{translate:14px 0}
+.sw output{font-weight:700;color:var(--ink2)}
+.sw[aria-pressed=true] output{color:var(--accent)}
+.sw:active{transform:scale(.97)}
+.sw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+table{border-collapse:collapse}
+.tt{font-family:"Noto Sans Math",-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;font-size:15px;margin-inline:auto}
+.tt th,.tt td{padding:5px 12px;text-align:center}
+.tt th{font-size:13px;color:var(--ink2);font-weight:600;border-block-end:1px solid var(--line);vertical-align:bottom}
+.tt th small{display:block;font-weight:500;font-size:13px;white-space:nowrap;margin-block-start:2px}
+.tt th.s{color:var(--ink)}
+.tt .s{border-inline-start:1px solid var(--line)}
+.tt .m{background:color-mix(in oklch,var(--ink2) 6%,transparent)}
+.tt td.one{color:var(--accent);font-weight:700}
+.tt tr[data-e]{cursor:pointer}
+.tt tr.cur td{background:color-mix(in oklch,var(--accent) 14%,transparent)}
+.tt tr.cur td:first-child{border-radius:8px 0 0 8px}.tt tr.cur td:last-child{border-radius:0 8px 8px 0}
+@media (hover:hover) and (pointer:fine){.tt tr[data-e]:not(.cur):hover td{background:var(--bg2)}}
+.quiz{display:grid;gap:14px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.qq{font-size:19px;font-weight:500;line-height:1.5}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{all:unset;cursor:pointer;min-width:30px;text-align:center;padding:10px 18px;border-radius:12px;background:var(--bg2);font-size:17px;font-weight:600;border:1.5px solid transparent;transition:background-color 150ms ease,border-color 150ms ease,transform 160ms ease-out}
+.opt:active:not(:disabled){transform:scale(.97)}
+.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.right{background:color-mix(in oklch,var(--ok) 16%,var(--card));border-color:var(--ok)}
+.opt.wrong{background:color-mix(in oklch,var(--danger) 13%,var(--card));border-color:var(--danger)}
+@media (hover:hover) and (pointer:fine){.opt:hover:not(:disabled){border-color:var(--line)}}
+.fb{padding:12px 14px;border-radius:12px;font-size:16px;background:var(--bg2)}
+.fb.good{background:color-mix(in oklab,var(--ok) 17%,var(--card));box-shadow:inset 3px 0 0 var(--ok)}
+.fb.warn{background:color-mix(in oklab,var(--warn) 14%,var(--card));box-shadow:inset 3px 0 0 var(--warn)}
+.fb.bad{background:color-mix(in oklab,var(--danger) 12%,var(--card));box-shadow:inset 3px 0 0 var(--danger)}
+.fb.good>b:first-child{color:color-mix(in oklab,var(--ok) 72%,var(--ink))}
+.fb.warn>b:first-child{color:color-mix(in oklab,var(--warn) 72%,var(--ink))}
+.fb.bad>b:first-child{color:color-mix(in oklab,var(--danger) 72%,var(--ink))}
+.fb.good>svg.i{color:var(--ok)}
+.kicker{display:flex;gap:8px;align-items:center}
+.kicker svg{color:var(--accent)}
+.got{all:unset;cursor:pointer;justify-self:start;display:inline-flex;gap:8px;align-items:center;padding:10px 18px;border-radius:99px;border:1.5px solid var(--line);font-weight:600;font-size:15px;transition:background-color 160ms ease,transform 160ms ease-out}
+.got[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:oklch(1 0 none)}
+.got:active{transform:scale(.97)}
+.got:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hl{background:color-mix(in oklch,var(--accent) 16%,transparent);border-radius:6px;padding-inline:3px}
+.hl2{background:color-mix(in oklch,var(--warn) 22%,transparent);border-radius:6px;padding-inline:3px}
+.inp{font:inherit;font-family:"Noto Sans Math",-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;font-size:18px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%;max-width:520px}
+.inp:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.prev{min-height:1.8em}
+.err{color:var(--danger);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+details.hint{border-radius:12px;background:var(--bg2);padding:0 14px}
+details.hint summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:15px}
+details.hint p{padding-block-end:12px;font-size:16px}
+.gsearch{display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:14px;background:var(--bg2);max-width:520px;color:var(--ink2)}
+.gsearch input{all:unset;flex:1;font-size:16px;color:var(--ink)}
+.gsearch:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.gcat{margin-block-end:28px}
+.gcat h3{margin-block-end:6px;display:flex;gap:10px;align-items:baseline}
+.gcat h3 span{font-size:14px;font-weight:400;color:var(--ink2)}
+.gloss{columns:2 340px;column-gap:40px}
+.gloss div{break-inside:avoid;padding-block:10px;border-block-end:1px solid var(--line)}
+.gloss b{font-size:15px}
+.gloss p{font-size:14px;color:var(--ink2);margin-block-start:2px}
+footer{font-size:14px;color:var(--ink2)}
+.kpad{display:grid;gap:8px;max-width:520px}
+.kpg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.kpv,.kpu{display:flex;gap:6px;min-width:0}
+.kpo{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.kpk{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 0;min-height:40px;display:grid;place-items:center;border-radius:10px;background:var(--bg2);border:1px solid var(--line);font:600 17px/1 "Noto Sans Math","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:transform 160ms ease-out,background-color 150ms ease}
+.kpk.v{background:color-mix(in oklch,var(--accent) 9%,var(--card));border-color:color-mix(in oklch,var(--accent) 30%,var(--line));color:var(--accent)}
+.kpk.o{background:var(--bg2)}
+.kpk.u{flex:none;min-width:48px;padding-inline:12px;background:transparent;color:var(--ink2);font:500 14px/1 inherit;font-family:inherit}
+.kpk:active{transform:scale(.97)}
+.kpk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.kpk:hover{background:color-mix(in oklch,var(--ink) 9%,var(--bg2))}}
+@media (pointer:coarse){.kpk{min-height:46px}}
+.kpt{all:unset;cursor:pointer;justify-self:start;font-size:14px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.kpt[aria-pressed=true]{color:var(--accent)}
+.kpt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@keyframes swap{from{opacity:0;translate:0 6px}}
+@keyframes rise{from{opacity:0;translate:0 10px}}
+@keyframes pop{from{opacity:0;scale:0.5}}
+.meta span:has(dfn){display:block}.meta span:has(dfn) svg{vertical-align:-4px;margin-inline-end:6px}
+.scroll,.tt,.kmap{-webkit-overflow-scrolling:touch}
+
+/* ---- prova 1 additions ---- */
+.sr{position:absolute;width:1px;height:1px;overflow:clip;clip-path:inset(50%);white-space:nowrap}
+/* V / F chips */
+.vf{display:inline-grid;place-items:center;min-width:28px;height:26px;padding-inline:4px;border-radius:7px;font:600 14px/1 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--bg2);color:var(--ink2);font-variant-numeric:tabular-nums}
+.vf.v{background:color-mix(in oklch,var(--accent) 13%,var(--card));color:var(--accent)}
+.vf.blank{background:transparent;color:var(--w0);font-weight:500}
+.vf.lg{min-width:40px;height:36px;font-size:19px;border-radius:10px}
+.gfig .vf{background:var(--card)}.gfig .vf.v{background:color-mix(in oklch,var(--accent) 13%,var(--card))}.gfig .vf.blank{background:transparent}
+.panel .vf{background:var(--bg2)}.panel .vf.v{background:color-mix(in oklch,var(--accent) 13%,var(--card))}.panel .vf.blank{background:transparent}
+/* truth tables: scroll inside .ttw, never the page */
+.ttw{overflow-x:auto;max-width:100%;border-radius:12px}
+.ttw:focus-visible{outline-offset:2px}
+.tt{font-size:15px;margin-inline:0}
+.ttw .tt{margin-inline:auto}
+.tt th{white-space:nowrap;padding:8px 12px}
+.tt th code{font-size:14px;background:none;padding:0}
+.fb .tt th code{white-space:nowrap}
+.tt td{padding:4px 8px}
+.tt tbody tr{transition:background-color 150ms ease}
+.tt td.res{background:color-mix(in oklch,var(--ink2) 5%,transparent)}
+.tt td.res.t{background:color-mix(in oklch,var(--ok) 14%,var(--card))}
+.tt td.res.f{background:color-mix(in oklch,var(--danger) 12%,var(--card))}
+.tt td.res.t .vf{background:transparent;color:var(--ok)}
+.tt td.res.f .vf{background:transparent;color:var(--danger)}
+.tt th.res{color:var(--ink)}
+.tt tr.cur td{background:color-mix(in oklch,var(--accent) 14%,transparent)}
+.tt tr.cur td.res.t{background:color-mix(in oklch,var(--ok) 26%,var(--card))}
+.tt tr.cur td.res.f{background:color-mix(in oklch,var(--danger) 22%,var(--card))}
+.tt td.vc{border-inline-end:0}
+.tt th.vr{color:var(--ink)}
+.tt .vsep{border-inline-start:1px solid var(--line)}
+.verdict{display:inline-flex;gap:8px;align-items:center;font-weight:600;padding:6px 14px;border-radius:99px;background:var(--bg2)}
+.verdict.t{background:color-mix(in oklch,var(--ok) 15%,var(--card));color:color-mix(in oklch,var(--ok) 70%,var(--ink))}
+.verdict.f{background:color-mix(in oklch,var(--danger) 13%,var(--card));color:color-mix(in oklch,var(--danger) 70%,var(--ink))}
+.verdict.c{background:color-mix(in oklch,var(--warn) 15%,var(--card));color:color-mix(in oklch,var(--warn) 70%,var(--ink))}
+/* quiz */
+.quiz .opts{display:grid;gap:8px}
+.quiz .opt{text-align:start;font-weight:500;font-size:16px;line-height:1.4;padding:12px 16px;min-height:44px;display:flex;align-items:center}
+.quiz .opts.row2{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.quiz .opts.row2 .opt{justify-content:center;text-align:center;font-weight:600}
+.quiz .opt.right,.quiz .opt.wrong{position:relative}
+.quiz .opt.right::after,.quiz .opt.wrong::after{content:"";margin-inline-start:auto;padding-inline-start:10px}
+.quiz .opt.right::after{content:"✓";color:var(--ok);font-weight:700}
+.quiz .opt.wrong::after{content:"✕";color:var(--danger);font-weight:700}
+.quiz .nx{justify-self:start}
+.alt .quiz .opt{background:var(--bg2)}
+.quiz .qsrc{font-size:13px;color:var(--ink2)}
+.qbar{display:flex;gap:4px;flex:1;max-width:200px}
+.qbar i{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background-color 200ms ease}
+.qbar i.ok{background:var(--ok)}.qbar i.no{background:var(--danger)}.qbar i.cur{background:var(--ink2)}
+.fbw .fb{display:grid;gap:4px}
+.fb code{white-space:normal;overflow-wrap:anywhere}
+.fb .src{font-size:13px;color:var(--ink2)}
+.resbig{font-size:clamp(34px,5vw,48px);font-weight:700;letter-spacing:-0.03em;line-height:1;font-variant-numeric:tabular-nums}
+ol.ql{margin:8px 0 0;padding-inline-start:1.6em;display:grid;gap:4px;font-size:16px;font-weight:400;line-height:1.4}
+ol.ql.rom{list-style:upper-roman}
+.qq ol.ql li::marker{color:var(--ink2);font-weight:600}
+/* reveal */
+.rvl{display:grid;gap:10px}
+.rvl>[hidden]{display:none}
+.ans{padding:12px 14px;border-radius:12px;background:color-mix(in oklch,var(--accent) 9%,var(--card));font-size:16px}
+.ans b:first-child{color:var(--accent)}
+/* nav ok dot and inline kicker already above; ordinal chip */
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:99px;background:var(--bg2);font-size:13px;font-weight:600;color:var(--ink2);flex:none}
+.alt .num,.panel .num{background:var(--bg2)}
+.cmp{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.cmp>div{padding:14px 16px;border-radius:14px;background:var(--bg2);display:grid;gap:6px;align-content:start}
+.panel .cmp>div{background:var(--bg2)}
+.cmp h4{color:var(--ink)}
+.cmp p{font-size:15px;color:var(--ink2)}
+.cmp .no{box-shadow:inset 3px 0 0 var(--danger)}
+.cmp .yes{box-shadow:inset 3px 0 0 var(--ok)}
+/* kinds */
+.kinds{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.kinds .k{display:grid;gap:2px;padding:12px 14px;border-radius:12px;background:var(--bg2);font-size:15px}
+.kinds .k b{font-size:15px}
+.kinds .k span{color:var(--ink2);font-size:14px}
+.kinds .k code{white-space:normal}
+/* map cards (glance) */
+.bento.map{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));grid-auto-rows:auto}
+.bento.map .bc{min-height:140px;padding:18px}
+.bento.map .bn{font-size:30px}
+.dates{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.dates div{display:grid;gap:2px;padding:14px 16px;border-radius:14px;background:var(--bg2)}
+.dates b{font-size:15px}
+.dates span{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+/* hero demo */
+.demo{display:grid;gap:14px}
+.demo .tg{gap:8px}
+.demo .big{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo .big .exbig{margin:0}
+/* keypad: 8 operator keys */
+.kpo{grid-template-columns:repeat(8,minmax(0,1fr))}
+@media (max-width:520px){.kpo{grid-template-columns:repeat(4,minmax(0,1fr))}.kpk{min-height:44px}}
+/* motion */
+@media (prefers-reduced-motion:no-preference){
+.swap{animation:swap 240ms var(--ease)}
+.play.bento .bc{animation:rise 420ms var(--ease) backwards;animation-delay:calc(var(--n,0)*60ms)}
+}
+html[data-kb] .swap{animation:none}
+@media (pointer:coarse){
+.btn,.got,.sw,.opt,.seg button{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.seg button{min-width:44px}
+.top a{display:inline-flex;align-items:center;min-height:44px}
+.top .bar{padding-block:4px}
+.sw{justify-content:flex-start}
+details.hint summary{min-height:44px;display:flex;align-items:center;padding-block:0}
+.gsearch{min-height:48px}
+}
+@media (pointer:coarse){dfn[data-t]{position:relative}dfn[data-t]::after{content:"";position:absolute;inset:-13px -5px}}
+
+/* scroll-entry (hidden only when JS marked the element) */
+.rv-on .rv{opacity:0;translate:0 12px}
+.rv-on .rv.rv-in{opacity:1;translate:0 0;transition:opacity 500ms var(--ease),translate 500ms var(--ease);transition-delay:calc(min(var(--i,0),6)*50ms)}
+@keyframes heroin{from{opacity:0;translate:0 12px}}
+@keyframes heroinf{from{opacity:0}}
+.hero h1,.hero .lede,.hero .meta,.hero .gfig,.hero .tldr{animation:heroin 500ms var(--ease) backwards}
+.hero .lede{animation-delay:50ms}.hero .meta{animation-delay:100ms}.hero .gfig{animation-delay:150ms}.hero .tldr{animation-delay:200ms}
+/* user-triggered reveals */
+.fb,.ans,details.hint[open] p{transition:opacity 200ms ease-out,translate 200ms ease-out}
+@starting-style{.fb,.ans,details.hint[open] p{opacity:0;translate:0 6px}}
+html[data-kb] :is(.fb,.ans,details.hint[open] p){transition:none}
+@media print{.rv-on .rv{opacity:1;translate:none}}
+@media (prefers-reduced-motion:reduce){
+.rv-on .rv{translate:0 0}
+.rv-on .rv.rv-in{transition:opacity 300ms ease-out;transition-delay:0ms}
+.hero h1,.hero .lede,.hero .meta,.hero .gfig,.hero .tldr{animation:heroinf 300ms ease-out backwards}
+.swap{animation:heroinf 200ms ease-out}
+.fb,.ans,details.hint[open] p{transition:opacity 200ms ease-out}
+@starting-style{.fb,.ans,details.hint[open] p{translate:0 0}}
+:active{transform:none!important}
+}
+/* edge fades on horizontal scrollers: mask grows on the side that still has content */
+.scroll{--ml:0px;--mr:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--ml),#000 calc(100% - var(--mr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--ml),#000 calc(100% - var(--mr)),transparent)}
+.scroll[data-l="1"]{--ml:28px}
+.scroll[data-r="1"]{--mr:28px}
+@media (max-width:600px){
+.small,.note,.gloss p,.bc .bs,#hc p,.gcat h3 span{font-size:15px}
+.btn,.seg button{font-size:15px}
+footer{font-size:13px}
+}
+</style>
+
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.3"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 1h13"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5v-6a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7 6 6 0 0 1-5-3l-2.5-4.3a1.5 1.5 0 0 1 2.6-1.5L8 15"/></symbol>
+</svg>
+
+<nav class="top" aria-label="Partes"><div class="bar">
+<a href="../" class="home">← Lógica Matemática</a>
+<a href="#glance">Mapa</a><a href="#prop">1 · Proposição</a><a href="#conect">2 · Conectivos</a><a href="#traduz">3 · Traduzir</a><a href="#tabela">4 · Tabela-verdade</a><a href="#valor">5 · Valor lógico</a><a href="#tauto">6 · Tautologia</a><a href="#equiv">7 · Equivalências</a><a href="#implic">8 · Implicação</a><a href="#revisao">9 · Revisão</a><a href="#cola">10 · Cola</a><a href="#glossary">Glossário</a>
+</div><div class="prog"></div></nav>
+
+<header class="band hero"><div class="in">
+<div>
+<h1>Toda <dfn data-t="proposicao">proposição</dfn> é verdadeira ou falsa, e a tabela-verdade mostra todos os casos</h1>
+<p class="lede">Unidade 1 de Lógica Matemática. <b>Aprenda a ler uma frase como símbolos, montar a tabela e decidir se duas frases dizem a mesma coisa.</b></p>
+<div class="meta">
+<span><svg class="i"><use href="#i-clock"/></svg>Cerca de 90 minutos</span>
+<span><svg class="i"><use href="#i-layers"/></svg>10 partes, cada uma com exercício</span>
+<span><svg class="i"><use href="#i-book"/></svg>Passe o mouse ou toque numa palavra pontilhada</span>
+<span class="pmeter"><span class="tr"><i id="pbar"></i></span><span id="pdone">0 de 10</span> partes entendidas</span>
+</div>
+</div>
+<div class="heroGrid">
+<figure class="gfig" style="margin:0">
+<div class="legend"><span>Troque <code>p</code> e <code>q</code> e escolha o conectivo. A linha da tabela que vale agora fica marcada.</span></div>
+<div class="demo" id="hero" aria-label="Demonstração: dois valores e um conectivo, com a tabela-verdade ao vivo"></div>
+<p class="small">A tabela é calculada pela página. Na parte 2 você vê os seis conectivos.</p>
+</figure>
+<aside class="panel tldr"><h3>Em 30 segundos</h3><ol>
+<li><span>Uma <dfn data-t="proposicao">proposição</dfn> é uma frase que afirma algo e só pode ser <code>V</code> ou <code>F</code>.</span></li>
+<li><span>Seis operações ligam proposições: <code>¬</code> <code>∧</code> <code>∨</code> <code>⊻</code> <code>→</code> <code>↔</code>.</span></li>
+<li><span>Com <code>n</code> proposições simples, a tabela-verdade tem <code>2ⁿ</code> linhas.</span></li>
+<li><span>Tudo <code>V</code> é tautologia, tudo <code>F</code> é contradição, o resto é contingência.</span></li>
+<li><span>Duas frases são equivalentes quando têm a mesma tabela. <code>P → Q</code> equivale a <code>¬P ∨ Q</code>.</span></li>
+</ol></aside>
+</div>
+</div></header>
+
+<section class="band" id="glance" style="padding-block-start:0"><div class="in">
+<div><h2>O mapa da prova</h2><p class="lede">A unidade 1 reúne as aulas 01 a 06. <b>Esta página cobre tudo em 10 partes.</b> Toque num cartão para ir à parte.</p></div>
+<div class="bento map" data-play data-seq=".bc">
+<a class="bc" href="#prop"><span class="bn">1</span><span class="bt">Proposição</span><span class="bs">O que é, o que não é, e os três princípios.</span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+<a class="bc" href="#conect"><span class="bn">2</span><span class="bt">Conectivos</span><span class="bs">As seis operações e a tabuada lógica.</span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+<a class="bc" href="#traduz"><span class="bn">3</span><span class="bt">Traduzir</span><span class="bs">Da frase para os símbolos e de volta.</span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+<a class="bc" href="#tabela"><span class="bn">4</span><span class="bt">Tabela-verdade</span><span class="bs">Os 3 passos, coluna por coluna.</span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+<a class="bc" href="#valor"><span class="bn">5</span><span class="bt">Valor lógico</span><span class="bs">Calcular V ou F com valores dados.</span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+<a class="bc" href="#tauto"><span class="bn">6</span><span class="bt">Tautologia</span><span class="bs">Tautologia, contradição ou contingência.</span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+<a class="bc" href="#equiv"><span class="bn">7</span><span class="bt">Equivalências</span><span class="bs">Leis lógicas e De Morgan.</span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+<a class="bc" href="#implic"><span class="bn">8</span><span class="bt">Implicação</span><span class="bs">Três formas de escrever P → Q e a armadilha.</span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+<a class="bc" href="#revisao"><span class="bn">9</span><span class="bt">Revisão</span><span class="bs">As 10 questões da revisão, como simulado.</span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+<a class="bc" href="#cola"><span class="bn">10</span><span class="bt">Cola</span><span class="bs">Tudo numa tela, para ler antes da prova.</span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+</div>
+<div class="panel"><h3>Datas das avaliações</h3>
+<div class="dates"><div><b>Avaliação 01</b><span>09/10/2026</span></div><div><b>Avaliação 02</b><span>04/12/2026</span></div><div><b>Reposição</b><span>11/12/2026*</span></div><div><b>Final</b><span>16/12/2026*</span></div></div>
+<p class="small">Datas do slide 4 da aula 01. O asterisco (*) é do slide.</p></div>
+</div></section>
+<div id="hc" role="tooltip"><b></b><p></p></div>
+<script>
+/* =====================================================================================
+   SHARED ENGINE for the prova 1 page. Section authors: read this comment first.
+
+   HOW A SECTION IS BUILT  (see 10-prop.html, the reference)
+   - A part file is one <section class="band" id="ID"> (alternate "band" and "band alt")
+     with <div class="in"> inside, followed by ONE <script> for that section.
+   - The section script is an inline classic script placed right after its markup. It runs
+     while the page is parsed, in file order, after this engine. Its own DOM already exists;
+     other sections' DOM may not. Never touch another section's elements.
+   - WRAP YOUR SCRIPT IN A BLOCK  { ... }  and declare everything with const/let inside it.
+     Top-level const/let/function would collide with other parts (SyntaxError that kills the
+     whole script). Use element ids prefixed with your section id (prop-sort, tab-in ...).
+   - Only the globals listed below are shared. Use them, do not redefine them.
+   - Last block of every section: a "Marcar como entendida" button:
+       <button type="button" class="got" data-part="ID"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
+     or  ${gotHTML('ID')} . The engine handles the click, the nav dot and the hero meter.
+     markDone('ID') / markDone('ID',false) does it from code (e.g. a score above 70 %).
+   - Text is Brazilian Portuguese, short sentences. Symbols, expressions and V/F values go
+     inside <code>. Cite slides discreetly: "Aula 03, exercício 1".
+
+   GLOBALS (all on window)
+   LP.parse(str) -> AST     accepts ¬ ~ ! ∧ ^ & ∨ v | ⊻ ⊕ → -> ↔ <-> ( ), variables are single
+                            letters except lowercase v; uppercase V and F are the constants
+                            verdadeiro/falso (no column, no entry in LP.vars). v̲ (v + U+0332) is ⊻. Throws Error with a Portuguese message.
+   LP.vars(ast) -> ['p','q']  sorted           LP.eval(ast, {p:true,q:false}) -> boolean (throws "Falta o valor de x." if x is not in env)
+   LP.str(ast) -> 'p ∧ (q → r)'  keeps your explicit parentheses, adds the ones needed
+   LP.sub(ast) -> [nodes]   non-variable subexpressions, evaluation order, root last
+   LP.rows(vars) -> [env]   class order: first row all true, last variable alternates V F
+   LP.table(ast) -> {vars, subs, strs, rows:[{env, vals:[bool], res:bool}], res:[bool]}
+   LP.kind(ast) -> 'tautologia' | 'contradição' | 'contingência'
+   LP.equiv(a, b) -> {ok, vars, rows:[{env, a:bool, b:bool}]}   (a, b: string or AST)
+   LP.steps(ast, env) -> ['(F ∨ V) ∧ V', 'V ∧ V', 'V']  substitution, inside out
+   LP.test(str) -> AST or null (never throws)    LP.err(str) -> message or ''
+   Values are JS booleans (true = V). Show them with vf(true) -> chip HTML.
+
+   ex(strOrAst) -> '<code>p ∧ q</code>'   vf(bool, big?) -> V/F chip HTML
+   ttHTML(strOrAst, {upto, hl, cap, hideRes}) -> HTML string of the truth table, wrapped in
+            <div class="scroll ttw"> (scrolls inside itself). upto = how many subexpression
+            columns are filled (others show "·"), hl = row index to highlight, hideRes = blank
+            result column (for "try first, then reveal"). Re-render with innerHTML to animate steps.
+   ttRow(root, i) -> highlights row i inside root (toggles .cur), i = -1 clears.
+   pad(input, {vars:['p','q','r','s']}) -> keypad element inserted after the input; fires 'input'
+            events on the input. pad.setVars(['P','Q']) swaps the variable keys.
+   burst(el, {size}) -> confetti from el (respects reduced motion).
+   quiz(root, items, {onDone(score,total), win:0.7, label}) -> {reset()}
+            items: [{q:'html', o:['opção 1', ...], a:indexOfRight, why:'html explanation', src:'Aula 03, exercício 1'}]
+            src is a CITATION ONLY, shown before answering. Never put the answer there: the slide
+            gabarito goes in why ("Gabarito do slide: A. ..."), which shows after answering.
+            Engine logs console.error if src matches /gabarito/i.
+            Lists of numbered sentences: build q with <ol class="ql"> (or class="ql rom" for I, II, III);
+            keep the citation out of q.
+            One question at a time, 1 try, feedback + explanation, score at the end.
+            Certo/Errado = o:['Certo','Errado'] (rendered side by side).
+   revealHTML(targetId, label='Ver resposta') -> button HTML; the target element must have
+            hidden; the click toggles it (delegated, works on dynamic HTML). Mark the target
+            with class "ans" for the standard look.
+   GLAdd({key:{t:'Título', d:'definição em html', c:'Categoria'}})   register glossary terms.
+            Use them as <dfn data-t="key">palavra</dfn>. Keys: lowercase ascii, no spaces.
+            Run it in your section script (before the glossary renders on DOMContentLoaded).
+            Duplicate keys log console.error, so prefix when in doubt (conect-xor).
+   GL (the registry), ready(fn) (run fn on DOMContentLoaded or now), gotHTML(id), markDone(id,on).
+
+   CSS CLASSES you can use
+   layout: band, alt, in, grid2, grid3, panel, lede, small, note, kicker, row, scroll, sr
+   text:   code (mono chip), .ex, .exbig, .hl, .hl2, .err, .warnbox, .think-like: .ans, dfn
+   controls: .btn, .btn.pbtn, .seg (buttons with aria-pressed), .sw (switch with .sk and output),
+             .inp, .opt, .got, details.hint, .gsearch
+   tables: .tt (table), .ttw, .vf .vf.v .vf.blank .vf.lg, td.res.t / td.res.f, tr.cur, .verdict.t/.f/.c
+   feedback: .fb .fb.good .fb.warn .fb.bad (first child <b> is the title), .fbw (aria-live wrapper)
+   cards: .cmp>div (.yes/.no), .kinds>.k, .dates, .bento/.bc, .cola-free: .panel inside .grid2/.grid3
+   Reveal on scroll: direct children of .in, .grid2, .grid3, .panel are animated automatically
+   (class rv, stagger via the --i custom property set by the tail script). Do not add rv yourself.
+   Keyboard use turns animation off (html[data-kb]); use CSS only, no JS timers for motion.
+
+   ACCESSIBILITY: real buttons, aria-pressed for toggles, aria-live="polite" on feedback, tables
+   with <th scope>. Tap targets 44px on touch are handled by the shared CSS.
+   ===================================================================================== */
+(()=>{
+/* ================= Logic engine ================= */
+const SYM={and:'∧',or:'∨',xor:'⊻',imp:'→',iff:'↔'};
+const PREC={and:4,or:3,xor:3,imp:2,iff:1};
+const TOK={'¬':'not','~':'not','!':'not','∧':'and','^':'and','&':'and','∨':'or','|':'or','v':'or','⊻':'xor','⊕':'xor','→':'imp','↔':'iff'};
+function lex(src){
+ const s=src.normalize('NFKC').replace(/v\u0332/g,'⊻').replace(/⟷|⟺|⇔/g,'↔').replace(/⟶|⇒/g,'→'),out=[];let i=0;
+ while(i<s.length){const c=s[i];
+  if(/\s/.test(c)){i++;continue}
+  if(s.startsWith('<->',i)){out.push({k:'iff',p:i});i+=3;continue}
+  if(s.startsWith('->',i)){out.push({k:'imp',p:i});i+=2;continue}
+  if(c==='('||c===')'){out.push({k:c,p:i});i++;continue}
+  if(TOK[c]){out.push({k:TOK[c],p:i});i++;continue}
+  if(/[A-Za-z]/.test(c)){out.push({k:'var',n:c,p:i});i++;continue}
+  throw new Error(`Não conheço o símbolo "${c}" (posição ${i+1}).`)}
+ return out}
+function parse(src){
+ const T=lex(String(src));let i=0;
+ if(!T.length)throw new Error('Escreva uma expressão.');
+ const peek=()=>T[i],at=k=>T[i]&&T[i].k===k;
+ const bin=(op,l,r)=>({t:'bin',op,l,r});
+ function iff(){let l=imp();while(at('iff')){i++;l=bin('iff',l,imp())}return l}
+ function imp(){const l=or();if(at('imp')){i++;return bin('imp',l,imp())}return l}
+ function or(){let l=and();while(at('or')||at('xor')){const o=T[i++].k;l=bin(o,l,and())}return l}
+ function and(){let l=not();while(at('and')){i++;l=bin('and',l,not())}return l}
+ function not(){if(at('not')){i++;return {t:'not',a:not()}}return atom()}
+ function atom(){const k=peek();
+  if(!k)throw new Error('A expressão terminou antes da hora. Falta uma proposição no fim.');
+  if(k.k==='('){i++;const n=iff();if(!at(')'))throw new Error('Falta fechar um parêntese.');i++;n.paren=true;return n}
+  if(k.k==='var'){i++;return k.n==='V'||k.n==='F'?{t:'lit',v:k.n==='V'}:{t:'var',n:k.n}}
+  if(k.k===')')throw new Error(`Parêntese fechado demais (posição ${k.p+1}).`);
+  throw new Error(`Esperava uma proposição (como p ou q) na posição ${k.p+1}, mas achei um conectivo.`)}
+ const r=iff();
+ if(i<T.length){const k=T[i];throw new Error(k.k==='var'?`Falta um conectivo antes de "${k.n}" (posição ${k.p+1}).`:k.k==='('?`Falta um conectivo antes do parêntese (posição ${k.p+1}).`:`Sobrou um símbolo na posição ${k.p+1}.`)}
+ return r}
+const apply=(op,a,b)=>op==='and'?a&&b:op==='or'?a||b:op==='xor'?a!==b:op==='imp'?!a||b:a===b;
+function ev(n,env){
+ switch(n.t){case'lit':return n.v;case'var':if(!(n.n in env))throw new Error(`Falta o valor de ${n.n}.`);return !!env[n.n];case'not':return !ev(n.a,env);
+  default:return apply(n.op,ev(n.l,env),ev(n.r,env))}}
+function vars(n,acc=new Set()){if(n.t==='var')acc.add(n.n);else if(n.t==='not')vars(n.a,acc);else if(n.t==='bin'){vars(n.l,acc);vars(n.r,acc)}return [...acc].sort()}
+function str(n,top=true){
+ if(n.t==='lit')return n.v?'V':'F';
+ if(n.t==='var')return n.n;
+ const wrap=(c,side)=>{
+  if(c.t==='lit'||c.t==='var')return str(c,false);
+  let need=!!c.paren;
+  if(c.t==='bin'&&n.t==='bin'){const a=PREC[c.op],b=PREC[n.op];
+   if(a<b||(a===b&&(c.op!==n.op||(n.op==='imp'?side==='l':side==='r'))))need=true}
+  if(n.t==='not'&&c.t==='bin')need=true;
+  const s=str(c,false);return need?`(${s})`:s};
+ if(n.t==='not')return '¬'+wrap(n.a,'a');
+ return `${wrap(n.l,'l')} ${SYM[n.op]} ${wrap(n.r,'r')}`}
+function sub(n){const out=[],seen=new Set();
+ (function w(x){if(x.t==='var'||x.t==='lit')return;if(x.t==='not')w(x.a);else{w(x.l);w(x.r)}const s=str(x);if(!seen.has(s)){seen.add(s);out.push(x)}})(n);return out}
+function rows(vs){const n=vs.length,out=[];for(let i=0;i<(1<<n);i++){const e={};vs.forEach((v,j)=>e[v]=!((i>>(n-1-j))&1));out.push(e)}return out}
+const prs=a=>typeof a==='string'?parse(a):a;
+function table(a){a=prs(a);const vs=vars(a),subs=sub(a);if(!subs.length)subs.push(a);
+ const rs=rows(vs).map(env=>{const vals=subs.map(x=>ev(x,env));return {env,vals,res:vals[vals.length-1]}});
+ return {vars:vs,subs,strs:subs.map(x=>str(x)),rows:rs,res:rs.map(r=>r.res)}}
+function kind(a){const r=table(a).res;return r.every(Boolean)?'tautologia':r.every(x=>!x)?'contradição':'contingência'}
+function equiv(a,b){a=prs(a);b=prs(b);const vs=[...new Set([...vars(a),...vars(b)])].sort(),rs=rows(vs).map(env=>({env,a:ev(a,env),b:ev(b,env)}));
+ return {ok:rs.every(r=>r.a===r.b),vars:vs,rows:rs}}
+function steps(a,env){a=prs(a);
+ const lit=v=>({t:'lit',v}),sb=n=>n.t==='var'?lit(ev(n,env)):n.t==='not'?{...n,a:sb(n.a)}:n.t==='bin'?{...n,l:sb(n.l),r:sb(n.r)}:n;
+ const red=n=>n.t==='lit'||n.t==='var'?n:n.t==='not'?(n.a.t==='lit'?lit(!n.a.v):{...n,a:red(n.a)}):(n.l.t==='lit'&&n.r.t==='lit'?lit(apply(n.op,n.l.v,n.r.v)):{...n,l:red(n.l),r:red(n.r)});
+ let cur=sb(a);const out=[str(cur)];while(cur.t!=='lit'){cur=red(cur);out.push(str(cur))}return out}
+const test=s=>{try{return parse(s)}catch{return null}};
+const err=s=>{try{parse(s);return ''}catch(e){return e.message}};
+const LP={parse,vars,eval:ev,str,sub,rows,table,kind,equiv,steps,test,err};
+
+/* ================= HTML helpers ================= */
+const vf=(b,big)=>`<span class="vf ${b?'v':'f'}${big?' lg':''}">${b?'V':'F'}</span>`;
+const ex=a=>`<code>${typeof a==='string'?str(parse(a)):str(a)}</code>`;
+function ttHTML(a,o={}){a=prs(a);const t=table(a),n=t.subs.length,up=o.upto??n;
+ const head=t.vars.map(v=>`<th scope="col" class="vr"><code>${v}</code></th>`).join('')+t.strs.map((s,j)=>`<th scope="col" class="${j===n-1?'res':''}${j===0?' vsep':''}"><code>${s}</code></th>`).join('');
+ const body=t.rows.map((r,i)=>`<tr data-r="${i}"${i===o.hl?' class="cur"':''}>${t.vars.map(v=>`<td>${vf(r.env[v])}</td>`).join('')}${r.vals.map((x,j)=>{const last=j===n-1,show=j<up&&!(last&&o.hideRes);return `<td class="${last?'res'+(show?x?' t':' f':''):''}${j===0?' vsep':''}">${show?vf(x):'<span class="vf blank" aria-hidden="true">·</span>'}</td>`}).join('')}</tr>`).join('');
+ return `<div class="scroll ttw" role="region" tabindex="0" aria-label="${o.cap||'Tabela-verdade'}"><table class="tt"><caption class="sr">${o.cap||'Tabela-verdade de '+str(a)}</caption><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`}
+const ttRow=(root,i)=>root.querySelectorAll('tbody tr').forEach((tr,j)=>tr.classList.toggle('cur',j===i));
+const ready=fn=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fn):fn();
+
+/* ================= Confetti (ported from prova 2) ================= */
+let bTimer=0,bPs=[];
+function burst(el,{size=1}={}){const rt=document.documentElement;
+ if(rt.hasAttribute('data-kb')||matchMedia('(prefers-reduced-motion:reduce)').matches||!el.animate)return;
+ const r=el.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;
+ const x0=r.left+r.width/2,y0=Math.min(Math.max(r.top,8),innerHeight-8),host=el.closest('dialog')||document.body,col=['var(--accent)','var(--ok)','var(--warn)','oklch(0.7 0.16 340)'],ps=[];
+ clearTimeout(bTimer);bPs.forEach(p=>p.remove());
+ for(let i=0;i<Math.round(28*size);i++){const p=document.createElement('i'),w=4+Math.random()*3,rd=Math.random()<.4,a=-Math.PI/2+(Math.random()-.5)*2.2,d=(55+Math.random()*85)*Math.max(size,.8),dx=Math.cos(a)*d,dy=Math.sin(a)*d,rot=(Math.random()-.5)*540;
+  p.style.cssText=`position:fixed;left:0;top:0;width:${w}px;height:${rd?w:w*1.6}px;border-radius:${rd?'50%':'1px'};background:${col[i%4]};pointer-events:none;z-index:9999`;
+  host.appendChild(p);ps.push(p);
+  p.animate([{transform:`translate(${x0}px,${y0}px) rotate(0)`,opacity:1,easing:'cubic-bezier(.23,1,.32,1)'},{transform:`translate(${x0+dx}px,${y0+dy}px) rotate(${rot/2}deg)`,opacity:1,offset:.45,easing:'ease-in'},{transform:`translate(${x0+dx*1.12}px,${y0+dy+90}px) rotate(${rot}deg)`,opacity:0}],{duration:700+Math.random()*200,fill:'forwards'})}
+ bPs=ps;bTimer=setTimeout(()=>{ps.forEach(p=>p.remove());bPs=[]},950)}
+
+/* ================= Expression keypad (ported from prova 2's kPad) ================= */
+function pad(inp,{vars:vs=['p','q','r','s']}={}){
+ const el=document.createElement('div'),coarse=matchMedia('(pointer:coarse)').matches;let own=coarse;
+ el.className='kpad';el.setAttribute('role','group');el.setAttribute('aria-label','Teclado de expressão');
+ const K=(h,t,l,c='')=>`<button type="button" class="kpk ${c}" data-t="${t}"${l?` aria-label="${l}"`:''}>${h}</button>`;
+ const draw=v=>{el.innerHTML=`<div class="kpg"><div class="kpv">${v.map(x=>K(x,x,'','v')).join('')}</div><div class="kpu">${K('⌫','del','apagar','u')}${K('limpar','clr','','u')}</div><div class="kpo">${K('¬','¬','não','o')}${K('∧','∧','e','o')}${K('∨','∨','ou','o')}${K('⊻','⊻','ou exclusivo','o')}${K('→','→','se, então','o')}${K('↔','↔','se e somente se','o')}${K('(','(','abre parênteses','o')}${K(')',')','fecha parênteses','o')}</div></div>${coarse?`<button type="button" class="kpt" aria-pressed="${!own}">${own?'Usar o teclado do celular':'Usar o teclado da tela'}</button>`:''}`;
+  if(coarse)inp.setAttribute('inputmode',own?'none':'text')};
+ el.addEventListener('mousedown',e=>e.preventDefault());
+ el.addEventListener('click',e=>{if(e.target.closest('.kpt')){own=!own;draw(el.vs);if(!own)inp.focus();return}
+  const b=e.target.closest('.kpk');if(!b)return;const t=b.dataset.t;inp.focus({preventScroll:true});
+  let a=inp.selectionStart??inp.value.length,z=inp.selectionEnd??a;
+  if(t==='clr')inp.value='';else if(t==='del'){if(a===z&&a>0)a--;inp.setRangeText('',a,z,'end')}else inp.setRangeText(t,a,z,'end');
+  inp.dispatchEvent(new Event('input',{bubbles:true}))});
+ el.setVars=v=>{el.vs=v;draw(v)};el.setVars(vs);inp.insertAdjacentElement('afterend',el);return el}
+
+/* ================= Quiz ================= */
+function quiz(root,items,{onDone,win=.7,label='Questão'}={}){
+ items.forEach((it,k)=>{if(/gabarito/i.test(it.src||''))console.error(`quiz: item ${k+1} tem "gabarito" em src (entrega a resposta); mova para why`)});
+ let i=0,ok=0,done=false,res=[];root.classList.add('quiz');
+ const bar=()=>`<span class="qbar" aria-hidden="true">${items.map((_,j)=>`<i class="${res[j]==null?j===i?'cur':'':res[j]?'ok':'no'}"></i>`).join('')}</span>`;
+ const draw=()=>{const it=items[i],two=it.o.length===2&&it.o.every(t=>t.length<12);
+  root.innerHTML=`<div class="qhead"><span class="pill gray">${label} ${i+1} de ${items.length}</span>${bar()}<span class="small">${ok} certas</span></div><div class="qq swap">${it.q}</div>${it.src?`<div class="qsrc">${it.src}</div>`:''}<div class="opts${two?' row2':''}" role="group" aria-label="Opções">${it.o.map((t,j)=>`<button type="button" class="opt" data-j="${j}">${t}</button>`).join('')}</div><div class="fbw" aria-live="polite"></div><button type="button" class="btn pbtn nx" hidden></button>`;done=false};
+ const finish=()=>{const p=ok/items.length;
+  root.innerHTML=`<div class="qhead"><span class="pill gray">Resultado</span>${bar()}<span class="small"></span></div><div class="resbig">${ok} de ${items.length}</div><div class="fbw" aria-live="polite"><div class="fb ${p>=win?'good':p>=.4?'warn':'bad'}"><b>${p>=win?'Muito bem.':p>=.4?'Quase lá.':'Vale rever a parte.'}</b> ${p>=win?'Você acertou a maior parte.':'Releia as explicações e tente de novo.'}</div></div><button type="button" class="btn pbtn nx">Refazer</button>`;
+  if(p>=win)burst(root.querySelector('.resbig'));if(onDone)onDone(ok,items.length)};
+ root.addEventListener('click',e=>{
+  const b=e.target.closest('.opt');
+  if(b&&!done&&root.contains(b)){done=true;const j=+b.dataset.j,it=items[i],right=j===it.a;if(right)ok++;res[i]=right;
+   root.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(k===it.a)x.classList.add('right');else if(k===j)x.classList.add('wrong')});
+   root.querySelector('.fbw').innerHTML=`<div class="fb ${right?'good':'bad'}"><b>${right?'Você acertou.':'Não foi essa.'}</b><span>${it.why}</span></div>`;
+   root.querySelector('.qhead .small').textContent=`${ok} certas`;root.querySelector('.qbar').outerHTML=bar();
+   const nx=root.querySelector('.nx');nx.hidden=false;nx.textContent=i<items.length-1?'Próxima':'Ver resultado';nx.focus({preventScroll:true});return}
+  if(e.target.closest('.nx')){if(i<items.length-1){i++;draw()}else if(root.querySelector('.resbig')){i=0;ok=0;res=[];draw()}else{i=items.length;finish()}}});
+ draw();return {reset(){i=0;ok=0;res=[];draw()}}}
+
+/* ================= Reveal ("Ver resposta") ================= */
+const revealHTML=(id,label='Ver resposta')=>`<button type="button" class="btn" data-reveal="${id}" data-show="${label}" aria-expanded="false" aria-controls="${id}">${label}</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-reveal]');if(!b)return;const t=document.getElementById(b.dataset.reveal);if(!t)return;
+ const open=t.hidden;t.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?(b.dataset.hide||'Esconder resposta'):b.dataset.show||'Ver resposta'});
+
+/* ================= Glossary registry + hover cards (ported from prova 2) ================= */
+const GL={};
+function GLAdd(o){for(const k in o){if(GL[k])console.error('glossário: chave repetida '+k);GL[k]=[o[k].t,o[k].d,o[k].c||'Geral']}}
+const $=id=>document.getElementById(id);
+const hc=$('hc'),hb=hc.querySelector('b'),hp=hc.querySelector('p'),SEL='dfn[data-t],[data-ct]';
+let openT=null,closeT=null,active=null,lastClose=0,openedAt=0;
+const prep=()=>document.querySelectorAll('dfn[data-t]:not([tabindex])').forEach(d=>{d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-expanded','false')});
+ready(()=>{prep();new MutationObserver(prep).observe(document.body,{childList:true,subtree:true});
+ document.querySelectorAll('dfn[data-t]').forEach(d=>{if(!GL[d.dataset.t])console.error('glossário: termo sem definição '+d.dataset.t)})});
+const place=el=>{const r=el.getBoundingClientRect(),cw=hc.offsetWidth,ch=hc.offsetHeight,vw=innerWidth,vh=innerHeight;
+ let left=Math.min(Math.max(12,r.left+r.width/2-cw/2),vw-cw-12);const below=r.bottom+ch+12<vh;const top=below?r.bottom+8:r.top-ch-8;
+ hc.style.left=left+'px';hc.style.top=Math.max(8,top)+'px';hc.style.transformOrigin=`${r.left+r.width/2-left}px ${below?0:ch}px`};
+const open=(el,instant)=>{const g=el.dataset.t?GL[el.dataset.t]:[el.dataset.ct,el.dataset.cb];if(!g||!g[0])return;clearTimeout(closeT);
+ if(active&&active!==el)active.setAttribute('aria-expanded','false');active=el;hb.textContent=g[0];hp.innerHTML=g[1]||'';
+ if(instant)hc.setAttribute('data-instant','');else hc.removeAttribute('data-instant');
+ openedAt=Date.now();place(el);hc.setAttribute('data-open','');el.setAttribute('aria-expanded','true');el.setAttribute('aria-describedby','hc')};
+const close=()=>{clearTimeout(openT);if(!active)return;hc.removeAttribute('data-open');active.setAttribute('aria-expanded','false');active.removeAttribute('aria-describedby');active=null;lastClose=Date.now()};
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const d=e.target.closest(SEL);
+ if(d){clearTimeout(closeT);if(d===active)return;clearTimeout(openT);const warm=active||Date.now()-lastClose<400;openT=setTimeout(()=>open(d,warm),warm?0:280)}
+ else if(!e.target.closest('#hc')&&active){clearTimeout(openT);closeT=setTimeout(close,120)}
+ else if(!e.target.closest('#hc'))clearTimeout(openT)});
+document.addEventListener('focusin',e=>{const d=e.target.closest(SEL);if(d)open(d,!!active);else if(active)close()});
+document.addEventListener('click',e=>{const d=e.target.closest(SEL);if(d){if(d.matches('dfn'))e.preventDefault();if(d===active&&Date.now()-openedAt>350)close();else if(d!==active)open(d,false)}else if(!e.target.closest('#hc'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if((e.key==='Enter'||e.key===' ')&&e.target.matches('dfn[data-t]')){e.preventDefault();e.target===active?close():open(e.target,false)}});
+addEventListener('scroll',()=>{if(active&&!active.matches(':focus'))close();else if(active)place(active)},{passive:true});
+
+/* ================= Progress ("entendi") ================= */
+const TOTAL=10,KEY='lm1-done';let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch{}
+const gotHTML=id=>`<button type="button" class="got" data-part="${id}" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>`;
+const sync=()=>{document.querySelectorAll('.got').forEach(b=>{const on=done.has(b.dataset.part);b.setAttribute('aria-pressed',on);const s=b.querySelector('span');if(s)s.textContent=on?'Entendi esta parte':'Marcar como entendida'});
+ document.querySelectorAll('.top a').forEach(a=>a.classList.toggle('ok',done.has(a.hash.slice(1))));
+ const pd=$('pdone'),pb=$('pbar');if(pd)pd.textContent=`${done.size} de ${TOTAL}`;if(pb)pb.style.scale=`${done.size/TOTAL} 1`};
+function markDone(id,on=true){on?done.add(id):done.delete(id);try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch{}sync()}
+document.addEventListener('click',e=>{const b=e.target.closest('.got');if(b)markDone(b.dataset.part,!done.has(b.dataset.part))});
+ready(sync);
+
+Object.assign(window,{LP,vf,ex,ttHTML,ttRow,ready,burst,pad,quiz,revealHTML,GL,GLAdd,gotHTML,markDone});
+
+/* ================= Self-test: failures go to console.error ================= */
+{const bad=m=>console.error('self-test: '+m);
+ const chk=(c,m)=>{try{if(!c())bad(m)}catch(e){bad(m+' ('+e.message+')')}};
+ const col=(s)=>table(s).rows.map(r=>r.res?'V':'F').join('');
+ chk(()=>col('p∧q')==='VFFF'&&col('p∨q')==='VVVF'&&col('p⊻q')==='FVVF'&&col('p→q')==='VFVV'&&col('p↔q')==='VFFV'&&col('¬p')==='FV','tabelas dos 6 conectivos');
+ chk(()=>col('(¬p) ∨ (q → r)')==='VFVVVVVV','aula 02 slide 28: (¬p) ∨ (q → r)');
+ chk(()=>table('(¬p) ∨ (q → r)').strs.join('|')==='¬p|q → r|(¬p) ∨ (q → r)','colunas de (¬p) ∨ (q → r)');
+ chk(()=>kind('(A ^ B) -> (A v B)')==='tautologia','aula 04 ex 2 tautologia');
+ chk(()=>kind('p ∧ ¬p')==='contradição'&&kind('p ∨ ¬p')==='tautologia'&&kind('p')==='contingência','classificação básica');
+ const R10={a:'p → (¬p → q)',b:'¬p ∨ q → (p → q)',c:'p → (q → (q → p))',d:'((p → q) ↔ q) → p',e:'p ∨ ¬q → (p → ¬q)',f:'¬p ∨ ¬q → (p → q)',g:'p → (p ∨ q) ∨ r',h:'p ∧ q → (p ↔ q ∨ r)'};
+ chk(()=>'abcgh'.split('').every(k=>kind(R10[k])==='tautologia')&&'def'.split('').every(k=>kind(R10[k])==='contingência'),'revisão 10: (a)(b)(c)(g)(h) tautologias, (d)(e)(f) contingências');
+ chk(()=>equiv('¬(p ∧ q)','¬p ∨ ¬q').ok&&equiv('¬(p ∨ q)','¬p ∧ ¬q').ok,'De Morgan');
+ chk(()=>equiv('p → q','¬p ∨ q').ok&&equiv('¬p ∨ q','¬q → ¬p').ok&&equiv('p → q','¬(p ∧ ¬q)').ok,'P → Q ≡ ¬P ∨ Q ≡ ¬Q → ¬P ≡ ¬(P ∧ ¬Q)');
+ chk(()=>!equiv('p → q','¬p → ¬q').ok&&!equiv('p → q','q → p').ok,'P → Q não equivale a ¬P → ¬Q nem a Q → P');
+ chk(()=>['(¬p) ∨ (q → r)','p ∧ (q ∨ r)','¬(p ∧ q) → ¬p','p ⊻ q ↔ ¬(p ↔ q)','p → q → r'].every(s=>str(parse(str(parse(s))))===str(parse(s))),'parser: ida e volta');
+ chk(()=>str(parse('~p ^ q v r -> s <-> t'))==='¬p ∧ q ∨ r → s ↔ t','parser: símbolos ASCII e precedência');
+ chk(()=>steps('(p ∨ q) ∧ r',{p:false,q:true,r:true}).join(' | ')==='(F ∨ V) ∧ V | V ∧ V | V','passos de substituição');
+ chk(()=>col('V ∧ F')==='F'&&kind('F → p')==='tautologia'&&vars(parse('V ∧ p')).join()==='p'&&str(parse('V ∧ F'))==='V ∧ F','constantes V e F');
+ chk(()=>{try{steps('p ∧ q',{p:true});return false}catch(e){return /Falta o valor de q/.test(e.message)}},'steps sem valor lança erro');
+ chk(()=>str(parse('p v̲ q'))==='p ⊻ q','v sublinhado é ⊻');
+ chk(()=>err('p ∧')!==''&&err('(p')!==''&&err('p q')!==''&&err('p $ q')!=='','parser: erros em português');}
+})();
+</script>
+<!-- 1 PROPOSIÇÃO (reference section: markup, then one block-scoped script) -->
+<section class="band alt" id="prop"><div class="in">
+<div><h2>Proposição é uma frase que só pode ser <code>V</code> ou <code>F</code></h2>
+<p class="lede">A lógica começa por aqui. <b>Uma <dfn data-t="proposicao">proposição</dfn> afirma algo, e esse algo é verdadeiro ou falso.</b> Se não dá para julgar, não é proposição.</p></div>
+
+<div class="grid2">
+<div class="panel"><h3>O que é</h3>
+<p>Uma sentença <b>declarativa</b>: ela declara um fato. Usamos letras minúsculas para dar nome a ela e <code>VL</code> (<dfn data-t="valorlogico">valor lógico</dfn>) para dizer se é <code>V</code> ou <code>F</code>.</p>
+<div class="cmp">
+<div class="yes"><h4><code>p</code>: Priscilla é professora</h4><p>Afirmamos que é verdade: <code>VL(p) = V</code></p></div>
+<div class="yes"><h4><code>q</code>: 1 &gt; 7</h4><p>1 não é maior que 7: <code>VL(q) = F</code></p></div>
+</div>
+<p class="small">Aula 01, slide 16.</p></div>
+
+<div class="panel"><h3>O que não é</h3>
+<p>Se a frase não afirma nada, ou não dá para dizer se é <code>V</code> ou <code>F</code>, não é proposição.</p>
+<div class="cmp">
+<div class="no"><h4>Interrogativa</h4><p>Onde você estuda Sistemas?</p></div>
+<div class="no"><h4>Imperativa</h4><p>Confirme as agendas dos professores.</p></div>
+<div class="no"><h4>Exclamativa</h4><p>Nossa, que aula bacana!</p></div>
+<div class="no"><h4>Sem verbo</h4><p>Um excelente livro de raciocínio lógico.</p></div>
+<div class="no"><h4><dfn data-t="aberta">Sentença aberta</dfn></h4><p>Tem <code>x</code> e <code>y</code>, ou um "ele" sem dono: <code>(x + y)/5 é um número inteiro</code>.</p></div>
+</div>
+<p class="small">Aula 01, slide 13. Revisão, questão 01. Aula 03, exercício 5.</p></div>
+</div>
+
+<div class="panel"><h3>Os três princípios</h3>
+<p>Por causa deles, toda proposição tem <b>um</b> valor lógico, e só um.</p>
+<div class="kinds">
+<div class="k"><b><dfn data-t="identidade">Identidade</dfn></b><span>Tudo é igual a si mesmo: <code>p = p</code>.</span></div>
+<div class="k"><b><dfn data-t="naocontradicao">Não contradição</dfn></b><span>Nenhuma proposição é <code>V</code> e <code>F</code> ao mesmo tempo.</span></div>
+<div class="k"><b><dfn data-t="terceiro">Terceiro excluído</dfn></b><span>É <code>V</code> ou é <code>F</code>. Não existe um terceiro valor.</span></div>
+</div>
+<p class="small">Aula 01, slide 17.</p></div>
+
+<div class="panel"><h3>Simples ou composta</h3>
+<div class="grid2" style="gap:14px">
+<div><h4>Simples</h4><p>Uma afirmação só. Exemplo: <q>Priscilla estuda lógica</q>.</p></div>
+<div><h4>Composta</h4><p>Duas ou mais simples ligadas por um conectivo. Exemplo: <q>Priscilla estuda lógica <b>e</b> raciocina bem</q>.</p></div>
+</div>
+<div class="kinds">
+<div class="k"><b>e</b><span>conjunção</span></div>
+<div class="k"><b>ou</b><span>disjunção</span></div>
+<div class="k"><b>se … então</b><span>condicional</span></div>
+<div class="k"><b>se e somente se</b><span>bicondicional</span></div>
+</div>
+<p class="small">Aula 01, slide 18. Na parte 2 você vê cada conectivo com a sua tabela.</p></div>
+
+<div class="panel"><h3>É proposição?</h3>
+<p>Toque em <b>Sim</b> ou <b>Não</b>. As frases vêm dos slides.</p>
+<div id="prop-sort"></div></div>
+
+<div class="panel"><h3>Questões das aulas</h3>
+<div id="prop-q"></div></div>
+
+<button type="button" class="got" data-part="prop" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
+</div></section>
+<script>
+{
+GLAdd({
+ proposicao:{t:'Proposição',d:'Uma sentença declarativa que pode ser julgada como verdadeira (<code>V</code>) ou falsa (<code>F</code>), nunca as duas. Perguntas, ordens e exclamações não são proposições.',c:'Proposição'},
+ valorlogico:{t:'Valor lógico',d:'O <code>V</code> ou o <code>F</code> de uma proposição. Escrevemos <code>VL(p) = V</code>.',c:'Proposição'},
+ aberta:{t:'Sentença aberta',d:'Frase com uma variável ou um termo sem dono, como <code>x</code>, <code>y</code> ou "ele". Não dá para dizer se é <code>V</code> ou <code>F</code>, então não é proposição.',c:'Proposição'},
+ identidade:{t:'Princípio da identidade',d:'Tudo é idêntico a si mesmo: <code>p = p</code>.',c:'Proposição'},
+ naocontradicao:{t:'Princípio da não contradição',d:'Uma proposição não pode ser verdadeira e falsa ao mesmo tempo.',c:'Proposição'},
+ terceiro:{t:'Princípio do terceiro excluído',d:'Toda proposição é verdadeira ou falsa. Não existe um terceiro valor.',c:'Proposição'},
+ simples:{t:'Proposição simples',d:'Uma afirmação só, sem conectivo. Exemplo: "Priscilla estuda lógica".',c:'Proposição'},
+ composta:{t:'Proposição composta',d:'Duas ou mais proposições simples ligadas por conectivos lógicos.',c:'Proposição'}
+});
+const S=(q,yes,why,src)=>({q:`<q>${q}</q>`,o:['Sim','Não'],a:yes?0:1,why,src});
+const no=(kind)=>`Não é proposição: ${kind}.`;
+quiz(document.getElementById('prop-sort'),[
+ S('Priscilla é professora.',1,'Afirma um fato. Pode ser <code>V</code> ou <code>F</code>.','Aula 01, slide 16'),
+ S('Onde você estuda Sistemas?',0,no('é uma pergunta (interrogativa)'),'Aula 01, slide 13'),
+ S('1 &gt; 7',1,'É proposição, e é <code>F</code>. Ser falsa não tira a condição de proposição.','Aula 01, slide 16'),
+ S('Confirme as agendas dos professores.',0,no('é uma ordem (imperativa)'),'Aula 01, slide 13'),
+ S('Sílvia vai ao teatro.',1,'Afirma um fato e dá para julgar.','Aula 03, exercício 1'),
+ S('Nossa, que aula bacana!',0,no('é uma exclamação (exclamativa)'),'Aula 01, slide 13'),
+ S('O jogador de futebol.',0,no('não tem verbo, não afirma nada (é uma expressão)'),'Aula 03, exercício 4'),
+ S('O triplo de 15 é maior do que 10.',1,'Afirma algo que dá para julgar. É <code>V</code>.','Aula 03, exercício 4'),
+ S('Quanto subiu o percentual de mulheres assalariadas nos últimos 10 anos?',0,no('é uma pergunta'),'Aula 03, exercício 1'),
+ S('(x + y)/5 é um número inteiro.',0,no('é uma sentença aberta (tem <code>x</code> e <code>y</code>)'),'Aula 03, exercício 5'),
+ S('João da Silva foi o Secretário da Fazenda do Estado de São Paulo em 2000.',1,'É sentença fechada: ou aconteceu ou não aconteceu.','Aula 03, exercício 5'),
+ S('Ele foi o melhor jogador do mundo em 2005.',0,no('é uma sentença aberta ("ele" não diz quem é)'),'Aula 03, exercício 5'),
+ S('O barão do Rio Branco foi um diplomata notável.',1,'Sentença fechada. Para a aula, dá para julgar como <code>V</code> ou <code>F</code>.','Aula 03, exercício 6'),
+ S('Preste atenção ao edital!',0,no('é uma ordem com exclamação'),'Aula 03, exercício 1'),
+ S('Um excelente livro de raciocínio lógico.',0,no('não tem verbo, então não é uma frase que afirma algo'),'Revisão, questão 01')
+],{label:'Frase'});
+
+const L=(lead,items,rom)=>`${lead}<ol class="ql${rom?' rom':''}">${items.map(t=>`<li>${t}</li>`).join('')}</ol>`;
+quiz(document.getElementById('prop-q'),[
+ {q:L('Na relação dada, são proposições apenas os itens:',['O Brasil é o país do futuro.','Por que João não estuda?','Quanto subiu o percentual de mulheres assalariadas nos últimos 10 anos?','Preste atenção ao edital!','Sílvia vai ao teatro.']),o:['1 e 5','2, 3 e 4','3, 4 e 5','1, 2 e 5','2, 3, 4 e 5'],a:0,why:'Gabarito do slide: A. Os itens 2 e 3 são perguntas e o item 4 é uma ordem. Sobram o 1 e o 5.',src:'Aula 03, exercício 1'},
+ {q:L('Sentenças têm sujeito e predicado. Na relação, são sentenças apenas os itens:',['Três mais nove é igual a doze.','Pelé é brasileiro.','O jogador de futebol.','A idade de Maria.','A metade de um número.','O triplo de 15 é maior do que 10.']),o:['1, 2 e 6','2, 3 e 4','3, 4 e 5','1, 2, 5 e 6','2, 3, 4 e 5'],a:0,why:'Gabarito do slide: A. Os itens 3, 4 e 5 são expressões: não afirmam nada. Os itens 1, 2 e 6 têm sujeito e predicado.',src:'Aula 03, exercício 4'},
+ {q:L('Considere as frases. É verdade que APENAS:',['Ele foi o melhor jogador do mundo em 2005.','(x + y)/5 é um número inteiro.','João da Silva foi o Secretário da Fazenda do Estado de São Paulo em 2000.'],1),o:['I e II são sentenças abertas','I e III são sentenças abertas','II e III são sentenças abertas','I é uma sentença aberta','II é uma sentença aberta'],a:0,why:'Gabarito do slide: A. Em I, "ele" não tem dono. Em II, há <code>x</code> e <code>y</code>. A III é proposição, <code>V</code> ou <code>F</code>.',src:'Aula 03, exercício 5'},
+ {q:L('"Entre as sentenças da lista, apenas uma delas não é uma proposição." Esse item está:',['Qual é o nome pelo qual é conhecido o Ministério das Relações Exteriores?','O Palácio Itamaraty em Brasília é uma bela construção do século XIX.','As quantidades de embaixadas e consulados gerais que o Itamaraty possui são, respectivamente, x e y.','O barão do Rio Branco foi um diplomata notável.'],1),o:['Certo','Errado'],a:1,why:'Gabarito do slide: ERRADO. Duas não são proposições: a I (pergunta) e a III (tem <code>x</code> e <code>y</code>).',src:'Aula 03, exercício 6'},
+ {q:L('"Das cinco frases abaixo, quatro delas não são proposições." Esse item está:',['Que belo dia!','Um excelente livro de raciocínio lógico.','O jogo terminou empatado?','João é professor de matemática.','Escreva uma poesia.'],1),o:['Certo','Errado'],a:0,why:'Gabarito do slide: CORRETO. Só a IV é proposição. A I é exclamação, a II não tem verbo, a III é pergunta e a V é ordem.',src:'Revisão, questão 01 (CESPE)'}
+],{label:'Questão'});
+}
+</script>
+<!-- 2 CONECTIVOS -->
+<section class="band" id="conect"><div class="in">
+<div><h2>Seis operações ligam proposições</h2>
+<p class="lede">Cada <dfn data-t="conect-conectivo">conectivo</dfn> tem um símbolo, uma leitura e uma tabela. <b>Para decorar a tabela, use a tabuada lógica:</b> uma frase curta por conectivo.</p></div>
+
+<div class="panel"><h3>Mude <code>p</code> e <code>q</code> e veja os seis resultados</h3>
+<div class="row" id="con-ctl">
+<button type="button" class="sw" id="con-p" aria-pressed="true"><span class="sk"><i></i></span><code>p</code><output>V</output></button>
+<button type="button" class="sw" id="con-q" aria-pressed="true"><span class="sk"><i></i></span><code>q</code><output>V</output></button>
+</div>
+<div class="row" id="con-sum" aria-live="polite"></div>
+<p class="small">A linha da situação atual fica destacada em cada tabela.</p></div>
+
+<div class="grid3" id="con-cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"></div>
+
+<div class="panel"><h3>Como escrever nos slides</h3>
+<div class="kinds">
+<div class="k"><b>Negação</b><span><code>~p</code> é o mesmo que <code>¬p</code></span></div>
+<div class="k"><b>Conjunção</b><span><code>^</code> é o mesmo que <code>∧</code></span></div>
+<div class="k"><b>Disjunção</b><span><code>v</code> é o mesmo que <code>∨</code></span></div>
+<div class="k"><b>Disjunção exclusiva</b><span>o slide usa um <code>v</code> sublinhado e "ou … ou". Aqui: <code>⊻</code>. Nos campos você pode digitar <code>⊻</code> ou <code>v̲</code></span></div>
+</div>
+<p class="small">Nos campos da página você pode digitar qualquer uma das formas, e também <code>-&gt;</code> e <code>&lt;-&gt;</code>. Aula 01, slide 19. Aula 02, slide 3.</p>
+<h4>Ordem das operações</h4>
+<p>Quando não há parênteses, resolva nesta ordem: <code>( )</code>, depois <code>¬</code>, depois <code>∧</code>, depois <code>∨</code> e <code>⊻</code>, depois <code>→</code>, por último <code>↔</code>. Exemplo: <code>¬p ∧ q</code> é <code>(¬p) ∧ q</code>. Nos exercícios, mantemos os parênteses do slide.</p></div>
+
+<div class="panel"><h3>Questões das aulas</h3>
+<p class="small">Os valores de <code>p</code> e <code>q</code> são os dos exemplos dos slides. O gabarito é calculado pela tabela do conectivo.</p>
+<div id="con-quiz"></div></div>
+
+<button type="button" class="got" data-part="conect" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
+</div></section>
+<script>
+{
+GLAdd({
+ 'conect-conectivo':{t:'Conectivo lógico',d:'Palavra ou símbolo que liga proposições: não, e, ou, ou…ou, se…então, se e somente se.',c:'Conectivos'},
+ 'conect-negacao':{t:'Negação',d:'<code>¬p</code>, lê-se "não p". Troca o valor lógico: <code>¬V = F</code> e <code>¬F = V</code>.',c:'Conectivos'},
+ 'conect-conjuncao':{t:'Conjunção',d:'<code>p ∧ q</code>, lê-se "p e q". É <code>V</code> só quando as duas são <code>V</code>.',c:'Conectivos'},
+ 'conect-disjuncao':{t:'Disjunção (inclusiva)',d:'<code>p ∨ q</code>, lê-se "p ou q". É <code>F</code> só quando as duas são <code>F</code>.',c:'Conectivos'},
+ 'conect-xor':{t:'Disjunção exclusiva',d:'<code>p ⊻ q</code>, lê-se "ou p ou q". É <code>V</code> quando os valores são diferentes.',c:'Conectivos'},
+ 'conect-condicional':{t:'Condicional',d:'<code>p → q</code>, lê-se "se p, então q". É <code>F</code> só quando <code>p</code> é <code>V</code> e <code>q</code> é <code>F</code>.',c:'Conectivos'},
+ 'conect-bicondicional':{t:'Bicondicional',d:'<code>p ↔ q</code>, lê-se "p se e somente se q". É <code>V</code> quando os valores são iguais.',c:'Conectivos'},
+ 'conect-antecedente':{t:'Antecedente e consequente',d:'Em <code>p → q</code>, <code>p</code> é o antecedente (vem depois do "se") e <code>q</code> é o consequente (vem depois do "então").',c:'Conectivos'},
+ 'conect-tabuada':{t:'Tabuada lógica',d:'As frases curtas que resumem cada tabela: "Tudo V dá V", "Tudo F dá F", "V com F dá F", "Iguais dá V". Para <code>⊻</code>: iguais dá F, diferentes dá V.',c:'Conectivos'}
+});
+const OPS=[
+ {n:'Negação',d:'conect-negacao',e:'¬p',r:'"não p"',m:'Troca o valor: V vira F e F vira V.',x:'O carro <b>não</b> é amarelo.'},
+ {n:'Conjunção',d:'conect-conjuncao',e:'p ∧ q',r:'"p e q"',m:'Tudo V dá V.',x:'Pedro é enfermeiro <b>e</b> Márcia é médica.'},
+ {n:'Disjunção',d:'conect-disjuncao',e:'p ∨ q',r:'"p ou q"',m:'Tudo F dá F.',x:'Pedro é enfermeiro <b>ou</b> Márcia é médica.'},
+ {n:'Disjunção exclusiva',d:'conect-xor',e:'p ⊻ q',r:'"ou p ou q"',m:'Iguais dá F. Diferentes dá V.',x:'<b>Ou</b> Pedro é enfermeiro <b>ou</b> Márcia é médica.'},
+ {n:'Condicional',d:'conect-condicional',e:'p → q',r:'"se p, então q"',m:'V com F dá F. Todo o resto dá V.',x:'<b>Se</b> Pedro é enfermeiro <b>então</b> Márcia é médica.'},
+ {n:'Bicondicional',d:'conect-bicondicional',e:'p ↔ q',r:'"p se e somente se q"',m:'Iguais dá V. Diferentes dá F.',x:'Pedro é enfermeiro <b>se e somente se</b> Márcia é médica.'}
+];
+const cards=document.getElementById('con-cards');
+cards.innerHTML=OPS.map((o,i)=>`<div class="panel" data-i="${i}"><div class="row" style="justify-content:space-between"><h3><dfn data-t="${o.d}">${o.n}</dfn></h3><span data-live></span></div>
+<p><code>${o.e}</code> lê-se ${o.r}</p>${ttHTML(o.e,{cap:'Tabela de '+o.e})}<p><b>${o.m}</b></p><p class="small">${o.x} Aula 01, slide 19.</p></div>`).join('');
+const st={p:true,q:true},sw={p:document.getElementById('con-p'),q:document.getElementById('con-q')};
+const asts=OPS.map(o=>LP.parse(o.e));
+function upd(){
+ ['p','q'].forEach(k=>{sw[k].setAttribute('aria-pressed',st[k]);sw[k].querySelector('output').textContent=st[k]?'V':'F'});
+ const parts=[];
+ cards.querySelectorAll('.panel').forEach((c,i)=>{
+  const a=asts[i],vs=LP.vars(a),idx=LP.rows(vs).findIndex(r=>vs.every(v=>r[v]===st[v])),res=LP.eval(a,st);
+  ttRow(c,idx);c.querySelector('[data-live]').innerHTML=vf(res,true);parts.push(`<span class="small"><code>${OPS[i].e}</code> = ${vf(res)}</span>`)});
+ document.getElementById('con-sum').innerHTML=parts.join(' ')}
+['p','q'].forEach(k=>sw[k].addEventListener('click',()=>{st[k]=!st[k];upd()}));
+upd();
+
+const J=(op,pt,pv,qt,qv,src)=>{const v=LP.eval(LP.parse('p '+op+' q'),{p:pv,q:qv});
+ return {q:`<code>p</code>: ${pt} (${vf(pv)})<br><code>q</code>: ${qt} (${vf(qv)})<br>Qual é o valor de <code>p ${op} q</code>?`,o:['V','F'],a:v?0:1,src,
+ why:`${vf(pv)} ${op} ${vf(qv)} = ${vf(v)}. ${{'∧':'Só dá V se os dois forem V.','∨':'Só dá F se os dois forem F.','⊻':'Dá V se os valores forem diferentes.','→':'Só dá F se for V com F.','↔':'Dá V se os valores forem iguais.'}[op]}`}};
+quiz(document.getElementById("con-quiz"),[
+ J('∧','João Pessoa é a capital da Paraíba',true,'5 + 2 = 7',true,'Aula 01, slide 24'),
+ J('∧','Rio de Janeiro é a capital do Brasil',false,'1 + 1 = 2',true,'Aula 01, slide 24'),
+ J('∨','A bola é quadrada',false,'1 + 1 = 3',false,'Aula 01, slide 26'),
+ J('∨','Rio de Janeiro é a capital do Brasil',false,'1 + 1 = 2',true,'Aula 01, slide 26'),
+ J('⊻','2 + 2 = 4',true,'1 + 1 = 3',false,'Aula 01, slide 29'),
+ J('⊻','Brasília é a capital do Brasil',true,'1 + 1 = 2',true,'Aula 01, slide 29'),
+ J('→','2 + 2 = 4',true,'1 + 1 = 3',false,'Aula 01, slide 31'),
+ J('→','Brasília é a capital do Brasil',true,'1 + 1 = 2',true,'Aula 01, slide 31'),
+ J('↔','2 + 2 = 4',true,'1 + 1 = 3',false,'Aula 01, slide 33'),
+ J('↔','Brasília é a capital do Brasil',true,'1 + 1 = 2',true,'Aula 01, slide 33')
+],{label:'Questão'});
+}
+</script>
+<!-- 3 TRADUZIR -->
+<section class="band alt" id="traduz"><div class="in">
+<div><h2>Traduzir entre português e símbolos</h2>
+<p class="lede">Primeiro ache as <b>proposições simples</b> e dê uma letra a cada uma. Depois troque cada palavra de ligação pelo seu símbolo.</p></div>
+
+<div class="grid2">
+<div class="panel"><h3>Palavra e símbolo</h3>
+<div class="kinds">
+<div class="k"><b>não</b><span><code>¬</code></span></div>
+<div class="k"><b>e</b><span><code>∧</code></span></div>
+<div class="k"><b>ou</b><span><code>∨</code></span></div>
+<div class="k"><b>ou … ou</b><span><code>⊻</code></span></div>
+<div class="k"><b>se … então</b><span><code>→</code></span></div>
+<div class="k"><b>se e somente se</b><span><code>↔</code></span></div>
+</div>
+<p class="small">Aula 01, slide 19. Aula 02, slide 3.</p></div>
+
+<div class="panel"><h3>Pegadinhas da aula</h3>
+<div class="cmp">
+<div class="yes"><h4><q>mas</q> é <q>e</q></h4><p><q>Paula estuda, mas não passa no concurso</q> é uma conjunção: <code>A ∧ ¬B</code>.</p></div>
+<div class="yes"><h4><q>pois</q> é <q>se</q></h4><p><q>A, pois B</q> quer dizer <q>se B, então A</q>. A causa vem depois do <q>pois</q> e vira o antecedente.</p></div>
+<div class="yes"><h4><q>vencer ou perder, cairá</q></h4><p>É <code>(A ∨ B) → C</code>. O <q>ou</q> fica dentro do antecedente.</p></div>
+<div class="no"><h4>Nem toda frase é composta</h4><p><q>O perdão e a generosidade são provas de um coração amoroso</q> é simples: o <q>e</q> liga dois sujeitos, não duas proposições. Uma exclamação também não é proposição.</p></div>
+</div>
+<p class="small">Aula 03, exercícios 2, 4, 5, 6 e 8.</p></div>
+</div>
+
+<div class="panel"><h3>Do símbolo para a frase</h3>
+<p>Considere <code>p</code>: está quente, e <code>q</code>: está chovendo. Escolha a frase certa.</p>
+<div id="tra-q1"></div></div>
+
+<div class="panel"><h3>Da frase para o símbolo</h3>
+<p>Considere <code>A</code>: Renato é vascaíno, <code>B</code>: Thiago é inteligente e <code>C</code>: Marcão é carioca. Escolha a representação certa.</p>
+<div id="tra-q2"></div></div>
+
+<div class="panel"><h3>Questões das aulas</h3>
+<div id="tra-q3"></div></div>
+
+<button type="button" class="got" data-part="traduz" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
+</div></section>
+<script>
+{
+// each item: first option is the right one; shuffled by a fixed rotation so the key varies
+const mk=(q,opts,src,why,rot)=>{const o=opts.slice(),r=rot%o.length;const sh=o.slice(r).concat(o.slice(0,r));return {q,o:sh,a:sh.indexOf(opts[0]),src,why}};
+quiz(document.getElementById('tra-q1'),[
+ mk(`Qual frase traduz <code>${LP.str(LP.parse('p ∨ ¬q'))}</code>?`,['Está quente ou não está chovendo.','Está quente e não está chovendo.','Se está quente, então não está chovendo.','Não está quente ou está chovendo.'],'Aula 02, atividade 1, item f','O <code>¬</code> está só em <code>q</code>, e <code>∨</code> é "ou".',1),
+ mk(`Qual frase traduz <code>${LP.str(LP.parse('q ↔ p'))}</code>?`,['Está chovendo se e somente se está quente.','Se está chovendo, então está quente.','Se está quente, então está chovendo.','Está chovendo ou está quente.'],'Aula 02, atividade 1, item d','<code>↔</code> é "se e somente se". A ordem das letras segue a frase: <code>q</code> primeiro.',2),
+ mk(`Qual frase traduz <code>${LP.str(LP.parse('p → ¬q'))}</code>?`,['Se está quente, então não está chovendo.','Se não está quente, então está chovendo.','Está quente e não está chovendo.','Está quente se e somente se não está chovendo.'],'Aula 02, atividade 1, item e','O antecedente é <code>p</code> e o consequente é <code>¬q</code>.',3),
+ mk(`Qual frase traduz <code>${LP.str(LP.parse('¬p ∧ ¬q'))}</code>?`,['Não está quente e não está chovendo.','Não está quente ou não está chovendo.','Não é verdade que está quente e está chovendo.','Se não está quente, então não está chovendo.'],'Aula 02, atividade 1, item g','Cada letra recebe o seu <code>¬</code>, e <code>∧</code> é "e".',0),
+ mk(`Qual frase traduz <code>${LP.str(LP.parse('p ↔ ¬q'))}</code>?`,['Está quente se e somente se não está chovendo.','Está quente se e somente se está chovendo.','Se está quente, então não está chovendo.','Não está quente se e somente se está chovendo.'],'Aula 02, atividade 1, item h','O <code>¬</code> está só em <code>q</code>.',1),
+ mk(`Qual frase traduz <code>${LP.str(LP.parse('p ∧ ¬q → p'))}</code>?`,['Se está quente e não está chovendo, então está quente.','Está quente e, se não está chovendo, está quente.','Se está quente, então não está chovendo e está quente.','Está quente e não está chovendo, ou está quente.'],'Aula 02, atividade 1, item i','Primeiro <code>∧</code>, depois <code>→</code>: tudo antes da seta é o antecedente.',2),
+ mk(`Qual frase traduz <code>${LP.str(LP.parse('~(~p ^ ~q)'))}</code>? Aqui <code>p</code>: Maria é bonita e <code>q</code>: Carlos é feliz.`,['Maria é bonita ou Carlos é feliz.','Maria não é bonita e Carlos não é feliz.','Maria é bonita e Carlos é feliz.','Se Maria é bonita, então Carlos é feliz.'],'Aula 02, atividade 2, item c','É a negação de "nenhum dos dois", ou seja, "pelo menos um". A aula chama isso de De Morgan: <code>¬(¬p ∧ ¬q) ≡ p ∨ q</code>.',3),
+ mk(`Qual frase traduz <code>${LP.str(LP.parse('q → p'))}</code>? Aqui <code>p</code>: Maria é bonita e <code>q</code>: Carlos é feliz.`,['Se Carlos é feliz, então Maria é bonita.','Se Maria é bonita, então Carlos é feliz.','Carlos é feliz se e somente se Maria é bonita.','Carlos é feliz e Maria é bonita.'],'Aula 02, atividade 2, item a','O antecedente é <code>q</code>, então a frase começa por "Carlos é feliz".',0)
+],{label:'Frase'});
+
+const O=a=>a.map(s=>ex(s));
+quiz(document.getElementById('tra-q2'),[
+ mk('Renato é vascaíno <b>e</b> Thiago é inteligente.',O(['A ∧ B','A ∨ B','A → B','A ↔ B']),'Aula 03, composta 1, item A','"e" é <code>∧</code>.',0),
+ mk('<b>Se</b> Thiago é inteligente, <b>então</b> Marcão é carioca.',O(['B → C','C → B','B ∧ C','B ∨ C']),'Aula 03, composta 1, item B','O antecedente é o que vem depois do "se": <code>B</code>.',1),
+ mk('<b>Se</b> Marcão é carioca <b>ou</b> Renato <b>não</b> é vascaíno, <b>então</b> Thiago é inteligente.',O(['(C ∨ ¬A) → B','C ∨ (¬A → B)','(C ∧ ¬A) → B','(C ∨ A) → B']),'Aula 03, composta 1, item C','O "ou" fica antes do "então", dentro do antecedente. Por isso o parêntese vai em <code>C ∨ ¬A</code>.',2),
+ mk('<b>Ou</b> Marcão é carioca, <b>ou</b> Marcão <b>não</b> é carioca.',O(['C ⊻ ¬C','C ∨ ¬C','C ∧ ¬C','C ↔ ¬C']),'Aula 03, composta 1, item D','"ou … ou" é a disjunção exclusiva, <code>⊻</code>. O slide a escreve com um <code>v</code> sublinhado.',3),
+ mk('Renato <b>não</b> é vascaíno <b>se, e somente se,</b> Thiago <b>não</b> é inteligente.',O(['¬A ↔ ¬B','¬(A ↔ B)','¬A → ¬B','¬A ∧ ¬B']),'Aula 03, composta 1, item E','Cada lado tem o seu <code>¬</code>, e a ligação é <code>↔</code>.',1)
+],{label:'Frase'});
+
+const L=(lead,items)=>`${lead}<ol class="ql">${items.map(t=>`<li>${t}</li>`).join('')}</ol>`;
+quiz(document.getElementById('tra-q3'),[
+ {q:'Considere a proposição <q>Paula estuda, mas não passa no concurso</q>. Nessa proposição, o conectivo lógico é:',o:['disjunção inclusiva','conjunção','disjunção exclusiva','condicional','bicondicional'],a:1,src:'Aula 03, composta 2',why:'Gabarito do slide: B. O <q>mas</q> funciona como <q>e</q>: <code>A ∧ ¬B</code>.'},
+ {q:'Q: <q>Se o Estrela Futebol Clube vencer ou perder, cairá para a segunda divisão</q>. Com <code>A</code>: vence, <code>B</code>: perde e <code>C</code>: cairá, Q pode ser expressa por <code>A ∧ B → C</code>. Esse item está:',o:['Certo','Errado'],a:1,src:'Aula 03, composta 4',why:'Gabarito do slide: ERRADO. <q>Vencer ou perder</q> é <code>A ∨ B</code>. O certo é <code>(A ∨ B) → C</code>.'},
+ {q:'<q>Os cartões pré-pagos são uma evolução dos cartões tradicionais, pois podem ser usados, por exemplo, pelo público jovem</q> é equivalente a <q>Se podem ser usados, por exemplo, pelo público jovem, então os cartões pré-pagos são uma evolução dos cartões tradicionais</q>. Esse item está:',o:['Certo','Errado'],a:0,src:'Aula 03, composta 5',why:'Gabarito do slide: CORRETO. O <q>pois</q> vale <q>se</q>: <q>A, pois B</q> é <q>se B, então A</q>.'},
+ {q:'<q>Viva Mandela, viva Mandela! gritava a multidão entusiasmada</q> estará corretamente representada na forma <code>P ∨ Q</code>, com <code>P</code> e <code>Q</code> proposições adequadas. Esse item está:',o:['Certo','Errado'],a:1,src:'Aula 03, composta 6',why:'Gabarito do slide: ERRADO. Não é proposição: é uma exclamação, então não há o que representar.'},
+ {q:'<q>A religião produz um cerceamento da liberdade individual e a falta de religião torna a sociedade consumista e degradada</q> estará representada, de maneira logicamente correta, na forma <code>P ∧ Q</code>. Esse item está:',o:['Certo','Errado'],a:0,src:'Aula 03, composta 7',why:'Gabarito do slide: CORRETO. São duas afirmações ligadas por <q>e</q>.'},
+ {q:'<q>O perdão e a generosidade são provas de um coração amoroso</q> estará corretamente representada na forma <code>P ∧ Q</code>. Esse item está:',o:['Certo','Errado'],a:1,src:'Aula 03, composta 8',why:'Gabarito do slide: ERRADA, é proposição simples. O <q>e</q> liga os dois sujeitos de uma afirmação só.'}
+],{label:'Questão'});
+}
+</script>
+<!-- 4 TABELA-VERDADE -->
+<section class="band" id="tabela"><div class="in">
+<div><h2>A tabela-verdade lista todos os casos possíveis</h2>
+<p class="lede">Uma <dfn data-t="tab-tabelaverdade">tabela-verdade</dfn> mostra o valor lógico de uma proposição composta <b>para cada combinação de valores das proposições simples.</b> Ela segue sempre 3 passos.</p></div>
+
+<div class="panel"><h3>Os 3 passos</h3>
+<div class="kinds">
+<div class="k"><b>1. Contar as linhas</b><span>São <code>2ⁿ</code>, onde <code>n</code> é o número de proposições simples. Com 2: <code>2² = 4</code>. Com 3: <code>2³ = 8</code>.</span></div>
+<div class="k"><b>2. A ideia do dobro</b><span>Preencha <code>V</code> e <code>F</code> começando pela última coluna: ela alterna. A coluna à esquerda dobra o tamanho dos blocos, e assim por diante.</span></div>
+<div class="k"><b>3. Aplicar a tabuada</b><span>Use a <dfn data-t="conect-tabuada">tabuada lógica</dfn> de cada conectivo, uma coluna por vez, das partes menores para a maior.</span></div>
+</div>
+<p class="small">Aula 02, slides 15 a 18. A tabuada está na parte 2.</p></div>
+
+<div class="panel" id="tab-walk"><h3>Passo a passo: <code>(¬p) ∨ (q → r)</code></h3>
+<p class="small">Aula 02, atividade 1. Clique em <b>Próximo</b>. Cada clique faz uma coisa só.</p>
+<div id="tab-wt"></div>
+<div class="tab-say" id="tab-say" aria-live="polite"></div>
+<div class="row tab-ctl">
+<button type="button" class="btn" id="tab-prev">Anterior</button>
+<div class="tab-dots" id="tab-dots" role="group" aria-label="Passos"></div>
+<button type="button" class="btn pbtn" id="tab-next">Próximo</button>
+</div>
+<p class="small" id="tab-pos" aria-hidden="true"></p></div>
+
+<div class="panel"><h3>Monte você</h3>
+<p>Digite uma expressão com <code>p</code>, <code>q</code>, <code>r</code> ou <code>s</code>. Tente montar a tabela no papel e só depois toque em <b>Mostrar tabela</b>.</p>
+<label class="sr" for="tab-in">Expressão</label>
+<input class="inp" id="tab-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="p ∧ ¬q">
+<div class="err" id="tab-err" aria-live="polite"></div>
+<div class="small" id="tab-read" aria-live="polite"></div>
+<div class="row" id="tab-ex"><span class="small">Experimente:</span></div>
+<div class="row"><button type="button" class="btn pbtn" id="tab-show" aria-expanded="false" aria-controls="tab-out" disabled>Mostrar tabela</button></div>
+<div id="tab-out" class="ans" hidden></div></div>
+
+<div class="panel"><h3>Questões das aulas</h3>
+<div id="tab-quiz"></div></div>
+
+<button type="button" class="got" data-part="tabela" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
+</div></section>
+<style>
+#tab-walk .tt th.hc,#tab-walk .tt td.hc{background:color-mix(in oklch,var(--accent) 15%,transparent)}
+#tab-walk .tt th.rn,#tab-walk .tt td.rn{color:var(--ink2);font-size:13px;font-weight:500;padding-inline:6px 2px}
+.tab-say{min-height:5.6em;padding:12px 14px;border-radius:12px;background:var(--bg2);font-size:17px;line-height:1.45}
+.tab-ctl{justify-content:space-between;flex-wrap:nowrap}
+.tab-dots{display:flex;flex-wrap:wrap;justify-content:center}
+.tab-dots button{all:unset;box-sizing:border-box;cursor:pointer;width:26px;height:44px;display:grid;place-items:center}
+.tab-dots button::before{content:"";width:9px;height:9px;border-radius:99px;background:var(--line);transition:background-color 150ms ease,scale 160ms ease-out}
+.tab-dots button[aria-current=step]::before{background:var(--accent);scale:1.5}
+.tab-dots button.seen::before{background:color-mix(in oklch,var(--accent) 45%,var(--line))}
+.tab-dots button:focus-visible{outline:2px solid var(--accent);border-radius:8px}
+#tab-prev[aria-disabled=true]{opacity:.45;cursor:default}
+@media (max-width:520px){.tab-ctl{flex-wrap:wrap}.tab-dots{order:3;flex:1 0 100%}.tab-dots button{width:30px}#tab-walk .tt th,#tab-walk .tt td{padding-inline:6px}#tab-walk .tt th code{font-size:15px}#tab-walk .tt .vf{min-width:28px;font-size:15px}#tab-walk .tt th.rn,#tab-walk .tt td.rn{font-size:14px}}
+@media (prefers-reduced-motion:no-preference){
+html:not([data-kb]) #tab-walk td.new .vf{animation:tabin 320ms 380ms var(--ease) both}}
+@keyframes tabin{from{opacity:0;scale:.6}}
+</style>
+<script>
+{
+GLAdd({
+ 'tab-tabelaverdade':{t:'Tabela-verdade',d:'Tabela que dá o valor lógico de uma proposição composta em todos os casos possíveis dos valores das proposições simples.',c:'Tabela-verdade'},
+ 'tab-ideiadobro':{t:'A ideia do dobro',d:'Macete para preencher as colunas: a última alterna <code>V F V F…</code>, a anterior repete cada valor 2 vezes, a anterior 4 vezes, e assim por diante.',c:'Tabela-verdade'}
+});
+const $=id=>document.getElementById(id);
+/* ---------- walkthrough ---------- */
+const A=LP.parse('(¬p) ∨ (q → r)'),T=LP.table(A),NV=T.vars.length,N=T.rows.length;
+const ci={};T.vars.forEach((v,j)=>ci[v]=j);
+const nm=c=>`<code>${T.strs[c-NV]}</code>`;
+const rowsWhere=f=>T.rows.map((r,i)=>f(r)?i:-1).filter(i=>i>=0);
+const list=a=>a.map(i=>i+1).join(a.length>2?', ':' e ').replace(/, (\d+)$/,' e $1');
+const rImp=rowsWhere(r=>r.vals[1]===false),rBoth=rowsWhere(r=>r.vals[0]===false&&r.vals[1]===false),rF=rowsWhere(r=>!r.res);
+const col=v=>T.rows.map(r=>r.env[v]?'V':'F');
+const nF=rF.length;
+const S=[
+ {t:`Vamos montar a tabela de <code>${LP.str(A)}</code>. Antes de preencher, vemos as colunas: três proposições simples e três partes da expressão.`,rows:0,add:[],hc:[]},
+ {t:`<b>Passo 1: contar as linhas.</b> São ${NV} proposições simples (${T.vars.map(v=>`<code>${v}</code>`).join(', ').replace(/, ([^,]*)$/,' e $1')}), então ${Array(NV).fill(2).join(' × ')} = 2<sup>${NV}</sup> = <b>${N} linhas</b>.`,rows:1,add:[],hc:[0,1,2]},
+ {t:`<b>Passo 2: a ideia do dobro.</b> Comece pela última coluna, <code>r</code>. Ela alterna a cada linha: ${col('r').slice(0,4).map(x=>`<code>${x}</code>`).join(', ')}…`,rows:1,add:[ci.r],hc:[ci.r]},
+ {t:`A coluna à esquerda, <code>q</code>, dobra: cada valor aparece 2 vezes. <code>V V F F V V F F</code>.`,rows:1,add:[ci.q],hc:[ci.q]},
+ {t:`<code>p</code> dobra de novo: 4 vezes cada valor. <code>V V V V F F F F</code>. Agora estão todas as combinações possíveis, sem repetir.`,rows:1,add:[ci.p],hc:[ci.p]},
+ {t:`<b>Passo 3: a tabuada.</b> Comece pelas partes menores. A primeira é ${nm(NV)}: a negação troca o valor de <code>p</code>.`,rows:1,add:[NV],hc:[ci.p]},
+ {t:`Agora ${nm(NV+1)}. Condicional: <b>V com F dá F</b>. Isso só ocorre quando <code>q</code> é <code>V</code> e <code>r</code> é <code>F</code>: linha${rImp.length>1?'s':''} ${list(rImp)}, em destaque. Nas outras dá <code>V</code>.`,rows:1,add:[NV+1],hc:[ci.q,ci.r],hr:rImp},
+ {t:`Por fim, o <code>∨</code> entre ${nm(NV)} e ${nm(NV+1)}. Disjunção: <b>tudo F dá F</b>. Só a linha ${list(rBoth)} tem as duas colunas em <code>F</code>. As outras dão <code>V</code>.`,rows:1,add:[NV+2],hc:[NV,NV+1],hr:rBoth},
+ {t:`Pronto. O resultado é <code>V</code> em ${N-nF} das ${N} linhas e <code>F</code> só na linha ${list(rF)}: <code>p = V</code>, <code>q = V</code>, <code>r = F</code>. Confira com o slide 28 da aula 02. Como o resultado varia, é uma <b>${LP.kind(A)}</b>.`,rows:1,add:[],hc:[NV+2],hr:rF}
+];
+let cur=0,dir=1;
+const wt=$('tab-wt'),say=$('tab-say'),prev=$('tab-prev'),next=$('tab-next'),dots=$('tab-dots'),seen=new Set([0]);
+dots.innerHTML=S.map((_,i)=>`<button type="button" data-i="${i}" aria-label="Passo ${i+1} de ${S.length}"></button>`).join('');
+function tbl(){
+ const filled=new Set(),fresh=new Set();S.slice(0,cur+1).forEach((s,i)=>s.add.forEach(c=>{filled.add(c);if(i===cur&&dir>0)fresh.add(c)}));
+ const s=S[cur],hc=new Set(s.hc),hr=new Set(s.hr||[]);
+ const C=NV+T.subs.length,show=s.rows;
+ const head=`<th scope="col" class="rn"><span class="sr">Linha</span></th>`+Array.from({length:C},(_,j)=>`<th scope="col" class="${j<NV?'vr':j===NV?'vsep':''}${j===C-1?' res':''}${hc.has(j)?' hc':''}"><code>${j<NV?T.vars[j]:T.strs[j-NV]}</code></th>`).join('');
+ const body=show?T.rows.map((r,i)=>`<tr${hr.has(i)?' class="cur"':''}><th scope="row" class="rn">${i+1}</th>${Array.from({length:C},(_,j)=>{
+  const v=j<NV?r.env[T.vars[j]]:r.vals[j-NV],on=filled.has(j),last=j===C-1;
+  return `<td class="${j===NV?'vsep':''}${last&&on?' res '+(v?'t':'f'):last?' res':''}${hc.has(j)?' hc':''}${fresh.has(j)?' new':''}">${on?vf(v):'<span class="vf blank" aria-hidden="true">·</span>'}</td>`}).join('')}</tr>`).join(''):'';
+ wt.innerHTML=`<div class="scroll ttw" role="region" tabindex="0" aria-label="Tabela-verdade em construção"><table class="tt"><caption class="sr">Tabela-verdade de ${LP.str(A)}</caption><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`}
+function draw(){
+ tbl();say.innerHTML=S[cur].t;seen.add(cur);
+ prev.setAttribute('aria-disabled',cur===0);next.textContent=cur===S.length-1?'Recomeçar':'Próximo';
+ dots.querySelectorAll('button').forEach((b,i)=>{b.toggleAttribute('aria-current',i===cur);if(i===cur)b.setAttribute('aria-current','step');b.classList.toggle('seen',seen.has(i)&&i!==cur)});
+ $('tab-pos').textContent=`Passo ${cur+1} de ${S.length}`}
+const go=i=>{i=Math.max(0,Math.min(S.length-1,i));if(i===cur)return;dir=i>cur?1:-1;cur=i;draw()};
+prev.addEventListener('click',()=>go(cur-1));
+next.addEventListener('click',()=>{if(cur===S.length-1){dir=-1;cur=0;draw()}else go(cur+1)});
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+$('tab-walk').addEventListener('keydown',e=>{if(e.target.closest('input'))return;
+ if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+draw();
+
+/* ---------- Monte você ---------- */
+const inp=$('tab-in'),err=$('tab-err'),rd=$('tab-read'),show=$('tab-show'),out=$('tab-out');
+pad(inp,{vars:['p','q','r','s']});
+$('tab-ex').insertAdjacentHTML('beforeend',['(¬p) ∨ (q → r)','p ∧ ¬q → p','p ⊻ q','¬p ∧ ¬q'].map(s=>`<button type="button" class="btn" data-x="${s}">${ex(s)}</button>`).join(''));
+$('tab-ex').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b){inp.value=b.dataset.x;inp.dispatchEvent(new Event('input'))}});
+let ast=null;
+const reset=()=>{out.hidden=true;show.setAttribute('aria-expanded','false');show.textContent='Mostrar tabela'};
+inp.addEventListener('input',()=>{
+ reset();ast=null;err.textContent='';rd.innerHTML='';const v=inp.value.trim();
+ if(v){const m=LP.err(v);
+  if(m)err.textContent=m;
+  else{const a=LP.parse(v);if(LP.vars(a).length>5)err.textContent='Use no máximo 5 proposições diferentes.';
+   else{ast=a;rd.innerHTML=`Lida assim: ${ex(a)}`}}}
+ show.disabled=!ast});
+show.addEventListener('click',()=>{
+ if(!ast)return;
+ if(!out.hidden){reset();return}
+ const t=LP.table(ast);
+ out.innerHTML=`<p class="small">${t.vars.length} proposições simples: 2<sup>${t.vars.length}</sup> = ${t.rows.length} linhas.</p>${ttHTML(ast)}`;
+ out.hidden=false;show.setAttribute('aria-expanded','true');show.textContent='Esconder tabela'});
+
+/* ---------- exercises ---------- */
+const mk=(q,opts,src,why,rot)=>{const r=rot%opts.length,o=opts.slice(r).concat(opts.slice(0,r));return {q,o,a:o.indexOf(opts[0]),src,why}};
+const rowsR=LP.rows(['p','q','r']),sx=v=>rowsR.map(r=>r[v]?'V':'F').join(' ');
+const Fn=T.res.filter(x=>!x).length,vf1=T.rows[1];
+quiz($('tab-quiz'),[
+ mk('Uma tabela-verdade com 4 proposições simples tem quantas linhas?',['16','8','12','32'],'Aula 02, passo 1 (slide 15)','2<sup>4</sup> = 2 × 2 × 2 × 2 = 16. A cada proposição nova, o número de linhas dobra.',2),
+ mk('Em uma tabela com <code>p</code>, <code>q</code> e <code>r</code> (8 linhas), qual é a coluna de <code>r</code>, de cima para baixo?',[`<code>${sx('r')}</code>`,`<code>${sx('q')}</code>`,`<code>${sx('p')}</code>`,`<code>${sx('r').split(' ').reverse().join(' ')}</code>`],'Aula 02, ideia do dobro (slide 17)',`A última coluna alterna a cada linha. <code>q</code> é <code>${sx('q')}</code> e <code>p</code> é <code>${sx('p')}</code>.`,1),
+ mk('Na tabela de <code>(¬p) ∨ (q → r)</code>, em quantas linhas o resultado é <code>F</code>?',[String(Fn),'0','2','4'],'Aula 02, atividade 1 (slide 28)',`Só a linha ${rF[0]+1}: <code>¬p</code> é <code>F</code> e <code>q → r</code> é <code>F</code>. Tudo <code>F</code> dá <code>F</code>.`,0),
+ {q:`Em <code>(¬p) ∨ (q → r)</code>, qual é o valor com <code>p = V</code>, <code>q = V</code> e <code>r = F</code>?`,o:['V','F'],a:vf1.res?0:1,src:'Aula 02, atividade 1 (slide 28)',why:`<code>¬p</code> = ${vf(vf1.vals[0])} e <code>q → r</code> = ${vf(vf1.vals[1])}. ${vf(vf1.vals[0])} ∨ ${vf(vf1.vals[1])} = ${vf(vf1.res)}.`}
+],{label:'Questão'});
+}
+</script>
+<!-- 5 VALOR LÓGICO -->
+<section class="band alt" id="valor"><div class="in">
+<style>
+#valor .stp{list-style:none;display:grid;gap:6px;padding:0;margin:0}
+#valor .stp li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:4px 12px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--bg2)}
+#valor .stp li.fin{background:color-mix(in oklch,var(--accent) 10%,var(--card))}
+#valor label,#tauto label,#equiv label{display:block;margin-block-end:4px}
+#valor .stp .vf{justify-self:start}
+#valor .stp .sl{font-size:14px;color:var(--ink2)}
+#valor .stp code{white-space:normal;overflow-wrap:anywhere;justify-self:start;font-size:max(1.05em,15px)}
+#valor .tg{display:flex;flex-wrap:wrap;gap:8px}
+#valor .chips{display:flex;flex-wrap:wrap;gap:8px}
+#valor .chips .btn code{background:none;padding:0}
+#valor .chips .btn[aria-pressed=true]{background:color-mix(in oklch,var(--accent) 16%,var(--card));color:var(--accent)}
+@media (max-width:520px){#valor .stp li{grid-template-columns:1fr}}
+</style>
+<div><h2>Valor lógico: com <code>V</code> e <code>F</code> dados, ache o valor da composta</h2>
+<p class="lede">Aqui você não monta tabela. A prova diz quanto vale cada proposição simples, e você calcula <b>uma linha só</b>: troque as letras pelos valores e resolva de dentro para fora.</p></div>
+
+<div class="panel"><h3>Como fazer</h3>
+<div class="kinds">
+<div class="k"><b>1 · Troque as letras</b><span>Escreva <code>V</code> ou <code>F</code> no lugar de cada letra.</span></div>
+<div class="k"><b>2 · Resolva por dentro</b><span>Comece pelos parênteses e pelo <code>¬</code>. Cada passo vira um valor só.</span></div>
+<div class="k"><b>3 · Respeite a ordem</b><span>Parênteses, <code>¬</code>, <code>∧</code>, <code>∨</code> e <code>⊻</code>, <code>→</code>, <code>↔</code>. Na dúvida, a prova já traz os parênteses.</span></div>
+</div>
+<p class="small">Use a <b>tabuada lógica</b> da aula: <code>∧</code> tudo <code>V</code> dá <code>V</code>; <code>∨</code> tudo <code>F</code> dá <code>F</code>; <code>→</code> só <code>V → F</code> dá <code>F</code>; <code>↔</code> iguais dá <code>V</code>. Aula 02, slide 18.</p></div>
+
+<div class="panel"><h3>Calculadora de valor lógico</h3>
+<p>Escolha <code>V</code> ou <code>F</code> para cada letra e escreva a expressão. A página mostra cada passo.</p>
+<div class="tg" id="valor-sw" role="group" aria-label="Valor de cada proposição"></div>
+<p class="small">Letra minúscula usa a mesma chave da maiúscula: <code>p</code> segue <code>P</code>.</p>
+<div><label for="valor-in" class="small">Expressão</label>
+<input id="valor-in" class="inp" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="(P ∨ Q) → ¬S" aria-describedby="valor-out"></div>
+<div id="valor-out" aria-live="polite"></div>
+<h4>Expressões dos slides</h4>
+<div id="valor-chips" class="chips" role="group" aria-label="Expressões dos slides"></div>
+<p class="small" id="valor-src"></p>
+</div>
+
+<div class="panel"><h3>Raciocínio ao contrário: condicional falsa</h3>
+<p>Às vezes a prova dá o valor da <b>composta</b> e pergunta o das simples. Pense na tabuada de trás para frente.</p>
+<div class="grid2" style="gap:14px">
+<div id="valor-rev"></div>
+<div id="valor-revt"></div>
+</div>
+<p class="small">Revisão, questão 07.</p></div>
+
+<div class="panel"><h3>Questões das aulas</h3>
+<div id="valor-q"></div></div>
+
+<button type="button" class="got" data-part="valor" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
+</div></section>
+<script>
+{
+GLAdd({
+ 'valor-precedencia':{t:'Ordem de resolução',d:'Parênteses primeiro, depois <code>¬</code>, <code>∧</code>, <code>∨</code> e <code>⊻</code>, <code>→</code> e por fim <code>↔</code>. Resolva sempre de dentro para fora.',c:'Valor lógico'}
+});
+const K=['P','Q','R','S','T'],val={P:true,Q:true,R:true,S:true,T:true};
+const $=id=>document.getElementById(id);
+const sw=$('valor-sw'),inp=$('valor-in'),out=$('valor-out'),chips=$('valor-chips'),src=$('valor-src');
+const envOf=(v=val)=>{const e={};K.forEach(k=>{e[k]=v[k];e[k.toLowerCase()]=v[k]});return e};
+const VF=b=>b?'V':'F';
+sw.innerHTML=K.map(k=>`<button type="button" class="sw" data-k="${k}" aria-pressed="true" aria-label="${k}"><span class="sk"><i></i></span><code>${k}</code><output>V</output></button>`).join('');
+const syncSw=()=>sw.querySelectorAll('.sw').forEach(b=>{const v=val[b.dataset.k];b.setAttribute('aria-pressed',v);b.querySelector('output').textContent=VF(v)});
+function draw(){
+ const s=inp.value.trim();let ast;
+ if(!s){out.innerHTML='<p class="small">Escreva uma expressão.</p>';return}
+ try{ast=LP.parse(s)}catch(e){out.innerHTML=`<p class="err" role="alert">${e.message}</p>`;return}
+ let st;try{st=LP.steps(ast,envOf())}catch(e){out.innerHTML=`<p class="err" role="alert">${e.message} Use as letras P, Q, R, S ou T, ou os valores V e F.</p>`;return}
+ const n=st.length;
+ out.innerHTML=`<ol class="stp"><li><span class="sl">Expressão</span>${ex(ast)}</li>${st.map((t,i)=>i===n-1?`<li class="fin"><span class="sl">Resultado</span>${vf(t==='V',true)}</li>`:`<li><span class="sl">${i===0?'Troco as letras':'Resolvo por dentro'}</span><code>${t}</code></li>`).join('')}</ol>`}
+sw.addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;val[b.dataset.k]=!val[b.dataset.k];syncSw();chips.querySelectorAll('[aria-pressed]').forEach(c=>c.setAttribute('aria-pressed','false'));draw()});
+inp.addEventListener('input',()=>{chips.querySelectorAll('[aria-pressed]').forEach(c=>c.setAttribute('aria-pressed','false'));draw()});
+pad(inp,{vars:K});
+
+const T1='Aula 03, tabela-verdade, exercício 1 (P e Q verdadeiras, R falsa).';
+const G=[
+ {s:T1,v:{P:1,Q:1,R:0},i:[['A','P ∧ ¬Q'],['B','¬P ∨ Q'],['C','Q → R'],['D','¬P → ¬Q'],['E','¬(Q → ¬R)'],['F','¬(P ↔ Q)']]},
+ {s:'Aula 03, tabela-verdade, itens 2 a 6.',i:[['2','(¬P) ∨ (¬Q)',{P:1,Q:1}],['3','R → (¬T)',{T:1,R:0}],['4','(P ∧ R) → (¬Q)',{P:1,Q:1,R:0}],['6','¬P ∧ Q',{P:0,Q:1}]]},
+ {s:'Aula 02, slide 29 (P1): carência verdadeira, trabalho prejudicado falso.',i:[['P1','P → Q',{P:1,Q:0}]]},
+ {s:'Revisão, questões 06 e 07.',i:[['06','(P ∨ Q) → ¬S',{P:1,Q:1,S:1}],['07','(p ∧ q) → r',{P:1,Q:1,R:0}]]}
+];
+chips.innerHTML=G.map((g,gi)=>g.i.map((c,ci)=>`<button type="button" class="btn" data-g="${gi}" data-c="${ci}" aria-pressed="false"><b>${c[0]}</b> ${ex(c[1])}</button>`).join('')).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=G[+b.dataset.g],c=g.i[+b.dataset.c],v=Object.assign({},g.v||{},c[2]||{});
+ K.forEach(k=>val[k]=k in v?!!v[k]:true);syncSw();inp.value=c[1];
+ chips.querySelectorAll('[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed',x===b));src.textContent=g.s;draw()});
+syncSw();draw();
+
+/* raciocínio ao contrário: (p ∧ q) → r é falsa */
+{const f=LP.table('(p ∧ q) → r'),i=f.res.findIndex(x=>!x),e=f.rows[i].env;
+ $('valor-rev').innerHTML=ttHTML('(p ∧ q) → r',{hl:i,cap:'Tabela-verdade de (p ∧ q) → r, com a linha falsa destacada'});
+ $('valor-revt').innerHTML=`<ol class="stp"><li><span class="sl">Dado</span><span>${ex('(p ∧ q) → r')} vale ${vf(false)}</span></li>
+ <li><span class="sl">Condicional falsa</span><span>só em <code>V → F</code>: o que vem antes é <code>V</code> e o que vem depois é <code>F</code>.</span></li>
+ <li><span class="sl">Depois</span><span>${ex('r')} é ${vf(e.r)}.</span></li>
+ <li><span class="sl">Antes</span><span>${ex('p ∧ q')} é ${vf(true)}. A conjunção só dá <code>V</code> se os dois forem <code>V</code>.</span></li>
+ <li class="fin"><span class="sl">Resposta</span><span><code>p = ${VF(e.p)}</code> <code>q = ${VF(e.q)}</code> <code>r = ${VF(e.r)}</code></span></li></ol>`}
+
+const w=(s,v)=>{const e=envOf(Object.fromEntries(K.map(k=>[k,k in v?!!v[k]:true])));for(const k in v){e[k]=!!v[k];e[k.toLowerCase()]=!!v[k]}return `<code>${LP.steps(s,e).join(' = ')}</code>`};
+const L=(lead,items)=>`${lead}<ol class="ql">${items.map(t=>`<li>${t}</li>`).join('')}</ol>`;
+const CE=['Certo','Errado'];
+quiz($('valor-q'),[
+ {q:'Se "o trabalho pode ficar prejudicado" for <code>F</code> e "há carência de recursos" for <code>V</code>, então P1 ("se há carência de recursos, então o trabalho pode ficar prejudicado") será falsa. Esse item está:',o:CE,a:0,why:`Gabarito do slide: V → F dá F. ${w('P → Q',{P:1,Q:0})}`,src:'Aula 02, atividade (P1)'},
+ {q:'Se <code>P</code> e <code>Q</code> são ambas verdadeiras, então <code>(¬P) ∨ (¬Q)</code> também é verdadeira. Esse item está:',o:CE,a:1,why:`Gabarito do slide: ERRADO. ${w('(¬P) ∨ (¬Q)',{P:1,Q:1})}`,src:'Aula 03, tabela-verdade, item 2'},
+ {q:'Se <code>T</code> é verdadeira e <code>R</code> é falsa, então <code>R → (¬T)</code> é falsa. Esse item está:',o:CE,a:1,why:`Gabarito do slide: ERRADO. Antecedente <code>F</code>: a condicional dá <code>V</code>. ${w('R → (¬T)',{T:1,R:0})}`,src:'Aula 03, tabela-verdade, item 3'},
+ {q:'Se <code>P</code> e <code>Q</code> são verdadeiras e <code>R</code> é falsa, então <code>(P ∧ R) → (¬Q)</code> é verdadeira. Esse item está:',o:CE,a:0,why:`Gabarito do slide: CORRETO. ${w('(P ∧ R) → (¬Q)',{P:1,Q:1,R:0})}`,src:'Aula 03, tabela-verdade, item 4'},
+ {q:L('Considere as proposições:',['<code>A</code>: 3 + 3 = 6 e 4 × 2 = 8;','<code>B</code>: 3 + 1 = 6 ou 5 × 3 = 15;','<code>C</code>: 4 − 2 = 2 ou 6 ÷ 3 = 4.'])+'É correto afirmar que apenas uma dessas proposições é <code>F</code>. Esse item está:',o:CE,a:1,why:`Gabarito do slide: ERRADO. Nenhuma é falsa. A: ${w('a ∧ b',{A:1,B:1})} (V e V). B: ${w('a ∨ b',{A:0,B:1})} (F ou V). C: ${w('a ∨ b',{A:1,B:0})} (V ou F). As três dão <code>V</code>.`,src:'Aula 03, tabela-verdade, item 5'},
+ {q:'Se "Renato é pobre" for falsa e "Renato pratica atos violentos" for verdadeira, então "Renato não é pobre, mas pratica atos violentos" será falsa. Esse item está:',o:CE,a:1,why:`Gabarito do slide: ERRADO. "Mas" vale <code>∧</code>. ${w('¬P ∧ Q',{P:0,Q:1})}`,src:'Aula 03, tabela-verdade, item 6'},
+ {q:'Se <code>P</code>, <code>Q</code> e <code>S</code> são proposições verdadeiras, o valor lógico de <code>(P ∨ Q) → ¬S</code> é:',o:['Falso.','Verdadeiro.','Duvidoso.','Incerto.','Impossível de saber.'],a:0,why:`Gabarito do slide: A. ${w('(P ∨ Q) → ¬S',{})}. Proposições sempre são <code>V</code> ou <code>F</code>, então "duvidoso", "incerto" e "impossível de saber" não servem.`,src:'Revisão, questão 06'},
+ {q:'A proposição <code>(p ∧ q) → r</code> é falsa. Os valores de <code>p</code>, <code>q</code> e <code>r</code> são, respectivamente:',o:['V – V – F','V – F – V','F – V – V','F – F – V','F – F – F'],a:0,why:'Gabarito do slide: A. Condicional falsa é <code>V → F</code>: <code>r</code> é <code>F</code>, e <code>p ∧ q</code> é <code>V</code>, então <code>p</code> e <code>q</code> são <code>V</code>.',src:'Revisão, questão 07'}
+],{label:'Questão'});
+}
+</script>
+<!-- 6 TAUTOLOGIA, CONTRADIÇÃO, CONTINGÊNCIA -->
+<section class="band" id="tauto"><div class="in">
+<style>
+#tauto .chips{display:flex;flex-wrap:wrap;gap:8px}
+#tauto .chips .btn code{background:none;padding:0}
+#tauto .chips .btn[aria-pressed=true]{background:color-mix(in oklch,var(--accent) 16%,var(--card));color:var(--accent)}
+#tauto label{display:block;margin-block-end:4px}
+#tauto .cg{display:grid;gap:8px}
+#tauto .cg h4{font-size:14px;color:var(--ink2);font-weight:600}
+#tauto .mini .tt{font-size:14px}
+</style>
+<div><h2>Olhe a última coluna: tudo <code>V</code>, tudo <code>F</code> ou varia</h2>
+<p class="lede">Monte a tabela-verdade e leia <b>só a coluna do resultado</b>. Ela diz se a proposição composta é uma <dfn data-t="tauto-tautologia">tautologia</dfn>, uma <dfn data-t="tauto-contradicao">contradição</dfn> ou uma <dfn data-t="tauto-contingencia">contingência</dfn>.</p></div>
+
+<div class="grid3">
+<div class="panel"><h3>Tautologia</h3>
+<p>Resultado <b>todo verdadeiro</b>.</p>
+<div class="mini" id="tauto-m1"></div>
+<p class="small">Afirmação <b>ou</b> negação da afirmação é tautologia. Exemplo: "Renato é vascaíno <b>ou</b> Renato não é vascaíno".</p></div>
+<div class="panel"><h3>Contradição</h3>
+<p>Resultado <b>todo falso</b>.</p>
+<div class="mini" id="tauto-m2"></div>
+<p class="small">Afirmação <b>e</b> negação da afirmação é contradição. Exemplo: "Marcos Antônio é flamenguista <b>e</b> Marcos Antônio não é flamenguista".</p></div>
+<div class="panel"><h3>Contingência</h3>
+<p>Resultado <b>varia</b>: nem tudo <code>V</code>, nem tudo <code>F</code>.</p>
+<div class="mini" id="tauto-m3"></div>
+<p class="small">Exemplo: "Renato é vascaíno <b>ou</b> Marcos Antônio é flamenguista".</p></div>
+</div>
+<p class="small">Aula 04, slides 3 a 8.</p>
+
+<div class="panel"><h3>Classifique você</h3>
+<p>Escreva uma expressão ou toque em uma das expressões dos slides. Faça a tabela no papel e só depois abra a resposta.</p>
+<div><label for="tauto-in" class="small">Expressão</label>
+<input id="tauto-in" class="inp" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="(A ∧ B) → (A ∨ B)" aria-describedby="tauto-err"></div>
+<div id="tauto-err" class="err" role="alert"></div>
+<div id="tauto-box" style="display:grid;gap:12px">
+<div class="row"></div>
+<div id="tauto-ans" class="ans" hidden aria-live="polite"></div>
+</div>
+<h4>Expressões dos slides</h4>
+<div id="tauto-chips" class="grid2" style="gap:14px"></div>
+</div>
+
+<div class="panel"><h3>Questões das aulas</h3>
+<div id="tauto-q"></div></div>
+
+<div class="panel"><h3>Revisão, questão 10: classifique de (a) a (h)</h3>
+<p>Determine quais proposições são tautologias, contradições ou contingências. As tabelas aparecem junto da explicação.</p>
+<div id="tauto-r"></div></div>
+
+<button type="button" class="got" data-part="tauto" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
+</div></section>
+<script>
+{
+GLAdd({
+ 'tauto-tautologia':{t:'Tautologia',d:'Proposição composta cujo resultado é <b>todo verdadeiro</b>. Exemplo: <code>p ∨ ¬p</code>.',c:'Tautologia'},
+ 'tauto-contradicao':{t:'Contradição',d:'Proposição composta cujo resultado é <b>todo falso</b>. Exemplo: <code>p ∧ ¬p</code>.',c:'Tautologia'},
+ 'tauto-contingencia':{t:'Contingência',d:'Proposição cujo resultado não é todo verdadeiro nem todo falso: <b>varia</b>. Exemplo: <code>p ∨ q</code>.',c:'Tautologia'}
+});
+const $=id=>document.getElementById(id);
+const KD={'tautologia':['t','Tautologia','todas as linhas são <code>V</code>'],'contradição':['f','Contradição','todas as linhas são <code>F</code>'],'contingência':['c','Contingência','o resultado varia']};
+$('tauto-m1').innerHTML=ttHTML('p ∨ ¬p');$('tauto-m2').innerHTML=ttHTML('p ∧ ¬p');$('tauto-m3').innerHTML=ttHTML('p ∨ q');
+
+const inp=$('tauto-in'),err=$('tauto-err'),box=$('tauto-box'),ans=$('tauto-ans'),chips=$('tauto-chips');
+box.querySelector('.row').innerHTML=revealHTML('tauto-ans','Ver tabela e resposta');
+const closeAns=()=>{const b=box.querySelector('[data-reveal]');ans.hidden=true;b.setAttribute('aria-expanded','false');b.textContent=b.dataset.show};
+function render(){
+ const s=inp.value.trim();let a;err.textContent='';
+ const bad=m=>{err.textContent=m;box.hidden=true};
+ if(!s)return bad('Escreva uma expressão.');
+ try{a=LP.parse(s)}catch(e){return bad(e.message)}
+ if(LP.vars(a).length>5)return bad('Use no máximo 5 letras diferentes.');
+ const t=LP.table(a),k=LP.kind(a),d=KD[k],n=t.res.filter(Boolean).length;
+ box.hidden=false;
+ ans.innerHTML=`<div class="row"><span class="verdict ${d[0]}">${d[1]}</span><span class="small">${d[2]}: ${n} de ${t.res.length} linhas <code>V</code>.</span></div>${ttHTML(a)}`}
+inp.addEventListener('input',render);
+pad(inp,{vars:['p','q','r','s']});
+
+const R10=[['a','p → (¬p → q)'],['b','¬p ∨ q → (p → q)'],['c','p → (q → (q → p))'],['d','((p → q) ↔ q) → p'],['e','p ∨ ¬q → (p → ¬q)'],['f','¬p ∨ ¬q → (p → q)'],['g','p → (p ∨ q) ∨ r'],['h','p ∧ q → (p ↔ q ∨ r)']];
+const G=[
+ ['Aula 04, exercícios 2 a 6',[['2','(A ∧ B) → (A ∨ B)'],['3','A → (B → A)'],['4','(¬A) ∨ B → ¬(A ∨ B)'],['5','¬(A ∧ B) → A ∧ (¬B)'],['6','(¬P) ∨ (Q → R)']]],
+ ['Aula 04, slides 33 a 42',[['33 A','p ∨ q'],['33 B','p ∧ q'],['33 C','p ∧ p'],['33 D','p ∨ ¬p'],['33 E','p → q'],['40','p ∨ q → p'],['42','p ∧ ¬(p ∨ q)']]],
+ ['Revisão, questão 10',R10.map(r=>['10 '+r[0],r[1]])]
+];
+chips.innerHTML=G.map((g,i)=>`<div class="cg"><h4>${g[0]}</h4><div class="chips">${g[1].map((c,j)=>`<button type="button" class="btn" data-g="${i}" data-c="${j}" aria-pressed="false"><b>${c[0]}</b> ${ex(c[1])}</button>`).join('')}</div></div>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;
+ inp.value=G[+b.dataset.g][1][+b.dataset.c][1];chips.querySelectorAll('[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed',x===b));closeAns();render()});
+render();
+
+/* exercícios: todo veredito vem do motor; o gabarito do slide só confere */
+/* exercícios 3 a 6 do slide: tabela com a última coluna dada; ordem das linhas = a do slide */
+const TB=(s,given,src,order)=>{const t=LP.table(s),n=t.subs.length,g=[...given].map(c=>c==='V');
+ const env=order?order.map(r=>Object.fromEntries(t.vars.map((v,i)=>[v,!!r[i]]))):t.rows.map(r=>r.env),ast=LP.parse(s);
+ const cor=env.map(e=>LP.eval(ast,e)),dif=g.map((x,i)=>x!==cor[i]);
+ const tab=(full)=>`<div class="scroll ttw" role="region" tabindex="0" aria-label="Tabela do slide"><table class="tt"><caption class="sr">Tabela-verdade de ${LP.str(ast)}</caption><thead><tr>${t.vars.map(v=>`<th scope="col" class="vr"><code>${v}</code></th>`).join('')}${t.strs.map((x,j)=>`<th scope="col" class="${j===n-1?'res':''}${j===0?' vsep':''}"><code>${x}</code></th>`).join('')}</tr></thead><tbody>${env.map((e,i)=>`<tr${full&&dif[i]?' class="cur"':''}>${t.vars.map(v=>`<td>${vf(e[v])}</td>`).join('')}${t.subs.map((x,j)=>`<td class="${j===n-1?'res':''}${j===0?' vsep':''}">${j===n-1?vf(full?cor[i]:g[i]):full?vf(LP.eval(x,e)):'<span class="vf blank" aria-hidden="true">·</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ const so=order&&order.some((r,i)=>!t.vars.every((v,j)=>!!r[j]===t.rows[i].env[v]));
+ const ord=so?`<p class="small">As linhas estão na ordem do slide (${order.map(r=>r.map(x=>x?'V':'F').join(' ')).join(', ')}), diferente da ordem da aula.</p>`:'';
+ const bad=dif.map((d,i)=>d?`linha ${i+1} (${t.vars.map(v=>`${v} = ${env[i][v]?'V':'F'}`).join(', ')}): o slide traz ${g[i]?'V':'F'}, o certo é ${cor[i]?'V':'F'}`:'').filter(Boolean);
+ const ok=!bad.length;
+ return {q:`Preencha a tabela de <code>${LP.str(ast)}</code> e confira: a última coluna corresponde à tabela-verdade dessa proposição?${ord}<p class="small">Última coluna no slide, de cima para baixo: <code>${g.map(x=>x?"V":"F").join(" ")}</code></p>${tab(false)}`,o:['Certo','Errado'],a:ok?0:1,
+  why:`${ok?'A coluna do slide está certa.':'A coluna correta é <code>'+cor.map(x=>x?'V':'F').join(' ')+'</code>. Difere em: '+bad.join('; ')+'.'}${tab(true)}`,src}};
+const KN=['tautologia','contradição','contingência'],OPT=['Tautologia','Contradição','Contingência'];
+const kw=(s)=>{const k=LP.kind(s);return `${ex(s)} é <b>${k}</b>.${ttHTML(s)}`};
+const C3=(q,s,src,slide,extra='')=>{const k=KN.indexOf(LP.kind(s));if(slide&&KN[k]!==slide)console.error('tauto: '+s+' difere do slide ('+slide+')');
+ return {q,o:OPT,a:k,why:extra+kw(s),src}};
+const TOTAL=(s)=>`A proposição ${ex(s)} é uma tautologia. Esse item está:`;
+const CE=['Certo','Errado'];
+const CT=(s,src,slide)=>{const k=LP.kind(s)==='tautologia';return {q:TOTAL(s),o:CE,a:k?0:1,why:(slide?`O slide marca ${slide}. `:'')+kw(s),src}};
+const opts33=['p ∨ q','p ∧ q','p ∧ p','p ∨ ¬p','p → q'];
+const NOTE='Em lógica formal, uma proposição simples é uma contingência. Questões de concurso como esta chamam de tautologia um fato que é sempre verdadeiro. Na prova, siga o gabarito da professora.';
+quiz($('tauto-q'),[
+ {q:'Considere a proposição: "Ao participar de um concurso público, João será aprovado <b>ou</b> não será aprovado." Do ponto de vista lógico, ela é um exemplo de:',o:['tautologia','silogismo','contradição','equivalência'],a:0,why:`Gabarito do slide: A. É "afirmação <b>ou</b> negação da afirmação": ${ex('p ∨ ¬p')}, todas as linhas <code>V</code>. Com "e" no lugar do "ou", seria contradição.${ttHTML('p ∨ ¬p')}`,src:'Aula 04, exercício 1'},
+ CT('(A ∧ B) → (A ∨ B)','Aula 04, exercício 2',''),
+ TB('A → (B → A)','VVVF','Aula 04, exercício 3',[[1,1],[1,0],[0,0],[0,1]]),
+ TB('(¬A) ∨ B → ¬(A ∨ B)','VFVV','Aula 04, exercício 4'),
+ TB('¬(A ∧ B) → A ∧ (¬B)','FVVV','Aula 04, exercício 5'),
+ TB('(¬P) ∨ (Q → R)','VFVVVVVV','Aula 04, exercício 6'),
+ {q:'Considerando as alternativas, assinale a que representa uma tautologia.',o:opts33.map(s=>ex(s)),a:3,why:`Gabarito do slide: D. ${ex('p ∨ ¬p')} é afirmação ou negação. Das outras: ${opts33.filter((_,i)=>i!==3).map(s=>`${ex(s)} é ${LP.kind(s)}`).join('; ')}.${ttHTML('p ∨ ¬p')}`,src:'Aula 04, slide 33'},
+ {q:'Um exemplo de <b>tautologia</b> é apresentado na alternativa:',o:['A prova está fácil.','João estudou para a prova do concurso público.','Porto Alegre é a capital do Rio Grande do Sul.','Maria é uma moça estudiosa.','O Brasil é um país grande.'],a:2,why:`Gabarito do slide: C. ${NOTE}`,src:'Aula 04, slide 35'},
+ {q:'É uma <b>tautologia</b>, ou seja, uma proposição sempre verdadeira, a proposição mostrada na alternativa:',o:['A prova está difícil.','João é alto.','Tapejara é uma cidade bonita.','O Brasil é um país localizado na América do Sul.','Maria é alta.'],a:3,why:`Gabarito do slide: D. ${NOTE}`,src:'Aula 04, slide 37'},
+ C3('Complete a tabela de <code>p ∨ q → p</code>. Ela é:','p ∨ q → p','Aula 04, slides 39 e 40','contingência'),
+ C3('Complete a tabela de <code>p ∧ ¬(p ∨ q)</code>. Ela é:','p ∧ ¬(p ∨ q)','Aula 04, slides 41 e 42','contradição')
+],{label:'Questão'});
+
+quiz($('tauto-r'),R10.map(([l,s])=>C3(`Item (${l}): <code>${LP.str(LP.parse(s))}</code>`,s,'Revisão, questão 10 ('+l+')','abcgh'.includes(l)?'tautologia':'contingência')),{label:'Item'});
+}
+</script>
+<!-- 7 EQUIVALÊNCIAS -->
+<section class="band alt" id="equiv"><div class="in">
+<style>
+#equiv label{display:block;margin-block-end:4px}
+#eq-laws{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+#equiv .eqf{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+#equiv .eqf>div{display:grid;gap:8px;align-content:start;min-width:0}
+#equiv .eqi{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 0;border-block-start:1px solid var(--line)}
+#equiv .eqi:first-of-type{border-block-start:0}
+#equiv .eqi code{white-space:normal;overflow-wrap:anywhere}
+#equiv .eqi .rs{font-size:14px}
+#equiv .eqi .rs.t{color:color-mix(in oklch,var(--ok) 70%,var(--ink))}
+#equiv .eqi .rs.f{color:color-mix(in oklch,var(--danger) 70%,var(--ink))}
+#equiv .tt td.sm{font:600 14px/1 "JetBrains Mono",ui-monospace,Menlo,monospace;color:var(--ink2)}
+#equiv .tt tr.cur td.sm{color:var(--danger)}
+#equiv .cmp q{display:block;font-size:15px;color:var(--ink);quotes:"“" "”"}
+#equiv .cmp .l{font-size:13px;color:var(--ink2);font-weight:600}
+</style>
+<div><h2>Duas expressões são equivalentes quando as tabelas dão o mesmo resultado</h2>
+<p class="lede"><dfn data-t="equiv-equivalencia">Equivalentes</dfn> não quer dizer iguais. Quer dizer que, <b>em toda linha da tabela-verdade, as duas dão o mesmo valor</b>.</p></div>
+
+<div class="panel"><h3>A ideia</h3>
+<p>Duas proposições são equivalentes quando são formadas pelas <b>mesmas proposições simples</b> e as tabelas-verdade têm <b>resultados idênticos</b>. Escrevemos <code>A ≡ B</code>.</p>
+<div class="cmp">
+<div><h4>Como as frações</h4><p>Dois terços e quatro sextos não são iguais, mas produzem o mesmo resultado: são frações equivalentes.</p></div>
+<div><h4>Exemplo</h4><p><code>p ∧ q ≡ q ∧ p</code>. A conjunção é comutativa: a ordem não importa.</p></div>
+</div>
+<p class="small">Aula 05, slides 4 e 5.</p></div>
+
+<div class="panel" id="equiv-chk"><h3>Verificador de equivalência</h3>
+<p>Escreva duas expressões. A página compara as duas colunas de resultado, linha por linha.</p>
+<div class="eqf">
+<div><label for="eq-a" class="small">Expressão A</label><input id="eq-a" class="inp" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="¬(p ∧ q)" aria-describedby="eq-ea"><div id="eq-ea" class="err" role="alert"></div></div>
+<div><label for="eq-b" class="small">Expressão B</label><input id="eq-b" class="inp" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="¬p ∨ ¬q" aria-describedby="eq-eb"><div id="eq-eb" class="err" role="alert"></div></div>
+</div>
+<div id="eq-out" aria-live="polite" style="display:grid;gap:12px"></div></div>
+
+<div><h3>As leis lógicas</h3>
+<p>São regras que dão expressões equivalentes. Os nomes são os da aula. Toque em <b>Conferir</b> e o verificador acima compara os dois lados.</p></div>
+<div class="grid3" id="eq-laws"></div>
+<p class="note"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span>Nos livros, <code>p ∧ p ≡ p</code> costuma se chamar <b>idempotência</b> e <code>p ∧ (p ∨ q) ≡ p</code> costuma se chamar <b>absorção</b>. Na prova use os nomes da aula.</span></p>
+
+<div><h3>De Morgan em palavras</h3>
+<p><dfn data-t="equiv-demorgan">De Morgan</dfn> ensina a negar uma conjunção e uma disjunção. <b>Negue cada parte e troque "e" por "ou" (ou "ou" por "e").</b></p></div>
+<div class="grid2" id="eq-dm"></div>
+
+<div class="panel"><h3>Questões das aulas</h3>
+<div id="eq-q"></div></div>
+
+<button type="button" class="got" data-part="equiv" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
+</div></section>
+<script>
+{
+GLAdd({
+ 'equiv-equivalencia':{t:'Equivalência lógica',d:'Duas proposições são equivalentes quando têm o mesmo valor lógico em todas as linhas da tabela-verdade. Escrevemos <code>A ≡ B</code>.',c:'Equivalência'},
+ 'equiv-demorgan':{t:'Leis de De Morgan',d:'<code>¬(p ∧ q) ≡ ¬p ∨ ¬q</code> e <code>¬(p ∨ q) ≡ ¬p ∧ ¬q</code>. Para negar, negue as partes e troque "e" por "ou" ou o contrário.',c:'Equivalência'}
+});
+const $=id=>document.getElementById(id);
+const A=$('eq-a'),B=$('eq-b'),out=$('eq-out'),ea=$('eq-ea'),eb=$('eq-eb');
+const pa=pad(A),pb=pad(B);pb.hidden=true;
+A.addEventListener('focus',()=>{pa.hidden=false;pb.hidden=true});
+B.addEventListener('focus',()=>{pb.hidden=false;pa.hidden=true});
+const same=(a,b)=>LP.equiv(a,b).ok;
+function render(){
+ let a=null,b=null;ea.textContent='';eb.textContent='';
+ try{a=LP.parse(A.value)}catch(e){ea.textContent=e.message}
+ try{b=LP.parse(B.value)}catch(e){eb.textContent=e.message}
+ if(!a||!b){out.innerHTML='';return}
+ const r=LP.equiv(a,b),bad=r.rows.filter(x=>x.a!==x.b).length,n=r.rows.length;
+ const cell=x=>`<td class="res ${x?'t':'f'}">${vf(x)}</td>`;
+ out.innerHTML=`<div class="row"><span class="verdict ${r.ok?'t':'f'}">${r.ok?'Equivalentes':'Não são equivalentes'}</span><span class="small">${r.ok?`As duas colunas são iguais nas ${n} linhas.`:`As colunas diferem em ${bad} de ${n} linhas (marcadas).`}</span></div>
+ <div class="scroll ttw" role="region" tabindex="0" aria-label="Tabela de comparação"><table class="tt"><caption class="sr">Comparação de ${LP.str(a)} com ${LP.str(b)}</caption><thead><tr>${r.vars.map(v=>`<th scope="col" class="vr"><code>${v}</code></th>`).join('')}<th scope="col" class="res vsep"><code>${LP.str(a)}</code></th><th scope="col" class="res"><code>${LP.str(b)}</code></th><th scope="col"><span class="sr">Iguais?</span><code>=</code></th></tr></thead><tbody>${r.rows.map(x=>`<tr${x.a!==x.b?' class="cur"':''}>${r.vars.map(v=>`<td>${vf(x.env[v])}</td>`).join('')}${cell(x.a).replace('class="res','class="vsep res')}${cell(x.b)}<td class="sm">${x.a===x.b?'=':'≠'}</td></tr>`).join('')}</tbody></table></div>`}
+A.addEventListener('input',render);B.addEventListener('input',render);render();
+function load(a,b){A.value=a;B.value=b;render();const r=$('equiv-chk');r.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+const conf=(a,b)=>`<button type="button" class="btn" data-a="${a}" data-b="${b}">Conferir</button><span class="rs" aria-live="polite"></span>`;
+document.getElementById('equiv').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
+ const ok=same(b.dataset.a,b.dataset.b),rs=b.nextElementSibling;
+ if(rs&&rs.classList.contains('rs')){rs.className='rs '+(ok?'t':'f');rs.textContent=ok?'Equivalentes':'Não equivalentes'}
+ load(b.dataset.a,b.dataset.b)});
+
+const LAWS=[
+ ['Lei da Identidade','Uma proposição é equivalente a ela mesma.',[['p ∧ p','p','na conjunção'],['p ∨ p','p','na disjunção']]],
+ ['Lei da Dupla Negação','Uma proposição é equivalente à negação da sua negação.',[['¬¬p','p','']]],
+ ['Lei da Comutatividade','A ordem das proposições não muda o resultado.',[['p ∧ q','q ∧ p','na conjunção'],['p ∨ q','q ∨ p','na disjunção']]],
+ ['Lei da Associatividade','O modo de agrupar não muda o resultado.',[['(p ∧ q) ∧ r','p ∧ (q ∧ r)','na conjunção'],['(p ∨ q) ∨ r','p ∨ (q ∨ r)','na disjunção']]],
+ ['Lei da Distribuição','Uma operação se distribui sobre a outra.',[['p ∧ (q ∨ r)','(p ∧ q) ∨ (p ∧ r)','conjunção sobre disjunção'],['p ∨ (q ∧ r)','(p ∨ q) ∧ (p ∨ r)','disjunção sobre conjunção']]],
+ ['Lei do Absorvente','Juntar <code>p</code> a outra proposição desse jeito não acrescenta nada: sobra <code>p</code>.',[['p ∧ (p ∨ q)','p','na conjunção'],['p ∨ (p ∧ q)','p','na disjunção']]],
+ ['Lei de De Morgan','Diz como negar uma conjunção e uma disjunção.',[['¬(p ∧ q)','¬p ∨ ¬q','negação de uma conjunção'],['¬(p ∨ q)','¬p ∧ ¬q','negação de uma disjunção']]]
+];
+$('eq-laws').innerHTML=LAWS.map(l=>`<div class="panel"><h4>${l[0]}</h4><p class="small">${l[1]}</p><div>${l[2].map(f=>`<div class="eqi"><code>${LP.str(LP.parse(f[0]))} ≡ ${LP.str(LP.parse(f[1]))}</code>${f[2]?`<span class="small">${f[2]}</span>`:''}${conf(f[0],f[1])}</div>`).join('')}</div></div>`).join('');
+LAWS.forEach(l=>l[2].forEach(f=>{if(!same(f[0],f[1]))console.error('equiv: lei falha '+f[0]+' / '+f[1])}));
+
+const DM=[
+ ['Negação da conjunção','Aula 05, slide 12','p: "Está chovendo". q: "As ruas estão molhadas".','¬(p ∧ q)','¬p ∨ ¬q','Não está chovendo <b>ou</b> as ruas não estão molhadas.'],
+ ['Negação da disjunção','Aula 05, slide 13','p: "Eu vou ao cinema". q: "Eu vou ao restaurante".','¬(p ∨ q)','¬p ∧ ¬q','Eu não vou ao cinema <b>e</b> eu não vou ao restaurante.'],
+ ['Negue e volte','Aula 02, atividade 2, item c','p: "Maria é bonita". q: "Carlos é feliz".','¬(¬p ∧ ¬q)','p ∨ q','Maria é bonita <b>ou</b> Carlos é feliz.'],
+ ['Cuidado: negue as duas partes','Aula 02, slide 11, item III','R: "Mateus é bancário". S: "Júlio tem 1,50m".','¬R ∧ S','¬(R ∧ S)','"Mateus não é bancário e Júlio tem 1,50m" não é a negação de "Mateus é bancário e Júlio tem 1,50m". Falta negar também o <code>S</code> e trocar o "e".']
+];
+$('eq-dm').innerHTML=DM.map(d=>`<div class="panel"><h4>${d[0]}</h4><div class="small">${d[2]}</div><div class="cmp"><div><span class="l">Lado esquerdo</span>${ex(d[3])}</div><div><span class="l">Lado direito</span>${ex(d[4])}</div></div><p>${d[5]}</p><div class="eqi">${conf(d[3],d[4])}</div><p class="small">${d[1]}.</p></div>`).join('');
+
+const L=(lead,items,rom)=>`${lead}<ol class="ql${rom?' rom':''}">${items.map(t=>`<li>${t}</li>`).join('')}</ol>`;
+quiz($('eq-q'),[
+ {q:L('R: "Mateus é bancário". S: "Júlio tem 1,50m". Com base nas estruturas lógicas básicas e nas equivalências de De Morgan, analise as assertivas. É CORRETO o que se afirma em:',['A conjunção lógica das proposições S e R, respectivamente, corresponde a "Júlio tem 1,50m e Mateus é bancário".','A operação lógica condicional das proposições R e S, respectivamente, corresponde a "se Mateus é bancário, então Júlio tem 1,50m".','A proposição composta "Mateus não é bancário e Júlio tem 1,50m" é equivalente a <code>¬(R ∧ S)</code>.'],1),o:['I, II e III','I apenas','II e III apenas','III apenas','I e II apenas'],a:4,why:`Gabarito do slide: E. I é <code>S ∧ R</code>, certo. II é <code>R → S</code>, certo. III é errado: ${ex('¬R ∧ S')} e ${ex('¬(R ∧ S)')} ${same('¬R ∧ S','¬(R ∧ S)')?'são':'não são'} equivalentes (veja o último cartão de De Morgan).`,src:'Aula 02, slide 11'},
+ {q:'A negação da proposição "Antônio passa na prova <b>ou</b> vai ao cinema em Novo Horizonte" é:',o:['Antônio não passa na prova.','Antônio não vai ao cinema em Novo Horizonte.','Antônio não passa na prova ou não vai ao cinema em Novo Horizonte.','Antônio não passa na prova e não vai ao cinema em Novo Horizonte.','Se Antônio passa na prova, então vai ao cinema em Novo Horizonte.'],a:3,why:`Gabarito do slide: D. Para negar uma disjunção, negue as proposições e troque o "ou" por "e": ${ex('¬(A ∨ B)')} ≡ ${ex('¬A ∧ ¬B')}${same('¬(A ∨ B)','¬A ∧ ¬B')?'.':' (erro).'}`,src:'Revisão, questão 02 (FUNDATEC)'},
+ {q:'Em lógica proposicional, a negação da conjunção e da disjunção inclusiva é feita pelas Leis de De Morgan. Considere: "O suspeito A estava sozinho, <b>ou</b> o suspeito A estava com o suspeito B". A expressão equivalente à negação lógica da proposição é:',o:['O suspeito A não estava sozinho, e o suspeito A não estava com o suspeito B','O suspeito A não estava sozinho, ou suspeito A não estava com o suspeito B','O suspeito A estava sozinho, e o suspeito A não estava com o suspeito B','Se o suspeito A não estava sozinho, então o suspeito A estava com o suspeito B'],a:0,why:`Gabarito do slide: a. Negação de "ou" vira "e" com as duas partes negadas: ${ex('¬(A ∨ B)')} ≡ ${ex('¬A ∧ ¬B')}.`,src:'Revisão, questão 03'}
+],{label:'Questão'});
+}
+</script>
+<!-- 8 IMPLICAÇÃO -->
+<section class="band" id="implic"><div class="in">
+<div><h2>Se P, então Q: três jeitos de escrever a mesma coisa</h2>
+<p class="lede">A <dfn data-t="condicional">condicional</dfn> <code>P → Q</code> tem três formas equivalentes que a prova adora. <b>Troque uma pela outra sem medo, mas não confunda com a recíproca <code>Q → P</code> nem com a inversa <code>¬P → ¬Q</code>: essas duas não são equivalentes.</b></p></div>
+
+<div class="panel"><h3>As formas equivalentes</h3>
+<p>Todas têm a mesma coluna de resultado que <code>P → Q</code>. A tabela abaixo foi calculada agora, linha a linha.</p>
+<div id="imp-t1"></div>
+<div class="kinds">
+<div class="k"><b>Pela disjunção</b><span><code>P → Q ≡ ¬P ∨ Q</code><br>"nego a primeira ou mantenho a segunda": <i>ne y mar</i>.</span></div>
+<div class="k"><b>Pela <dfn data-t="contrapositiva">contrapositiva</dfn></b><span><code>P → Q ≡ ¬Q → ¬P</code><br>"inversão e negação": <i>eu cruzo mas eu nego</i>.</span></div>
+<div class="k"><b>Sem condicional</b><span><code>P → Q ≡ ¬(P ∧ ¬Q)</code><br>Não pode ter <code>P</code> verdadeira e <code>Q</code> falsa juntas.</span></div>
+</div>
+<div id="imp-eq" class="fbw" aria-live="polite"></div>
+<p class="small">Aula 05, slides 17 a 23. A terceira forma está na tabela do slide 18, "Negação da Falha da Implicação": <code>¬(P ∧ ¬Q)</code>, "não podemos ter P e ¬Q simultaneamente" (slide 23).</p></div>
+
+<div class="grid2">
+<div class="panel"><h3>Exemplo: chove e molha</h3>
+<p><code>P</code>: está chovendo. <code>Q</code>: o chão está molhado.</p>
+<div class="cmp">
+<div><h4><code>P → Q</code></h4><p>Se está chovendo, então o chão está molhado.</p></div>
+<div class="yes"><h4>Contrapositiva <code>¬Q → ¬P</code></h4><p>Se o chão não está molhado, então não está chovendo.</p></div>
+</div>
+<p class="small">Aula 05, slide 21.</p></div>
+<div class="panel"><h3>Exemplo: João estuda</h3>
+<p><code>P</code>: João estuda para a prova. <code>Q</code>: João passará na prova.</p>
+<div class="cmp">
+<div><h4><code>P → Q</code></h4><p>Se João estuda para a prova, então ele passará na prova.</p></div>
+<div class="yes"><h4>Com "ou" <code>¬P ∨ Q</code></h4><p>João não estuda, ou ele passará na prova.</p></div>
+</div>
+<ol class="ql"><li>João não estuda: a frase é <code>V</code>, seja qual for <code>Q</code>.</li><li>João estuda e passa: a frase é <code>V</code>.</li><li>João estuda e não passa: a frase é <code>F</code>.</li></ol>
+<p class="small">Aula 05, slides 23 a 25.</p></div>
+</div>
+
+<div class="panel"><h3>A armadilha: não inverta as partes</h3>
+<p><code>Q → P</code> e <code>¬P → ¬Q</code> parecem primos da condicional, mas <b>não são equivalentes</b> a <code>P → Q</code>. Olhe as linhas em que as colunas diferem.</p>
+<div id="imp-t2"></div>
+<div id="imp-trap" class="fbw" aria-live="polite"></div>
+<div class="cmp">
+<div class="no"><h4>Errado: <code>Q → P</code></h4><p>"Se o chão está molhado, então está chovendo." Pode ter sido a mangueira.</p></div>
+<div class="no"><h4>Errado: <code>¬P → ¬Q</code></h4><p>"Se não chove, então o chão não está molhado."</p></div>
+<div class="yes"><h4>Certo: <code>¬Q → ¬P</code></h4><p>Inverte <b>e</b> nega. As duas coisas juntas.</p></div>
+</div>
+<p class="small">Revisão, questão 09, item I.</p></div>
+
+<div class="panel"><h3>Como a condicional é dita em português</h3>
+<p>Tome <code>p</code>: chove e <code>q</code>: molha. Todas as frases abaixo dizem <code>p → q</code>. Atenção a <b>quem é suficiente</b> (<code>p</code>) e <b>quem é necessário</b> (<code>q</code>).</p>
+<div class="kinds" id="imp-forms" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))"></div>
+<p class="small">Aula 05, slide 27.</p></div>
+
+<div class="panel"><h3>Monte a equivalente</h3>
+<p>Escolha a frase "Se P, então Q". Depois toque nas peças, na ordem, para montar a forma pedida. Toque numa peça já colocada para tirá-la.</p>
+<div class="row"><div class="seg" role="group" aria-label="Frase" id="imp-ex"><button type="button" aria-pressed="true" data-i="0">Chove e molha</button><button type="button" aria-pressed="false" data-i="1">João estuda</button></div>
+<div class="seg" role="group" aria-label="Forma pedida" id="imp-mode"><button type="button" aria-pressed="true" data-m="c">Contrapositiva</button><button type="button" aria-pressed="false" data-m="o">Forma com "ou"</button></div></div>
+<p id="imp-given" class="ex" style="font-size:18px"></p>
+<p id="imp-ask" class="small"></p>
+<div id="imp-line" class="imp-line" aria-label="Sua frase" aria-live="polite"></div>
+<div id="imp-bank" class="imp-bank" role="group" aria-label="Peças"></div>
+<div class="row"><button type="button" class="btn pbtn" id="imp-check">Conferir</button><button type="button" class="btn" id="imp-clear">Limpar</button></div>
+<div class="fbw" id="imp-fb" aria-live="polite"></div></div>
+
+<div class="panel"><h3>Questões das aulas</h3>
+<div id="imp-q"></div></div>
+
+<button type="button" class="got" data-part="implic" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
+</div></section>
+<style>
+.imp-line,.imp-bank{display:flex;flex-wrap:wrap;gap:8px}
+.imp-line{min-height:56px;padding:8px;border-radius:14px;border:1.5px dashed var(--line);align-items:center}
+.imp-line:empty::before{content:"Toque nas peças abaixo";color:var(--ink2);font-size:15px;padding-inline:6px}
+.imp-bank .pc,.imp-line .pc{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;padding:8px 14px;border-radius:12px;background:var(--bg2);font-size:15px;font-weight:500;line-height:1.3;border:1.5px solid transparent;display:inline-flex;align-items:center;transition:transform 160ms ease-out,opacity 150ms ease}
+.imp-line .pc{background:color-mix(in oklch,var(--accent) 13%,var(--card));border-color:var(--accent)}
+.imp-bank .pc.w{font-weight:700;color:var(--ink2)}
+.imp-bank .pc[disabled]{opacity:.35;cursor:default}
+.pc:active{transform:scale(.97)}.pc:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.imp-t th small{display:block}
+</style>
+<script>
+{
+GLAdd({
+ condicional:{t:'Condicional',d:'A proposição "se <code>P</code>, então <code>Q</code>", escrita <code>P → Q</code>. Só é <code>F</code> quando <code>P</code> é <code>V</code> e <code>Q</code> é <code>F</code>.',c:'Implicação'},
+ contrapositiva:{t:'Contrapositiva (contrarrecíproca)',d:'A forma <code>¬Q → ¬P</code>. Inverte as partes e nega as duas. É equivalente a <code>P → Q</code>. Macete da aula: "eu cruzo mas eu nego".',c:'Implicação'}
+});
+const $=id=>document.getElementById(id);
+/* uma tabela com as colunas P Q e uma coluna de resultado por expressão */
+const cmpT=(exprs,cap)=>{const asts=exprs.map(e=>LP.parse(e)),vs=[...new Set(asts.flatMap(a=>LP.vars(a)))].sort(),rs=LP.rows(vs);
+ return `<div class="scroll ttw" role="region" tabindex="0" aria-label="${cap}"><table class="tt imp-t"><caption class="sr">${cap}</caption><thead><tr>${vs.map(v=>`<th scope="col" class="vr"><code>${v}</code></th>`).join('')}${asts.map((a,j)=>`<th scope="col" class="res${j===0?' vsep':''}"><code>${LP.str(a)}</code></th>`).join('')}</tr></thead><tbody>${rs.map(e=>`<tr>${vs.map(v=>`<td>${vf(e[v])}</td>`).join('')}${asts.map((a,j)=>{const x=LP.eval(a,e);return `<td class="res ${x?'t':'f'}${j===0?' vsep':''}">${vf(x)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`};
+const same=(a,b)=>LP.equiv(a,b).ok;
+$('imp-t1').innerHTML=cmpT(['P → Q','¬P ∨ Q','¬Q → ¬P','¬(P ∧ ¬Q)'],'Tabela-verdade de P → Q e das três formas equivalentes');
+$('imp-eq').innerHTML=['¬P ∨ Q','¬Q → ¬P','¬(P ∧ ¬Q)'].map(f=>{const ok=same('P → Q',f);return `<div class="fb ${ok?'good':'bad'}"><b>${ok?'Equivalente.':'Diferente.'}</b><span>${ex('P → Q')} e ${ex(f)}: ${ok?'as duas colunas são iguais em todas as linhas.':'as colunas diferem.'}</span></div>`}).join('');
+$('imp-t2').innerHTML=cmpT(['P → Q','Q → P','¬P → ¬Q'],'Tabela-verdade de P → Q, Q → P e ¬P → ¬Q');
+$('imp-trap').innerHTML=['Q → P','¬P → ¬Q'].map(f=>{const r=LP.equiv('P → Q',f),bad=r.rows.filter(x=>x.a!==x.b).map(x=>`P=${x.env.P?'V':'F'}, Q=${x.env.Q?'V':'F'}`).join(' e ');return `<div class="fb ${r.ok?'good':'bad'}"><b>${r.ok?'Equivalente.':'Não equivale.'}</b><span>${ex('P → Q')} e ${ex(f)} ${r.ok?'são iguais.':`diferem quando ${bad}.`}</span></div>`}).join('');
+if(!same('P → Q','¬P ∨ Q')||same('P → Q','Q → P'))console.error('implic: verificação interna falhou');
+
+/* formas de ler (slide 27) */
+$('imp-forms').innerHTML=['se p, então q','se p, q','p é suficiente para q','q se p','q quando ocorrer p','uma condição necessária para p é q','q a menos que ¬p','p implica q','p apenas se q','uma condição suficiente para q é p','q sempre que p','q é necessário para p','q segue de p'].map(t=>`<div class="k"><span style="color:var(--ink);font-size:15px">${t.replace(/(¬?\b[pq]\b)/g,'<code>$1</code>')}</span></div>`).join('');
+
+/* montar a equivalente */
+const EX=[{P:'chove',nP:'não chove',Q:'o chão está molhado',nQ:'o chão não está molhado',s:'Se chove, então o chão está molhado.'},
+          {P:'João estuda para a prova',nP:'João não estuda para a prova',Q:'ele passará na prova',nQ:'ele não passará na prova',s:'Se João estuda para a prova, então ele passará na prova.'}];
+const F={P:'P',nP:'¬P',Q:'Q',nQ:'¬Q'};
+let ei=0,mode='c',line=[];
+const bank=()=>{const e=EX[ei];return [['Se','Se'],['então','então'],['ou','ou'],...['P','nP','Q','nQ'].map(k=>[k,e[k]])]};
+const sentence=()=>{const e=EX[ei];return line.map(k=>({Se:'Se',então:'então',ou:'ou'}[k]??e[k])).join(' ')};
+function draw(){const e=EX[ei];
+ $('imp-given').innerHTML=`<code>P</code>: ${e.P} · <code>Q</code>: ${e.Q}<br><b>${e.s}</b>`;
+ $('imp-ask').textContent=mode==='c'?'Monte a contrapositiva: "Se …, então …", com as duas partes negadas e invertidas.':'Monte a forma com "ou": nego a primeira, mantenho a segunda.';
+ $('imp-line').innerHTML=line.map((k,i)=>`<button type="button" class="pc" data-i="${i}" aria-label="Tirar: ${bank().find(b=>b[0]===k)[1]}">${bank().find(b=>b[0]===k)[1]}</button>`).join('');
+ $('imp-bank').innerHTML=bank().map(([k,t])=>`<button type="button" class="pc${k===t?' w':''}" data-k="${k}"${line.includes(k)?' disabled':''}>${t}</button>`).join('');
+ $('imp-fb').innerHTML=''}
+const reset=()=>{line=[];draw()};
+$('imp-ex').addEventListener('click',b=>{b=b.target.closest('button');if(!b)return;ei=+b.dataset.i;$('imp-ex').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));reset()});
+$('imp-mode').addEventListener('click',b=>{b=b.target.closest('button');if(!b)return;mode=b.dataset.m;$('imp-mode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));reset()});
+$('imp-bank').addEventListener('click',e=>{const b=e.target.closest('.pc');if(!b||b.disabled)return;line.push(b.dataset.k);draw()});
+$('imp-line').addEventListener('click',e=>{const b=e.target.closest('.pc');if(!b)return;line.splice(+b.dataset.i,1);draw()});
+$('imp-clear').addEventListener('click',reset);
+$('imp-check').addEventListener('click',()=>{
+ const fb=h=>$('imp-fb').innerHTML=h,t=line.map(k=>F[k]??k);
+ const sh=`<span class="small">Sua frase: ${sentence()}</span>`;
+ let f=null;
+ if(t.length===4&&t[0]==='Se'&&t[2]==='então'&&F[line[1]]&&F[line[3]])f=`${t[1]} → ${t[3]}`;
+ else if(t.length===3&&t[1]==='ou'&&F[line[0]]&&F[line[2]])f=`${t[0]} ∨ ${t[2]}`;
+ if(!f)return fb(`<div class="fb warn"><b>Frase incompleta.</b><span>Use "Se … então …" com duas partes, ou "… ou …" com duas partes.</span></div>`);
+ const r=LP.equiv('P → Q',f),isC=/→/.test(f),inv=mode==='c'?' Lembre: inverta <b>e</b> negue.':' Lembre: nego a primeira e mantenho a segunda.';
+ const out=(c,h,m)=>fb(`<div class="fb ${c}"><b>${h}</b><span>${m}<br>${sh}</span></div>`);
+ if(mode==='c'&&f==='P → Q')return out('warn','Essa é a frase original.','Na contrapositiva, inverta e negue.');
+ if(mode==='c'?f==='¬Q → ¬P':f==='¬P ∨ Q'||f==='Q ∨ ¬P'){out('good','Certo.',`${ex(f)} e ${ex('P → Q')} têm a mesma tabela.`);return burst($('imp-check'))}
+ if(r.ok)return out('warn','Equivalente, mas é outra forma.',`${ex(f)} e ${ex('P → Q')} têm a mesma tabela. ${mode==='c'?(isC?'A pedida era a contrapositiva: inverta e negue.':'Você montou a forma com "ou"; a pedida era a contrapositiva.'):(isC?'Você montou uma condicional; a pedida era a forma com "ou".':'A pedida era a forma com "ou": nego a primeira e mantenho a segunda.')}`);
+ const bad=r.rows.find(x=>x.a!==x.b);
+ out('bad','Ainda não.',`${ex(f)} não equivale a ${ex('P → Q')}: com <code>P=${bad.env.P?'V':'F'}</code> e <code>Q=${bad.env.Q?'V':'F'}</code> uma dá <code>${bad.a?'V':'F'}</code> e a outra <code>${bad.b?'V':'F'}</code>.${inv}`)});
+draw();
+
+/* questões */
+const L=(lead,items,rom)=>`${lead}<ol class="ql${rom?' rom':''}">${items.map(t=>`<li>${t}</li>`).join('')}</ol>`;
+const AL=a=>a.map((t,i)=>`${'ABCDE'[i]}) ${t}`);
+const note='Resolução da página (conferida pela tabela-verdade).';
+const chk=(a,b)=>{if(!same(a,b))console.error(`implic: ${a} não equivale a ${b}`)};
+chk('P → (Q ∨ R)','¬Q ∧ ¬R → ¬P');chk('(A ∧ C) ∨ (A ∧ G)','A ∧ (C ∨ G)');chk('P → Q','¬Q → ¬P');chk('H ∨ L','¬H → L');
+quiz($('imp-q'),[
+ {q:'Assinale a alternativa logicamente equivalente a: <q>Se os catadores coletaram todas as latinhas, então a sacola arrebenta ou fica pesada</q>.',o:AL(['A sacola arrebenta ou fica pesada e os catadores coletaram todas as latinhas.','Se a sacola não arrebenta e não fica pesada, então os catadores não coletaram todas as latinhas.','Se a sacola arrebenta e não fica pesada, então os catadores coletaram todas as latinhas.','Se a sacola não arrebenta e fica pesada, então os catadores não coletaram todas as latinhas.','Os catadores coletaram todas as latinhas e a sacola arrebenta e fica pesada.']),a:1,why:`${note} Gabarito: B. Com <code>P</code>: coletaram, <code>Q</code>: arrebenta, <code>R</code>: fica pesada, a frase é ${ex('P → (Q ∨ R)')}. A contrapositiva é ${ex('¬(Q ∨ R) → ¬P')}, e ${ex('¬(Q ∨ R)')} é ${ex('¬Q ∧ ¬R')} (De Morgan).`,src:'Aula 05, desafio 1'},
+ {q:'Assinale a alternativa equivalente a: <q>Ameaça chuva e saio com capa ou, ameaça chuva e saio com guarda-chuva</q>.',o:AL(['Ameaça chuva ou não saio com capa e saio com guarda-chuva.','Ameaça chuva e, saio com capa ou saio com guarda-chuva.','Se não ameaça chuva, saio com capa e não saio com guarda-chuva.','Ameaça chuva ou saio com capa ou saio com guarda-chuva.','Não ameaça chuva e não saio com capa ou saio com guarda-chuva.']),a:1,why:`${note} Gabarito: B. É a distributiva: ${ex('(A ∧ C) ∨ (A ∧ G)')} ≡ ${ex('A ∧ (C ∨ G)')}. O <code>A</code> (ameaça chuva) aparece nos dois lados, então sai em evidência.`,src:'Aula 05, desafio 2'},
+ {q:'Considere: <q>Se subir a montanha é difícil, então a paisagem compensa.</q> Qual alternativa é uma equivalente lógica?',o:AL(['Subir a montanha é difícil e a paisagem compensa.','Subir a montanha não é difícil e a paisagem não compensa.','Se a paisagem não compensa, então subir a montanha não é difícil.','Se subir a montanha é difícil, então a paisagem não compensa.','Subir a montanha não é difícil ou a paisagem não compensa.']),a:2,why:`${note} Gabarito: C. É a contrapositiva ${ex('¬Q → ¬P')}: inverte e nega. A alternativa E parece a forma com "ou", mas o certo seria "não é difícil <b>ou</b> a paisagem <b>compensa</b>" (${ex('¬P ∨ Q')}).`,src:'Aula 05, desafio 3'},
+ {q:'Considere: <q>Hélio é casado ou Luana é solteira.</q> Uma equivalência lógica é:',o:AL(['Se Hélio não é casado, então Luana é solteira.','Hélio e Luana são solteiros.','Se Hélio é solteiro, então Luana é casada.','Hélio e Luana são casados.','Se Hélio é casado, então Luana não é solteira.']),a:0,why:`${note} Gabarito: A. Com <code>H</code>: Hélio é casado e <code>L</code>: Luana é solteira, a frase é ${ex('H ∨ L')}. Pela forma com "ou", ${ex('¬H → L')} ≡ ${ex('¬¬H ∨ L')} ≡ ${ex('H ∨ L')}: a dupla negação some.`,src:'Aula 05, desafio 4'},
+ {q:'Uma proposição equivalente de <code>P → Q</code> é:',o:AL(['¬Q → ¬P','Q → P','Q ∨ P','Q ∧ P','Q ↔ P']),a:0,why:'Gabarito do slide: A. É a contrapositiva: inverte e nega.',src:'Revisão, questão 08 (FUNDATEC)'},
+ {q:L('Analise os itens:',['A proposição <q>Se Maria contribuiu durante 35 anos, então ela terá direito ao seguro</q> é equivalente a <q>Se Maria não contribuiu durante 35 anos, então ela não terá direito ao seguro</q>.','Se a afirmativa <q>todos os beija-flores voam rapidamente</q> for considerada falsa, então <q>algum beija-flor não voa rapidamente</q> tem de ser considerada verdadeira.','<q>Ele é um ótimo ator</q> é uma proposição lógica simples.'],1),o:AL(['Apenas em I.','Apenas em II.','Apenas em III.','Apenas em I e II.','Apenas em I e III.']),a:1,why:'Gabarito do slide: B. O item I está errado: a equivalência seria "Se Maria não tiver direito ao seguro, então ela não contribuiu durante 35 anos" (<code>¬Q → ¬P</code>, não <code>¬P → ¬Q</code>). O item II está certo: nega-se o "todo" com o "existe" e nega-se a situação. O item III está errado: é uma sentença aberta, não uma proposição.',src:'Revisão, questão 09 (CESPE)'}
+],{label:'Questão'});
+}
+</script>
+<!-- 9 REVISÃO -->
+<section class="band alt" id="revisao"><div class="in">
+<div><h2>Mini simulado: as 10 questões da revisão</h2>
+<p class="lede">Uma questão por vez, uma tentativa. <b>Depois de responder, leia a explicação do slide.</b> O placar aparece no fim e conta como parte entendida com 70% ou mais.</p></div>
+<div class="panel"><div id="rev-q"></div></div>
+<button type="button" class="got" data-part="revisao" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
+</div></section>
+<script>
+{
+/* a tabela parcial da questão 05: células com ? ficam em branco */
+const partial=(blank)=>{const t=LP.table('¬p → ¬q'),n=t.subs.length;
+ return `<div class="scroll ttw" role="region" tabindex="0" aria-label="Tabela-verdade parcialmente preenchida"><table class="tt"><caption class="sr">Tabela-verdade parcialmente preenchida de ¬p → ¬q</caption><thead><tr>${t.vars.map(v=>`<th scope="col" class="vr"><code>${v}</code></th>`).join('')}${t.strs.map((s,j)=>`<th scope="col" class="${j===n-1?'res':''}${j===0?' vsep':''}"><code>${s}</code></th>`).join('')}</tr></thead><tbody>${t.rows.map((r,i)=>`<tr>${t.vars.map(v=>`<td>${vf(r.env[v])}</td>`).join('')}${r.vals.map((x,j)=>{const b=blank&&blank.has(i+','+j),last=j===n-1;return `<td class="${last&&!b?'res '+(x?'t':'f'):last?'res':''}${j===0?' vsep':''}">${b?'<span class="vf blank" aria-label="em branco">?</span>':vf(x)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`};
+/* linhas/colunas em branco, como no slide 12 da revisão (coluna 0: ¬p, 1: ¬q, 2: ¬p → ¬q) */
+const BL=new Set(['0,0','1,1','1,2','2,0','2,2']);
+{const t=LP.table('¬p → ¬q');let v=0,f=0;BL.forEach(k=>{const [i,j]=k.split(',');t.rows[i].vals[j]?v++:f++});if(v!==3||f!==2)console.error('revisão 05: contagem de brancos inesperada',v,f)}
+const L=(lead,items,rom)=>`${lead}<ol class="ql${rom?' rom':''}">${items.map(t=>`<li>${t}</li>`).join('')}</ol>`;
+const AL=a=>a.map((t,i)=>`${'ABCDE'[i]}) ${t}`);
+const R10=[['a','p → (¬p → q)'],['b','¬p ∨ q → (p → q)'],['c','p → (q → (q → p))'],['d','((p → q) ↔ q) → p'],['e','p ∨ ¬q → (p → ¬q)'],['f','¬p ∨ ¬q → (p → q)'],['g','p → (p ∨ q) ∨ r'],['h','p ∧ q → (p ↔ q ∨ r)']];
+const kinds=R10.map(([k,e])=>`<li>(${k}) ${ex(e)}: <b>${LP.kind(e)}</b></li>`).join('');
+quiz(document.getElementById('rev-q'),[
+ {q:L('Das cinco frases abaixo, quatro delas não são proposições. Esse item está:',['Que belo dia!','Um excelente livro de raciocínio lógico.','O jogo terminou empatado?','João é professor de matemática.','Escreva uma poesia.'],1),o:['Certo','Errado'],a:0,why:'Gabarito do slide: CORRETO. I é exclamativa, II não tem verbo (não afirma nada), III é interrogativa e V é imperativa. Só a IV é proposição.',src:'Revisão, questão 01 (CESPE)'},
+ {q:'A negação da proposição <q>Antônio passa na prova ou vai ao cinema em Novo Horizonte</q> é:',o:AL(['Antônio não passa na prova.','Antônio não vai ao cinema em Novo Horizonte.','Antônio não passa na prova ou não vai ao cinema em Novo Horizonte.','Antônio não passa na prova e não vai ao cinema em Novo Horizonte.','Se Antônio passa na prova, então vai ao cinema em Novo Horizonte.']),a:3,why:`Gabarito do slide: D. Pelas leis de De Morgan, para negar uma disjunção negamos as proposições e trocamos o "ou" por "e": <code>¬(A ∨ B) ≡ ¬A ∧ ¬B</code>.`,src:'Revisão, questão 02 (FUNDATEC)'},
+ {q:'Considere a proposição composta <q>O suspeito A estava sozinho, ou o suspeito A estava com o suspeito B</q>. Qual expressão é equivalente à negação lógica dela?',o:['a) O suspeito A não estava sozinho, e o suspeito A não estava com o suspeito B','b) O suspeito A não estava sozinho, ou suspeito A não estava com o suspeito B','c) O suspeito A estava sozinho, e o suspeito A não estava com o suspeito B','d) Se o suspeito A não estava sozinho, então o suspeito A estava com o suspeito B'],a:0,why:`Gabarito do slide: a. É De Morgan de novo: <code>¬(A ∨ B) ≡ ¬A ∧ ¬B</code>. Nega as duas partes e troca "ou" por "e".`,src:'Revisão, questão 03'},
+ {q:'Se P, Q, R e S são proposições simples, o número de linhas da tabela-verdade de <code>(P ∨ Q) ↔ (¬R ∨ S)</code> é:',o:AL(['4','8','16','32','64']),a:2,why:'Gabarito do slide: C. São 4 proposições simples distintas, então são <code>2⁴ = 16</code> linhas.',src:'Revisão, questão 04 (FUNDATEC)'},
+ {q:`Observe a tabela-verdade parcialmente preenchida. Para preencher os espaços em branco, serão usados:${partial(BL)}`,o:AL(['1 valor lógico V e 4 valores lógicos F.','2 valores lógicos V e 3 valores lógicos F.','3 valores lógicos V e 2 valores lógicos F.','4 valores lógicos V e 1 valor lógico F.','Apenas 5 valores lógicos V.']),a:2,why:`Gabarito do slide: C. A negação troca o valor lógico, e na condicional o único caso <code>F</code> é <code>V → F</code>. Tabela completa:${ttHTML('¬p → ¬q')}Os cinco espaços recebem <code>F</code>, <code>V</code>, <code>V</code>, <code>V</code>, <code>F</code>: três <code>V</code> e dois <code>F</code>.`,src:'Revisão, questão 05 (Fund. La Salle)'},
+ {q:'Se P, Q e S são proposições verdadeiras, o valor lógico de <code>(P ∨ Q) → ¬S</code> é:',o:AL(['Falso.','Verdadeiro.','Duvidoso.','Incerto.','Impossível de saber.']),a:0,why:`Gabarito do slide: A. Se <code>P</code> e <code>Q</code> são <code>V</code>, então <code>P ∨ Q</code> é <code>V</code>. Como <code>S</code> é <code>V</code>, <code>¬S</code> é <code>F</code>. Fica <code>V → F</code>, que dá <code>F</code>: ${LP.steps('(P ∨ Q) → ¬S',{P:true,Q:true,S:true}).map(s=>ex(s)).join(' · ')}. As alternativas C, D e E não fazem sentido: proposição é sempre <code>V</code> ou <code>F</code>.`,src:'Revisão, questão 06 (FUNDATEC)'},
+ {q:'A proposição composta <code>(p ∧ q) → r</code> é falsa. Os valores lógicos de <code>p</code>, <code>q</code> e <code>r</code> são, respectivamente:',o:AL(['V – V – F','V – F – V','F – V – V','F – F – V','F – F – F']),a:0,why:'Gabarito do slide: A. Condicional falsa: o que vem antes é <code>V</code> e o que vem depois é <code>F</code>. Logo <code>r</code> é <code>F</code>. Como <code>p ∧ q</code> precisa ser <code>V</code>, obrigatoriamente <code>p</code> e <code>q</code> são <code>V</code>.',src:'Revisão, questão 07 (Fund. La Salle)'},
+ {q:'Uma proposição equivalente de <code>P → Q</code> é:',o:AL(['¬Q → ¬P','Q → P','Q ∨ P','Q ∧ P','Q ↔ P']),a:0,why:`Gabarito do slide: A. É a contrapositiva: inverte e nega. ${ex('Q → P')} é outra coisa, e a tabela-verdade mostra a diferença na parte 8.`,src:'Revisão, questão 08 (FUNDATEC)'},
+ {q:L('Analise os itens:',['A proposição <q>Se Maria contribuiu durante 35 anos, então ela terá direito ao seguro</q> é equivalente a <q>Se Maria não contribuiu durante 35 anos, então ela não terá direito ao seguro</q>.','Se a afirmativa <q>todos os beija-flores voam rapidamente</q> for considerada falsa, então <q>algum beija-flor não voa rapidamente</q> tem de ser considerada verdadeira.','<q>Ele é um ótimo ator</q> é uma proposição lógica simples.'],1),o:AL(['Apenas em I.','Apenas em II.','Apenas em III.','Apenas em I e II.','Apenas em I e III.']),a:1,why:'Gabarito do slide: B. O item I está errado: a equivalência seria "Se Maria não tiver direito ao seguro, então ela não contribuiu durante 35 anos". O item II está correto: negamos o "todo" com o "existe" e negamos a situação. O item III está errado: é uma sentença aberta, não uma proposição.',src:'Revisão, questão 09 (CESPE)'},
+ {q:L('Quais das proposições são tautologias? As outras são contingentes ou contradições.',R10.map(([k,e])=>`${ex(e)}`),0).replace('<ol class="ql">','<ol class="ql" type="a">'),o:['(a), (b), (c), (g), (h) são tautologias e (d), (e), (f) são contingentes','Todas são tautologias','(d), (e), (f) são tautologias e as demais são contingentes','(a), (b), (c) são tautologias e as demais são contradições','Nenhuma é tautologia: todas são contingentes'],a:0,why:`Gabarito do slide: (a), (b), (c), (g), (h) tautológicas e (d), (e), (f) contingentes. Conferido pela tabela-verdade, uma por uma:<ul class="ql" style="list-style:none;padding:0">${kinds}</ul>`,src:'Revisão, questão 10'}
+],{label:'Questão',onDone:(ok,n)=>{if(ok/n>=.7)markDone('revisao')}});
+}
+</script>
+<!-- 10 COLA -->
+<section class="band" id="cola"><div class="in">
+<div><h2>Cola: tudo da unidade 1 em uma tela</h2>
+<p class="lede">Releia antes da prova. <b>Os símbolos e as colunas de resultado vêm do mesmo motor das tabelas da página.</b></p></div>
+
+<div class="panel"><h3>Símbolos e tabuada</h3>
+<p class="small">Colunas na ordem das linhas <code>VV</code>, <code>VF</code>, <code>FV</code>, <code>FF</code>. A negação <code>¬</code> tem uma letra só, então a coluna dela tem duas linhas: <code>V</code> e <code>F</code>.</p>
+<div class="scroll ttw" role="region" tabindex="0" aria-label="Símbolos, leitura, macete e resultados"><table class="tt cola-t"><thead><tr><th scope="col">Símbolo e leitura</th><th scope="col">Macete e resultado</th></tr></thead><tbody id="cola-sym"></tbody></table></div></div>
+
+<div class="grid2">
+<div class="panel"><h3>Tabela-verdade em 3 passos</h3>
+<ol class="ql"><li><b>Linhas:</b> <code>2ⁿ</code>, com <code>n</code> proposições simples. Com 4 letras, 16 linhas.</li><li><b>Ideia do dobro:</b> a última coluna alterna <code>V F</code>, a anterior <code>VV FF</code>, e assim por diante. A primeira linha é toda <code>V</code>.</li><li><b>Tabuada:</b> resolva de dentro para fora. Ordem: parênteses, <code>¬</code>, <code>∧</code>, <code>∨</code> e <code>⊻</code>, <code>→</code>, <code>↔</code>.</li></ol></div>
+
+<div class="panel"><h3>Tautologia, contradição, contingência</h3>
+<div class="kinds">
+<div class="k"><b>Tautologia</b><span>Coluna final toda <code>V</code>. Afirmação <b>ou</b> negação: <code>p ∨ ¬p</code>.</span></div>
+<div class="k"><b>Contradição</b><span>Coluna final toda <code>F</code>. Afirmação <b>e</b> negação: <code>p ∧ ¬p</code>.</span></div>
+<div class="k"><b>Contingência</b><span>Tem <code>V</code> e <code>F</code>. Depende dos valores.</span></div>
+</div></div>
+
+<div class="panel"><h3>De Morgan</h3>
+<ul class="ql" style="list-style:none;padding:0"><li><code>¬(p ∧ q) ≡ ¬p ∨ ¬q</code></li><li><code>¬(p ∨ q) ≡ ¬p ∧ ¬q</code></li></ul>
+<p>Para negar, negue as partes e troque <b>e</b> por <b>ou</b> (e o contrário). Negar "todo" dá "algum … não".</p></div>
+
+<div class="panel"><h3>As 3 formas de <code>P → Q</code></h3>
+<div class="kinds">
+<div class="k"><b><code>¬P ∨ Q</code></b><span>nego a primeira ou mantenho a segunda (<i>ne y mar</i>)</span></div>
+<div class="k"><b><code>¬Q → ¬P</code></b><span>eu cruzo mas eu nego</span></div>
+<div class="k"><b><code>¬(P ∧ ¬Q)</code></b><span>não pode <code>P</code> sem <code>Q</code></span></div>
+</div>
+<p class="small" id="cola-chk"></p></div>
+</div>
+
+<div class="panel"><h3>A armadilha</h3>
+<div class="cmp">
+<div class="no"><h4><code>Q → P</code></h4><p>Não equivale a <code>P → Q</code>.</p></div>
+<div class="no"><h4><code>¬P → ¬Q</code></h4><p>Não equivale a <code>P → Q</code>.</p></div>
+<div class="yes"><h4><code>¬Q → ¬P</code></h4><p>Equivale. Inverta <b>e</b> negue.</p></div>
+</div>
+<p class="small" id="cola-trap"></p></div>
+
+<div class="panel"><h3>Mais lembretes</h3>
+<ul class="ql" style="list-style:none;padding:0;gap:8px"><li><b>mas</b> é <b>e</b>. <b>A pois B</b> é "se B, então A". <b>ou … ou</b> é <code>⊻</code>.</li><li>Condicional falsa: antes <code>V</code>, depois <code>F</code>. Só nesse caso.</li><li>Proposição: declarativa, só <code>V</code> ou <code>F</code>. Pergunta, ordem, exclamação, frase sem verbo e sentença aberta (<code>x</code>, "ele") não são.</li></ul></div>
+
+<button type="button" class="got" data-part="cola" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span>Marcar como entendida</span></button>
+</div></section>
+<style>.cola-t td,.cola-t th{text-align:start}.cola-t td:first-child{font-size:17px}.cola-t td .vf{margin-inline-end:3px}.cola-t td:nth-child(2){white-space:normal}.cola-t td{padding:6px 6px}</style>
+<script>
+{
+const col=e=>LP.table(e).rows.map(r=>r.res);
+const S=[['¬p','não','inverte','¬p'],['p ∧ q','e','tudo V dá V','p ∧ q'],['p ∨ q','ou','tudo F dá F','p ∨ q'],['p ⊻ q','ou … ou','iguais dá F, diferentes dá V','p ⊻ q'],['p → q','se … então','V com F dá F','p → q'],['p ↔ q','se e somente se','iguais dá V, diferentes dá F','p ↔ q']];
+document.getElementById('cola-sym').innerHTML=S.map(([s,l,m,e])=>`<tr><td><code>${s.replace(/p|q/g,'').trim()||'¬'}</code> <span class="small">${l}</span></td><td>${m}<br>${col(e).map(x=>vf(x)).join('')}</td></tr>`).join('');
+const r=(a,b)=>LP.equiv(a,b).ok;
+document.getElementById('cola-chk').textContent=`Conferido: ${['¬P ∨ Q','¬Q → ¬P','¬(P ∧ ¬Q)'].every(f=>r('P → Q',f))?'as três têm a mesma tabela de P → Q.':'ERRO'}`;
+document.getElementById('cola-trap').textContent=`Conferido: ${!r('P → Q','Q → P')&&!r('P → Q','¬P → ¬Q')&&r('P → Q','¬Q → ¬P')?'só a contrapositiva tem a mesma tabela de P → Q.':'ERRO'}`;
+}
+</script>
+<section class="band alt" id="glossary"><div class="in">
+<div><h2>Glossário</h2><p class="lede">Todas as palavras pontilhadas da página, por assunto.</p></div>
+<label class="gsearch"><svg class="i"><use href="#i-book"/></svg><input id="gq" type="search" placeholder="Procure um termo" autocomplete="off" aria-label="Procure um termo"></label>
+<div id="gloss"></div>
+<p class="small" id="gnone" hidden>Nenhum termo encontrado. Tente uma palavra menor.</p>
+</div></section>
+<script>
+{
+/* renders every term registered with GLAdd; runs on DOMContentLoaded so all parts have registered. Categories are the "c" of each term, in order of first appearance. */
+ready(()=>{const gl=document.getElementById('gloss'),cats={};
+ Object.values(GL).forEach(([t,d,c])=>(cats[c]??=[]).push([t,d]));
+ gl.innerHTML=Object.entries(cats).map(([c,ts])=>{ts.sort((a,b)=>a[0].localeCompare(b[0],'pt'));return `<section class="gcat"><h3>${c}<span>${ts.length}</span></h3><div class="gloss">${ts.map(([t,d])=>`<div data-k="${(t+' '+d).replace(/<[^>]+>/g,'').toLowerCase().replace(/"/g,'')}"><b>${t}</b><p>${d}</p></div>`).join('')}</div></section>`}).join('');
+ document.getElementById('gq').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let any=false;gl.querySelectorAll('.gcat').forEach(c=>{let n=0;c.querySelectorAll('.gloss>div').forEach(d=>{const on=!q||d.dataset.k.includes(q);d.hidden=!on;if(on)n++});c.hidden=!n;if(n)any=true});document.getElementById('gnone').hidden=any})});
+}
+</script>
+<footer class="band" style="padding-block:32px"><div class="in"><p>Fonte: slides LM-01 a LM-05 e a revisão da unidade 1, Lógica Matemática, Profa. Priscilla Almeida, IESP 2026.2. Os exercícios com número vêm dos slides. Todas as tabelas e resultados são calculados pela página. Onde o slide não traz gabarito, a resolução vem da tabela-verdade.</p></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id),links=[...document.querySelectorAll('.top a')];
+/* hero demo: two switches, one connective, live table */
+{const el=$('hero'),C=[['∧','p ∧ q'],['∨','p ∨ q'],['⊻','p ⊻ q'],['→','p → q'],['↔','p ↔ q']];let p=true,q=false,c=0;
+ const draw=()=>{const ex=C[c][1],r=LP.eval(LP.parse(ex),{p,q}),idx=(p?0:2)+(q?0:1);
+  el.innerHTML=`<div class="tg"><button type="button" class="sw" data-v="p" aria-pressed="${p}"><span class="sk"><i></i></span><code>p</code><output>${p?'V':'F'}</output></button><button type="button" class="sw" data-v="q" aria-pressed="${q}"><span class="sk"><i></i></span><code>q</code><output>${q?'V':'F'}</output></button></div>
+<div class="seg" role="group" aria-label="Conectivo">${C.map((x,i)=>`<button type="button" aria-pressed="${i===c}" data-c="${i}" aria-label="${x[1]}">${x[0]}</button>`).join('')}</div>
+<div class="big"><span class="exbig"><code>${ex}</code> =</span>${vf(r,1)}</div>${ttHTML(ex,{hl:idx})}`};
+ el.addEventListener('click',e=>{const s=e.target.closest('.sw'),g=e.target.closest('[data-c]');if(s){s.dataset.v==='p'?p=!p:q=!q}else if(g)c=+g.dataset.c;else return;const f=document.activeElement?.dataset;const k=f?.v?`.sw[data-v=${f.v}]`:f?.c?`[data-c="${f.c}"]`:'';draw();if(k)el.querySelector(k)?.focus({preventScroll:true})});
+ draw()}
+/* scroll-entry: only blocks below the fold get the hidden state; class rv-on is set in <head> */
+{const sel='.in>div:first-child,.in>.panel,.in>.warnbox,.in>.got,.grid2>*,.grid3>*,.gcat,.in>.scroll';
+ const hero=document.querySelector('.hero'),vh=innerHeight,tg=[...document.querySelectorAll(sel)].filter(el=>!hero.contains(el)&&!el.closest('[data-play]')&&!el.hidden&&el.getBoundingClientRect().top>vh);
+ const rio=new IntersectionObserver(es=>{let n=0;es.forEach(en=>{const r=en.rootBounds;if(!en.isIntersecting||!(en.intersectionRatio>=.15||(r&&en.intersectionRect.height>r.height*.3)))return;en.target.style.setProperty('--i',n++);en.target.classList.add('rv-in');rio.unobserve(en.target)})},{threshold:[0,.15],rootMargin:'0px 0px -10% 0px'});
+ tg.forEach(el=>{el.classList.add('rv');rio.observe(el)});
+ addEventListener('keydown',()=>document.documentElement.setAttribute('data-kb',''),true);addEventListener('pointerdown',()=>document.documentElement.removeAttribute('data-kb'),true)}
+/* motion for cards, scroll spy */
+document.querySelectorAll('[data-seq]').forEach(c=>c.querySelectorAll(c.dataset.seq).forEach((el,i)=>el.style.setProperty('--n',i)));
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('play');io.unobserve(e.target)}}),{threshold:0.3});document.querySelectorAll('[data-play]').forEach(el=>io.observe(el))}
+const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+en.target.id;a.setAttribute('aria-current',on);if(on){const bar=a.parentElement;bar.scrollTo({left:a.offsetLeft-bar.clientWidth/2+a.clientWidth/2})}})}}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>spy.observe(s));
+new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.setAttribute('aria-current',false));links[0].parentElement.scrollTo({left:0})}}),{rootMargin:'-40% 0px -55% 0px'}).observe(document.querySelector('.hero'));
+/* edge fades on horizontal scrollers (.scroll): the mask grows on the side that still has content */
+{const ef=n=>{if(n.dataset.ef)return;n.dataset.ef=1;const u=()=>{n.dataset.l=n.scrollLeft>4?1:0;n.dataset.r=n.scrollLeft+n.clientWidth<n.scrollWidth-4?1:0};n.addEventListener('scroll',u,{passive:true});new ResizeObserver(u).observe(n);new MutationObserver(u).observe(n,{childList:true,subtree:true});u()};
+ document.querySelectorAll('.scroll').forEach(ef);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)[n,...n.querySelectorAll('.scroll')].forEach(x=>{if(x.matches('.scroll'))ef(x)})}))).observe(document.body,{childList:true,subtree:true})}
+}
+</script>
