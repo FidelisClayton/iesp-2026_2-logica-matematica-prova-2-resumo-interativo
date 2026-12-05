@@ -5,6 +5,7 @@
 <title>Lógica Matemática · IESP 2026.2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Math&text=%E2%86%92%E2%86%94&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(oklch(1 0 none),oklch(0 0 none));
@@ -25,29 +26,23 @@ h1{font-size:clamp(36px,5.4vw,60px);font-weight:700}
 h2{font-size:clamp(24px,3vw,32px);font-weight:700}
 h3{font-size:20px;font-weight:600;letter-spacing:-0.012em;line-height:1.25}
 p{margin:0;max-width:68ch;text-wrap:pretty}
-code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em;font-weight:500}
+code{font-family:"Noto Sans Math","JetBrains Mono",ui-monospace,monospace;font-size:.9em;font-weight:500;white-space:nowrap}
 .band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .alt{background:var(--bg2)}
 .in{max-width:1180px;margin-inline:auto;display:grid;gap:clamp(24px,3.4vw,40px)}
 .lede{font-size:clamp(19px,2vw,23px);line-height:1.4;color:var(--ink2);max-width:50ch;margin-block-start:14px;font-weight:450}
 .meta{margin-block-start:22px;font-size:14px;color:var(--ink2)}
-.pill{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap}
-.pill.gray{background:var(--bg);color:var(--ink2)}
-.pill.blue{background:color-mix(in oklch,var(--accent) 13%,transparent);color:var(--accent)}
 .panel{background:var(--card);border-radius:var(--r);padding:clamp(18px,2.6vw,30px);border:1px solid var(--line);display:grid;gap:14px;align-content:start}
 .alt .panel{border-color:transparent}
-.head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
-.main{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;text-decoration:none;justify-self:start;transition:background-color 150ms ease,transform 160ms ease-out}
-.main:active{transform:scale(.97)}
-.subj{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.aulas{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));align-items:start}
+.num{display:block;font-size:13px;font-weight:600;letter-spacing:0;color:var(--accent);margin-block-end:4px}
+.subj{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:1fr}
 .subj a{display:grid;gap:2px;min-height:44px;padding:12px 16px;border-radius:14px;background:var(--bg2);color:var(--ink);text-decoration:none;transition:background-color 150ms ease,transform 160ms ease-out}
 .subj a:active{transform:scale(.98)}
 .subj b{font-weight:600}
 .subj span{font-size:14px;color:var(--ink2);line-height:1.4}
-.alt .off{border-color:var(--line);border-style:dashed;background:transparent}
-.desc,.off p{color:var(--ink2);font-size:15px}
+.desc{color:var(--ink2);font-size:15px}
 @media (hover:hover) and (pointer:fine){
-.main:hover{background:color-mix(in oklch,var(--ink) 82%,var(--bg))}
 .subj a:hover{background:color-mix(in oklch,var(--ink) 9%,var(--bg2))}}
 @media (prefers-reduced-motion:no-preference){
 .in>*{animation:up 600ms var(--ease) both}
@@ -63,49 +58,105 @@ if(['glance','bits','portas','derivadas','morgan','montar','ler','tabela','karna
 <div class="in">
 <div>
 <h1>Lógica Matemática</h1>
-<p class="lede">Material de estudo da disciplina. Escolha abaixo o assunto que quer estudar.</p>
-<p class="meta">IESP · semestre 2026.2</p>
+<p class="lede">Material de estudo da disciplina. Escolha a aula e depois o assunto.</p>
+<p class="meta">IESP · semestre 2026.2 · Reposição 11/12 · Final 16/12 (datas com * no slide da aula 01)</p>
 </div>
 </div>
 </section>
-<section class="band alt" aria-labelledby="provas">
+<section class="band alt" aria-labelledby="aulas">
 <div class="in">
-<h2 id="provas">O que estudar</h2>
-<article class="panel">
-<div class="head"><h3>Prova 1 · aulas 01 a 06</h3><span class="pill blue">Disponível</span></div>
-<p class="desc">Proposições, conectivos, tabelas-verdade, tautologias e equivalências, com exemplos que você monta e confere na página.</p>
-<p class="desc">Reposição 11/12 · Final 16/12 <span>(datas com * no slide da aula 01)</span></p>
-<a class="main" href="prova-1/">Abrir a página completa</a>
+<h2 id="aulas">Aulas</h2>
+<div class="aulas">
+<article class="panel" id="aula-01">
+<h3><span class="num">Aula 01</span>Proposições e conectivos</h3>
+<p class="desc">O que é proposição, os três princípios e os seis conectivos.</p>
 <ul class="subj">
 <li><a href="prova-1/#prop"><b>Proposição</b><span>Frase que só pode ser <code>V</code> ou <code>F</code>: o que é e o que não é</span></a></li>
 <li><a href="prova-1/#conect"><b>Conectivos</b><span>Os seis conectivos, como se lê cada um e a tabuada lógica</span></a></li>
 <li><a href="prova-1/#traduz"><b>Traduzir</b><span>Da frase para os símbolos e de volta</span></a></li>
-<li><a href="prova-1/#tabela"><b>Tabela-verdade</b><span>Três passos: linhas, ideia do dobro e tabuada</span></a></li>
-<li><a href="prova-1/#valor"><b>Valor lógico</b><span>Dados os valores de <code>P</code>, <code>Q</code>, <code>R</code>, ache o valor da expressão</span></a></li>
-<li><a href="prova-1/#tauto"><b>Tautologia</b><span>Sempre <code>V</code>, sempre <code>F</code> ou depende</span></a></li>
-<li><a href="prova-1/#equiv"><b>Equivalências</b><span>Leis lógicas e De Morgan: mesma tabela, outro jeito de dizer</span></a></li>
-<li><a href="prova-1/#implic"><b>Implicação</b><span><code>P → Q</code> em três formas, e a armadilha de inverter</span></a></li>
-<li><a href="prova-1/#revisao"><b>Revisão</b><span>Mini simulado com as 10 questões da revisão</span></a></li>
-<li><a href="prova-1/#cola"><b>Cola</b><span>Tudo da unidade 1 em uma tela</span></a></li>
 </ul>
 </article>
-<article class="panel">
-<div class="head"><h3>Prova 2 · aulas 07 a 10</h3><span class="pill blue">Disponível</span></div>
-<p class="desc">Portas lógicas, circuitos e mapa de Karnaugh, com exemplos que você liga e desliga na página.</p>
-<a class="main" href="prova-2/">Abrir a página completa</a>
+<article class="panel" id="aula-02">
+<h3><span class="num">Aula 02</span>Tabela-verdade</h3>
+<p class="desc">Quantas linhas, a ideia do dobro e a tabuada lógica.</p>
+<ul class="subj">
+<li><a href="prova-1/#tabela"><b>Tabela-verdade</b><span>Três passos: linhas, ideia do dobro e tabuada</span></a></li>
+<li><a href="prova-1/#valor"><b>Valor lógico</b><span>Dados os valores de <code>P</code>, <code>Q</code>, <code>R</code>, ache o valor da expressão</span></a></li>
+<li><a href="prova-1/#traduz"><b>Traduzir</b><span>Da frase para os símbolos e de volta</span></a></li>
+<li><a href="prova-1/#equiv"><b>De Morgan</b><span>Como negar uma frase com “e” ou com “ou”</span></a></li>
+</ul>
+</article>
+<article class="panel" id="aula-03">
+<h3><span class="num">Aula 03</span>Exercícios</h3>
+<p class="desc">Proposições simples e compostas, conectivos e valor lógico.</p>
+<ul class="subj">
+<li><a href="prova-1/#prop"><b>Proposição</b><span>É proposição ou não é?</span></a></li>
+<li><a href="prova-1/#traduz"><b>Traduzir</b><span>Proposições compostas em símbolos</span></a></li>
+<li><a href="prova-1/#valor"><b>Valor lógico</b><span>As tabelas de exercícios da aula</span></a></li>
+</ul>
+</article>
+<article class="panel" id="aula-04">
+<h3><span class="num">Aula 04</span>Tautologia, contradição e contingência</h3>
+<p class="desc">Sempre <code>V</code>, sempre <code>F</code> ou depende da linha.</p>
+<ul class="subj">
+<li><a href="prova-1/#tauto"><b>Tautologia</b><span>Sempre <code>V</code>, sempre <code>F</code> ou depende</span></a></li>
+</ul>
+</article>
+<article class="panel" id="aula-05">
+<h3><span class="num">Aula 05</span>Implicações e equivalências</h3>
+<p class="desc">Leis lógicas, De Morgan e as formas de <code>P → Q</code>.</p>
+<ul class="subj">
+<li><a href="prova-1/#equiv"><b>Equivalências</b><span>Leis lógicas e De Morgan: mesma tabela, outro jeito de dizer</span></a></li>
+<li><a href="prova-1/#implic"><b>Implicação</b><span><code>P → Q</code> em três formas, e a armadilha de inverter</span></a></li>
+</ul>
+</article>
+<article class="panel" id="aula-06">
+<h3><span class="num">Aula 06</span>Revisão da unidade 1</h3>
+<p class="desc">As questões da revisão e um resumo das aulas 01 a 05.</p>
+<ul class="subj">
+<li><a href="prova-1/#revisao"><b>Revisão</b><span>Mini simulado com as 10 questões da revisão</span></a></li>
+<li><a href="prova-1/#cola"><b>Cola das aulas 01 a 06</b><span>Tudo da unidade 1 em uma tela</span></a></li>
+</ul>
+</article>
+<article class="panel" id="aula-07">
+<h3><span class="num">Aula 07</span>Portas lógicas</h3>
+<p class="desc">Bits, as portas E, OU, NÃO e as portas derivadas.</p>
 <ul class="subj">
 <li><a href="prova-2/#bits"><b>Bits</b><span><code>0</code> e <code>1</code> são um interruptor: desligado ou ligado</span></a></li>
 <li><a href="prova-2/#portas"><b>Portas E, OU, NÃO</b><span>A porta E precisa de todos. A porta OU precisa de um só.</span></a></li>
 <li><a href="prova-2/#derivadas"><b>Portas derivadas</b><span>Bolinha na saída quer dizer: inverta o resultado</span></a></li>
-<li><a href="prova-2/#morgan"><b>De Morgan</b><span>Quebre a barra e troque o sinal</span></a></li>
 <li><a href="prova-2/#montar"><b>Montar circuito</b><span>Expressão vira circuito de dentro para fora</span></a></li>
-<li><a href="prova-2/#ler"><b>Ler circuito</b><span>Circuito vira expressão: dê um nome a cada saída</span></a></li>
-<li><a href="prova-2/#tabela"><b>Tabela-verdade</b><span>Testa todas as entradas, uma por linha</span></a></li>
-<li><a href="prova-2/#karnaugh"><b>Mapa de Karnaugh</b><span>Junte os <code>1</code> vizinhos e apague a letra que muda</span></a></li>
-<li><a href="prova-2/#finais"><b>Exercícios finais</b><span>Resolva no papel antes de abrir a resposta</span></a></li>
-<li><a href="prova-2/#cola"><b>Cola</b><span>Tudo o que cai na prova, em uma tela</span></a></li>
 </ul>
 </article>
+<article class="panel" id="aula-08">
+<h3><span class="num">Aula 08</span>Portas lógicas e exercícios</h3>
+<p class="desc">De Morgan nas portas, circuito e expressão, tabela-verdade.</p>
+<ul class="subj">
+<li><a href="prova-2/#morgan"><b>De Morgan</b><span>Quebre a barra e troque o sinal</span></a></li>
+<li><a href="prova-2/#ler"><b>Ler circuito</b><span>Circuito vira expressão: dê um nome a cada saída</span></a></li>
+<li><a href="prova-2/#montar"><b>Montar circuito</b><span>Expressão vira circuito de dentro para fora</span></a></li>
+<li><a href="prova-2/#tabela"><b>Tabela-verdade</b><span>Testa todas as entradas, uma por linha</span></a></li>
+<li><a href="prova-2/#finais"><b>Exercícios finais</b><span>Resolva no papel antes de abrir a resposta</span></a></li>
+</ul>
+</article>
+<article class="panel" id="aula-09">
+<h3><span class="num">Aula 09</span>Mapa de Karnaugh com 2 variáveis</h3>
+<p class="desc">Aula em vídeo.</p>
+<ul class="subj">
+<li><a href="prova-2/#karnaugh"><b>Mapa de Karnaugh</b><span>Junte os <code>1</code> vizinhos e apague a letra que muda</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=ZtQLsH1SxC4" target="_blank" rel="noopener"><b>Vídeo da aula ↗</b><span>Abre no YouTube</span></a></li>
+</ul>
+</article>
+<article class="panel" id="aula-10">
+<h3><span class="num">Aula 10</span>Mapa de Karnaugh com 3 e 4 variáveis</h3>
+<p class="desc">Aula em vídeo. O trecho de 5 variáveis não foi dado em sala.</p>
+<ul class="subj">
+<li><a href="prova-2/#karnaugh"><b>Mapa de Karnaugh</b><span>Mapas de 3 e 4 variáveis</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=xB99jX9QMOE" target="_blank" rel="noopener"><b>Vídeo da aula ↗</b><span>Abre no YouTube</span></a></li>
+<li><a href="prova-2/#cola"><b>Cola das aulas 07 a 10</b><span>Tudo de portas e Karnaugh em uma tela</span></a></li>
+</ul>
+</article>
+</div>
 </div>
 </section>
 </main>
